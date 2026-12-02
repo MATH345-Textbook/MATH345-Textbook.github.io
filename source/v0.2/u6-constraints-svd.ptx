@@ -57,7 +57,13 @@
       <me>
         q_B(\mathbf{x})=\mathbf{x}^TB\mathbf{x}.
       </me>
-      In this section, <m>B</m> will be symmetric. By <xref ref="thm-principal-axes"/>, <m>B</m> has an orthonormal basis of eigenvectors. Lagrange multipliers give these eigenvectors an optimization interpretation.
+      In this section, <m>B</m> will be symmetric (recall from <xref ref="rem-u5-quadratic-form-symmetric-part"/> that replacing a matrix by its symmetric part preserves its quadratic form). By <xref ref="thm-principal-axes"/>, <m>B</m> has an orthonormal basis of eigenvectors. Lagrange multipliers give these eigenvectors an optimization interpretation.
+    </p>
+
+    <p>
+      Recall from <xref ref="act-u5-derivative-identities-least-squares"/> that the gradient of a quadratic form is
+      <me>\nabla q_B(\mathbf{x})=(B+B^T)\mathbf{x}.</me>
+      Since <m>B</m> is symmetric here, this simplifies to <m>\nabla q_B(\mathbf{x})=2B\mathbf{x}</m>.
     </p>
 
     <fact xml:id="fact-u6-maximum-stretch-eigenvectors">
@@ -68,7 +74,7 @@
           <me>
             q_B(\mathbf{x})=\mathbf{x}^TB\mathbf{x}.
           </me>
-          If <m>\lambda_{\min}</m> and <m>\lambda_{\max}</m> are the smallest and largest eigenvalues of <m>B</m>, then
+          If <m>\lambda_{\min}</m> and <m>\lambda_{\max}</m> are the <term>smallest</term> and <term>largest</term> <term>eigenvalues</term> of <m>B</m>, then
           <me>
             \min_{\|\mathbf{x}\|=1}q_B(\mathbf{x})
             =
@@ -80,26 +86,27 @@
             =
             \lambda_{\max}.
           </me>
-          These values are achieved at unit eigenvectors for <m>\lambda_{\min}</m> and <m>\lambda_{\max}</m>. More generally, every constrained critical point is a unit eigenvector of <m>B</m>.
+          These values are achieved at unit eigenvectors for <m>\lambda_{\min}</m> and <m>\lambda_{\max}</m>. More generally, every <term>constrained critical point</term> is a <term>unit eigenvector</term> of <m>B</m>.
         </p>
       </statement>
       <proof>
         <p>
-          Use the constraint
+          Let <m>I</m> be the <m>n\times n</m> identity matrix. Since <m>I\mathbf{x}=\mathbf{x}</m>, we can write the unit sphere constraint as
           <me>
-            g(\mathbf{x})=\mathbf{x}^T\mathbf{x}=1.
+            g(\mathbf{x})=\mathbf{x}^T\mathbf{x}=\mathbf{x}^TI\mathbf{x}=1.
           </me>
-          Since <m>B</m> is symmetric,
+          Apply the quadratic-form gradient formula from <xref ref="act-u5-derivative-identities-least-squares"/> with matrix <m>B</m> for the objective and matrix <m>I</m> for the constraint function. Since <m>B^T=B</m> and <m>I^T=I</m>, we get
+          <md>
+            <mrow>\nabla q_B(\mathbf{x})\amp=(B+B^T)\mathbf{x}=2B\mathbf{x},</mrow>
+            <mrow>\nabla g(\mathbf{x})\amp=(I+I^T)\mathbf{x}=2I\mathbf{x}=2\mathbf{x}.</mrow>
+          </md>
+        </p>
+        <p>
+          On the unit sphere, <m>\|\mathbf{x}\|=1</m>, so <m>\nabla g(\mathbf{x})=2\mathbf{x}\neq\mathbf{0}</m>. By <xref ref="thm-u6-lagrange-multiplier"/>, a constrained extremum satisfies <m>\nabla q_B(\mathbf{x})=\mu\nabla g(\mathbf{x})</m>. Substituting the two gradients gives
           <me>
-            \nabla q_B(\mathbf{x})=2B\mathbf{x},
-            \qquad
-            \nabla g(\mathbf{x})=2\mathbf{x}.
+            2B\mathbf{x}=\mu(2\mathbf{x}).
           </me>
-          On the unit sphere, <m>\nabla g(\mathbf{x})\neq\mathbf{0}</m>, so <xref ref="thm-u6-lagrange-multiplier"/> applies. Its equations are
-          <me>
-            2B\mathbf{x}=2\mu\mathbf{x},
-          </me>
-          or
+          Dividing by <m>2</m> gives
           <me>
             B\mathbf{x}=\mu\mathbf{x}.
           </me>
@@ -108,8 +115,7 @@
         <p>
           If <m>B\mathbf{x}=\lambda\mathbf{x}</m> and <m>\|\mathbf{x}\|=1</m>, then
           <md>
-            <mrow>q_B(\mathbf{x})</mrow>
-            <mrow>\amp=\mathbf{x}^TB\mathbf{x}</mrow>
+            <mrow>q_B(\mathbf{x})\amp=\mathbf{x}^TB\mathbf{x}</mrow>
             <mrow>\amp=\mathbf{x}^T(\lambda\mathbf{x})</mrow>
             <mrow>\amp=\lambda\|\mathbf{x}\|^2</mrow>
             <mrow>\amp=\lambda.</mrow>
@@ -148,8 +154,7 @@
         </me>
         Also,
         <md>
-          <mrow>q_B(\mathbf{x})</mrow>
-          <mrow>\amp=\mathbf{x}^TB\mathbf{x}</mrow>
+          <mrow>q_B(\mathbf{x})\amp=\mathbf{x}^TB\mathbf{x}</mrow>
           <mrow>\amp=\mathbf{c}^TD\mathbf{c}</mrow>
           <mrow>\amp=\lambda_1c_1^2+\cdots+\lambda_nc_n^2.</mrow>
         </md>
@@ -213,14 +218,26 @@
               rewrite <m>q_B</m> in principal coordinates and use this form to identify its absolute maximum and minimum.
             </p>
           </li>
+          <li>
+            <p>
+              Let
+              <me>
+                \mathbf{x}=
+                \begin{bmatrix}
+                3/5\\
+                4/5
+                \end{bmatrix}.
+              </me>
+              Compute <m>q_B(\mathbf{x})</m> directly. Then compute <m>\mathbf{c}=Q^T\mathbf{x}</m>, check that <m>3c_1^2+c_2^2</m> gives the same value, and explain why this value lies between <m>1</m> and <m>3</m>.
+            </p>
+          </li>
         </ol>
       </statement>
       <solution xml:id="sol-u6-non-diagonal-quadratic-form-unit-circle">
         <p>
           We have
           <md>
-            <mrow>q_B(x,y)</mrow>
-            <mrow>\amp=
+            <mrow>q_B(x,y)\amp=
             \begin{bmatrix}
             x \amp y
             \end{bmatrix}
@@ -285,59 +302,38 @@
         <p>
           The characteristic polynomial is
           <md>
-            <mrow>\det(B-\mu I)</mrow>
-            <mrow>\amp=(2-\mu)^2-1</mrow>
-            <mrow>\amp=(\mu-1)(\mu-3).</mrow>
+            <mrow>\det(B-\mu I)\amp=(2-\mu)^2-1</mrow>
+            <mrow>\amp=\mu^2-4\mu+3.</mrow>
           </md>
+          Setting this polynomial equal to zero and applying the quadratic formula gives
+          <me>
+            \mu=\frac{4\pm\sqrt{(-4)^2-4(1)(3)}}{2}
+               =\frac{4\pm 2}{2}.
+          </me>
+          Thus the eigenvalues are <m>1</m> and <m>3</m>.
         </p>
         <p>
-          For <m>\mu=1</m>, the eigenvectors satisfy <m>x=y</m>. The corresponding unit vectors are
+          For <m>\mu=1</m>, the two rows of <m>(B-I)\mathbf{x}=\mathbf{0}</m> both give <m>x-y=0</m>. Setting the free variable <m>y=1</m> gives <m>x=1</m>, so the basic eigenvector is
           <me>
-            \frac{1}{\sqrt2}
-            \begin{bmatrix}
-            1\\
-            1
-            \end{bmatrix}
-            \qquad\text{and}\qquad
-            -\frac{1}{\sqrt2}
-            \begin{bmatrix}
-            1\\
-            1
-            \end{bmatrix}.
+            \mathbf{u}=\begin{bmatrix}1\\1\end{bmatrix}.
           </me>
-          At either point,
-          <me>
-            q_B(\mathbf{x})=1.
-          </me>
+          Since <m>\|\mathbf{u}\|=\sqrt{2}</m>, the two points on the unit circle in this eigenspace are <m>\mathbf{x}=\pm\mathbf{u}/\sqrt{2}</m>. At either point, <m>q_B(\mathbf{x})=1</m>.
         </p>
         <p>
-          For <m>\mu=3</m>, the eigenvectors satisfy <m>x=-y</m>. The corresponding unit vectors are
+          For <m>\mu=3</m>, the two rows of <m>(B-3I)\mathbf{x}=\mathbf{0}</m> both give <m>x+y=0</m>. Setting the free variable <m>y=1</m> gives <m>x=-1</m>, so the basic eigenvector is
           <me>
-            \frac{1}{\sqrt2}
-            \begin{bmatrix}
-            1\\
-            -1
-            \end{bmatrix}
-            \qquad\text{and}\qquad
-            -\frac{1}{\sqrt2}
-            \begin{bmatrix}
-            1\\
-            -1
-            \end{bmatrix}.
+            \mathbf{v}=\begin{bmatrix}-1\\1\end{bmatrix}.
           </me>
-          At either point,
-          <me>
-            q_B(\mathbf{x})=3.
-          </me>
+          Since <m>\|\mathbf{v}\|=\sqrt{2}</m>, this eigenspace gives the points <m>\mathbf{x}=\pm\mathbf{v}/\sqrt{2}</m> on the unit circle. At either point, <m>q_B(\mathbf{x})=3</m>.
         </p>
         <p>
-          Choose
+          Taking <m>\mathbf{v}/\sqrt{2}</m> and <m>\mathbf{u}/\sqrt{2}</m> as the columns of <m>Q</m> puts the larger eigenvalue first. This gives
           <me>
             Q=
             \frac{1}{\sqrt2}
             \begin{bmatrix}
-            1 \amp 1\\
-            -1 \amp 1
+            -1 \amp 1\\
+            1 \amp 1
             \end{bmatrix},
             \qquad
             D=
@@ -366,13 +362,233 @@
           </me>
           Therefore the absolute maximum is <m>3</m>, attained when <m>c_1^2=1</m>, and the absolute minimum is <m>1</m>, attained when <m>c_2^2=1</m>. These are the same values and directions found from the Lagrange equations.
         </p>
+        <p>
+          For <m>\mathbf{x}=(3/5,4/5)</m>,
+          <md>
+            <mrow>q_B(\mathbf{x})\amp=2\cdot\frac{9}{25}-2\cdot\frac{12}{25}+2\cdot\frac{16}{25}</mrow>
+            <mrow>\amp=\frac{26}{25}.</mrow>
+          </md>
+          Also,
+          <me>
+            \mathbf{c}=Q^T\mathbf{x}
+            =
+            \frac{1}{\sqrt2}
+            \begin{bmatrix}
+            -3/5+4/5\\
+            3/5+4/5
+            \end{bmatrix}
+            =
+            \frac{1}{5\sqrt2}
+            \begin{bmatrix}
+            1\\
+            7
+            \end{bmatrix},
+          </me>
+          so <m>c_1^2=1/50</m> and <m>c_2^2=49/50</m>. Then
+          <md>
+            <mrow>3c_1^2+c_2^2\amp=\frac{3}{50}+\frac{49}{50}</mrow>
+            <mrow>\amp=\frac{26}{25}.</mrow>
+          </md>
+          The weights <m>c_1^2</m> and <m>c_2^2</m> are nonnegative and add to <m>1</m>, so <m>q_B(\mathbf{x})</m> is a weighted average of <m>3</m> and <m>1</m>. Most of the weight is on the eigenvalue <m>1</m>, so the value <m>26/25</m> is close to the minimum.
+        </p>
+      </solution>
+    </activity>
+
+    <figure xml:id="fig-u6-quadratic-form-unit-circle">
+      <caption>Level curves of <m>q_B</m> from the preceding activity, together with the unit circle. The level curve <m>q_B=1</m> touches the circle from inside at <m>\pm(1,1)/\sqrt2</m>, where <m>q_B</m> is smallest on the circle. The level curve <m>q_B=3</m> touches it from outside at <m>\pm(-1,1)/\sqrt2</m>, where <m>q_B</m> is largest. At these points the level curve is tangent to the circle.</caption>
+      <image source="figures/unit6/u6-quadratic-form-unit-circle" width="80%">
+        <shortdescription>Three ellipses for the levels 1, 2, and 3 of the quadratic form, drawn with the unit circle. Levels 1 and 3 touch the circle at four marked points.</shortdescription>
+        <description>
+          <p>The horizontal axis is <m>x</m> and the vertical axis is <m>y</m>. Three ellipses centered at the origin show the levels <m>q_B=1</m>, <m>2</m>, and <m>3</m>, with their long axes along the line <m>y=x</m>. The unit circle is drawn thicker. The level <m>1</m> ellipse lies inside the circle and touches it at <m>\pm(1,1)/\sqrt2</m>. The level <m>3</m> ellipse lies outside the circle and touches it at <m>\pm(-1,1)/\sqrt2</m>. The level <m>2</m> ellipse crosses the circle. Dots mark the four touching points.</p>
+        </description>
+      </image>
+    </figure>
+
+    <p>
+      The second largest eigenvalue also has an optimization interpretation. It is the largest value of <m>q_B</m> on the unit vectors orthogonal to an eigenvector for the largest eigenvalue. This problem has two constraints, so it uses <xref ref="thm-u6-lagrange-multiplier-several-constraints"/>.
+    </p>
+
+    <p>
+      Recall from <xref ref="act-u5-derivative-identities-least-squares"/> that for a fixed vector <m>\mathbf{d}</m>, the linear function <m>g(\mathbf{x})=\mathbf{d}\cdot\mathbf{x}</m> has gradient <m>\nabla g(\mathbf{x})=\mathbf{d}</m>.
+      For the orthogonality constraint, take <m>\mathbf{d}=\mathbf{v}_1</m> to get
+      <me>\nabla_{\mathbf{x}}(\mathbf{x}^T\mathbf{v}_1)=\mathbf{v}_1.</me>
+    </p>
+
+    <fact xml:id="fact-u6-second-principal-direction-eigenvector">
+      <title>Extrema with an added orthogonality constraint</title>
+      <statement>
+        <p>
+          Let <m>B</m> be a symmetric <m>n\times n</m> matrix with <term>eigenvalues</term>
+          <me>
+            \lambda_1\geq\lambda_2\geq\cdots\geq\lambda_n,
+          </me>
+          and let <m>\mathbf{v}_1</m> be a <term>unit eigenvector</term> for <m>\lambda_1</m>. On the set of unit vectors <m>\mathbf{x}</m> with <m>\mathbf{x}^T\mathbf{v}_1=0</m>, the <term>maximum value</term> of <m>q_B(\mathbf{x})</m> is <m>\lambda_2</m>. It is achieved at a unit eigenvector for <m>\lambda_2</m> that is <term>orthogonal</term> to <m>\mathbf{v}_1</m>. More generally, every constrained critical point is a unit eigenvector of <m>B</m> that is orthogonal to <m>\mathbf{v}_1</m>.
+        </p>
+      </statement>
+      <proof>
+        <p>
+          The constraints are <m>\mathbf{x}^T\mathbf{x}=1</m> and <m>\mathbf{x}^T\mathbf{v}_1=0</m>. On the feasible set, their gradients
+          <me>
+            2\mathbf{x}
+            \qquad\text{and}\qquad
+            \mathbf{v}_1
+          </me>
+          are nonzero and orthogonal, so they are linearly independent by <xref ref="thm-6-1-orthogonality-independent"/>. Thus <xref ref="thm-u6-lagrange-multiplier-several-constraints"/> applies. Its equations are
+          <me>
+            2B\mathbf{x}
+            =
+            2\mu\mathbf{x}+\nu\mathbf{v}_1.
+          </me>
+        </p>
+        <p>
+          Taking the dot product of both sides with <m>\mathbf{v}_1</m> gives
+          <me>
+            2\mathbf{v}_1^TB\mathbf{x}
+            =2\mu\mathbf{v}_1^T\mathbf{x}+\nu\mathbf{v}_1^T\mathbf{v}_1.
+          </me>
+          On the left, use the symmetry of <m>B</m>, the eigenvector equation <m>B\mathbf{v}_1=\lambda_1\mathbf{v}_1</m>, and the constraint <m>\mathbf{v}_1^T\mathbf{x}=0</m> to obtain
+          <md>
+            <mrow>\mathbf{v}_1^TB\mathbf{x}\amp=\mathbf{v}_1^TB^T\mathbf{x}=(B\mathbf{v}_1)^T\mathbf{x}</mrow>
+            <mrow>\amp=\lambda_1\mathbf{v}_1^T\mathbf{x}</mrow>
+            <mrow>\amp=0.</mrow>
+          </md>
+          On the right, the same constraint makes the first term zero. Since <m>\mathbf{v}_1</m> is a unit vector, <m>\mathbf{v}_1^T\mathbf{v}_1=1</m>. The dot-product equation therefore reduces to
+          <me>0=2\mu(0)+\nu(1)=\nu.</me>
+          Substituting <m>\nu=0</m> into the vector equation and dividing by <m>2</m> gives
+          <me>
+            B\mathbf{x}=\mu\mathbf{x}.
+          </me>
+          Thus every constrained critical point is a unit eigenvector of <m>B</m> orthogonal to <m>\mathbf{v}_1</m>.
+        </p>
+        <p>
+          To find the maximum value, use orthonormal eigenvectors <m>\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_n</m> for <m>\lambda_1,\lambda_2,\ldots,\lambda_n</m>, as in <xref ref="thm-principal-axes"/>, with <m>\mathbf{v}_1</m> the given vector. For a feasible <m>\mathbf{x}</m>, the first principal coordinate is <m>c_1=\mathbf{v}_1^T\mathbf{x}=0</m>. By <xref ref="par-u6-principal-coordinate-view" text="custom">the principal-coordinate view</xref>,
+          <me>
+            q_B(\mathbf{x})=\lambda_2c_2^2+\cdots+\lambda_nc_n^2,
+            \qquad
+            c_2^2+\cdots+c_n^2=1.
+          </me>
+          This weighted average is at most <m>\lambda_2</m>, with equality at <m>\mathbf{x}=\mathbf{v}_2</m>.
+        </p>
+      </proof>
+    </fact>
+
+    <activity xml:id="act-u6-second-extremal-direction-3d">
+      <title>A second extremal direction in three dimensions (U6-LO3, U6-LO4, U5-LO3)</title>
+      <statement>
+        <p>
+          Return to the symmetric matrix from <xref ref="act-3x3-orthogonal-diagonalization"/>:
+          <me>
+            B=
+            \begin{bmatrix}
+            1 \amp 0 \amp -1\\
+            0 \amp 1 \amp 2\\
+            -1 \amp 2 \amp 5
+            \end{bmatrix}.
+          </me>
+          Its eigenvalues are <m>6</m>, <m>1</m>, and <m>0</m>.
+        </p>
+        <ol>
+          <li>
+            <p>
+              Check that
+              <me>
+                \mathbf{v}_1=\frac{1}{\sqrt{30}}
+                \begin{bmatrix}
+                -1\\
+                2\\
+                5
+                \end{bmatrix}
+              </me>
+              is a unit eigenvector for the eigenvalue <m>6</m>.
+            </p>
+          </li>
+          <li><p>Set up the Lagrange equations for the extrema of <m>q_B</m> subject to <m>\mathbf{x}^T\mathbf{x}=1</m> and <m>\mathbf{x}^T\mathbf{v}_1=0</m>.</p></li>
+          <li><p>Take the dot product of the gradient equation with <m>\mathbf{v}_1</m> to show that the multiplier of the second constraint is <m>0</m>.</p></li>
+          <li><p>Find unit eigenvectors of <m>B</m> for the eigenvalues <m>1</m> and <m>0</m>, and check that they are orthogonal to <m>\mathbf{v}_1</m>.</p></li>
+          <li><p>Find the absolute maximum and minimum of <m>q_B</m> on the feasible set, and where they occur.</p></li>
+        </ol>
+      </statement>
+      <solution>
+        <p>
+          We have
+          <me>
+            B
+            \begin{bmatrix}
+            -1\\
+            2\\
+            5
+            \end{bmatrix}
+            =
+            \begin{bmatrix}
+            -6\\
+            12\\
+            30
+            \end{bmatrix}
+            =
+            6
+            \begin{bmatrix}
+            -1\\
+            2\\
+            5
+            \end{bmatrix},
+          </me>
+          and <m>\|(-1,2,5)\|=\sqrt{30}</m>. Thus <m>\mathbf{v}_1</m> is a unit eigenvector for the eigenvalue <m>6</m>.
+        </p>
+        <p>
+          The gradient of <m>q_B</m> is <m>2B\mathbf{x}</m>, and the constraint gradients are <m>2\mathbf{x}</m> and <m>\mathbf{v}_1</m>. The Lagrange equations are
+          <me>
+            2B\mathbf{x}=2\mu\mathbf{x}+\nu\mathbf{v}_1,
+            \qquad
+            \mathbf{x}^T\mathbf{x}=1,
+            \qquad
+            \mathbf{x}^T\mathbf{v}_1=0.
+          </me>
+        </p>
+        <p>
+          Since <m>B</m> is symmetric and <m>B\mathbf{v}_1=6\mathbf{v}_1</m>, the dot product of the left side with <m>\mathbf{v}_1</m> is
+          <me>
+            2\mathbf{v}_1^TB\mathbf{x}=12\,\mathbf{v}_1^T\mathbf{x}=0.
+          </me>
+          The dot product of the right side with <m>\mathbf{v}_1</m> is <m>2\mu\,\mathbf{v}_1^T\mathbf{x}+\nu\,\mathbf{v}_1^T\mathbf{v}_1=\nu</m>. Therefore <m>\nu=0</m>, and <m>B\mathbf{x}=\mu\mathbf{x}</m>.
+        </p>
+        <p>
+          For <m>\lambda=1</m>,
+          <me>
+            B-I=
+            \begin{bmatrix}
+            0 \amp 0 \amp -1\\
+            0 \amp 0 \amp 2\\
+            -1 \amp 2 \amp 4
+            \end{bmatrix}.
+          </me>
+          The first row gives <m>x_3=0</m>, and the third row then gives <m>-x_1+2x_2=0</m>. Setting the free variable <m>x_2=1</m> gives <m>x_1=2</m>. For <m>\lambda=0</m>, the first row of <m>B\mathbf{x}=\mathbf{0}</m> gives <m>x_1=x_3</m>, and the second row gives <m>x_2=-2x_3</m>. Setting the free variable <m>x_3=1</m> gives <m>(1,-2,1)</m>. Normalizing, we obtain
+          <me>
+            \mathbf{u}=\frac{1}{\sqrt5}
+            \begin{bmatrix}
+            2\\
+            1\\
+            0
+            \end{bmatrix},
+            \qquad
+            \mathbf{w}=\frac{1}{\sqrt6}
+            \begin{bmatrix}
+            1\\
+            -2\\
+            1
+            \end{bmatrix}.
+          </me>
+          Both are orthogonal to <m>\mathbf{v}_1</m>, since <m>-2+2+0=0</m> and <m>-1-4+5=0</m>.
+        </p>
+        <p>
+          The feasible set is the intersection of the unit sphere with the plane through the origin orthogonal to <m>\mathbf{v}_1</m>. It is a circle, so it is closed and bounded, and absolute extrema exist by <xref ref="thm-u6-extreme-value"/>. The eigenvectors for <m>6</m> are multiples of <m>\mathbf{v}_1</m>, so the constrained critical points are <m>\pm\mathbf{u}</m> and <m>\pm\mathbf{w}</m>. Since <m>q_B(\pm\mathbf{u})=1</m> and <m>q_B(\pm\mathbf{w})=0</m>, the absolute maximum is <m>1</m>, attained at <m>\pm\mathbf{u}</m>, and the absolute minimum is <m>0</m>, attained at <m>\pm\mathbf{w}</m>. The maximum is the second largest eigenvalue, as in <xref ref="fact-u6-second-principal-direction-eigenvector"/>.
+        </p>
       </solution>
     </activity>
 
     <paragraphs>
-      <title>Maximum stretch of a matrix</title>
+      <title>Maximum stretch of a rectangular matrix</title>
       <p>
-        Now let <m>A</m> be an <m>m\times n</m> matrix. The matrix <m>A</m> need not be square or symmetric. One way to study the matrix map
+        Now let <m>A</m> be an <m>m\times n</m> matrix. The matrix <m>A</m> need <term>not</term> be square or symmetric. One way to study the matrix map
         <me>
           \mathbf{x}\longmapsto A\mathbf{x}
         </me>
@@ -381,11 +597,10 @@
       <p>
         Because lengths are nonnegative, maximizing <m>\|A\mathbf{x}\|</m> is equivalent to maximizing its square. We have
         <md>
-          <mrow>\|A\mathbf{x}\|^2</mrow>
-          <mrow>\amp=(A\mathbf{x})^T(A\mathbf{x})</mrow>
+          <mrow>\|A\mathbf{x}\|^2\amp=(A\mathbf{x})^T(A\mathbf{x})</mrow>
           <mrow>\amp=\mathbf{x}^TA^TA\mathbf{x}.</mrow>
         </md>
-        Thus maximum stretch is a quadratic-form problem for the symmetric matrix <m>A^TA</m>.
+        Thus maximum stretch is a quadratic form problem for the symmetric matrix <m>A^TA</m>.
       </p>
       <p>
         The eigenvalues of <m>A^TA</m> are nonnegative. Indeed, if
@@ -394,8 +609,7 @@
         </me>
         for a nonzero vector <m>\mathbf{v}</m>, then
         <md>
-          <mrow>\lambda\|\mathbf{v}\|^2</mrow>
-          <mrow>\amp=\mathbf{v}^TA^TA\mathbf{v}</mrow>
+          <mrow>\lambda\|\mathbf{v}\|^2\amp=\mathbf{v}^TA^TA\mathbf{v}</mrow>
           <mrow>\amp=\|A\mathbf{v}\|^2</mrow>
           <mrow>\amp\geq 0.</mrow>
         </md>
@@ -406,10 +620,9 @@
         <me>
           \sigma_i=\sqrt{\lambda_i}.
         </me>
-        These numbers are the singular values of <m>A</m>. A unit eigenvector <m>\mathbf{v}_i</m> of <m>A^TA</m> is a right singular vector of <m>A</m>. Since
+        These numbers are the <term>singular values</term> of <m>A</m>. A unit eigenvector <m>\mathbf{v}_i</m> of <m>A^TA</m> is a <term>right singular vector</term> of <m>A</m>. Since
         <md>
-          <mrow>\|A\mathbf{v}_i\|^2</mrow>
-          <mrow>\amp=\mathbf{v}_i^TA^TA\mathbf{v}_i</mrow>
+          <mrow>\|A\mathbf{v}_i\|^2\amp=\mathbf{v}_i^TA^TA\mathbf{v}_i</mrow>
           <mrow>\amp=\lambda_i,</mrow>
         </md>
         we have
@@ -433,32 +646,18 @@
           <me>
             A=
             \begin{bmatrix}
-            3 \amp 0\\
-            0 \amp 1
-            \end{bmatrix}.
-          </me>
-          Let
-          <me>
-            \mathbf{e}_1=
-            \begin{bmatrix}
-            1\\
-            0
-            \end{bmatrix},
-            \qquad
-            \mathbf{e}_2=
-            \begin{bmatrix}
-            0\\
-            1
+            2 \amp 2\\
+            -1 \amp 1
             \end{bmatrix}.
           </me>
         </p>
         <ol>
-          <li><p>Compute <m>A\mathbf{e}_1</m> and <m>A\mathbf{e}_2</m>.</p></li>
           <li><p>Compute <m>\|A\mathbf{e}_1\|</m> and <m>\|A\mathbf{e}_2\|</m>.</p></li>
           <li><p>Compute <m>A^TA</m>.</p></li>
-          <li><p>Find the eigenvalues of <m>A^TA</m>.</p></li>
+          <li><p>Find the eigenvalues of <m>A^TA</m> and an orthonormal basis of eigenvectors. Let <m>\mathbf{v}_1</m> correspond to the larger eigenvalue and <m>\mathbf{v}_2</m> to the smaller eigenvalue.</p></li>
           <li><p>What are the singular values of <m>A</m>?</p></li>
-          <li><p>Which unit direction is stretched most?</p></li>
+          <li><p>Compute <m>A\mathbf{v}_1</m> and <m>A\mathbf{v}_2</m>. Check that their lengths are the singular values and that <m>A\mathbf{v}_1\cdot A\mathbf{v}_2=0</m>.</p></li>
+          <li><p>Find the maximum and minimum of <m>\|A\mathbf{x}\|</m> over unit vectors <m>\mathbf{x}</m>, and the unit vectors where they occur. Check that <m>\|A\mathbf{e}_1\|</m> lies between them.</p></li>
         </ol>
       </statement>
       <solution>
@@ -467,47 +666,198 @@
           <me>
             A\mathbf{e}_1=
             \begin{bmatrix}
-            3\\
-            0
+            2\\
+            -1
             \end{bmatrix},
             \qquad
             A\mathbf{e}_2=
             \begin{bmatrix}
-            0\\
+            2\\
             1
-            \end{bmatrix}.
+            \end{bmatrix},
           </me>
-          Thus
-          <me>
-            \|A\mathbf{e}_1\|=3,
-            \qquad
-            \|A\mathbf{e}_2\|=1.
-          </me>
-          Also
+          so <m>\|A\mathbf{e}_1\|=\|A\mathbf{e}_2\|=\sqrt5</m>.
+        </p>
+        <p>
+          Next,
           <me>
             A^TA=
             \begin{bmatrix}
-            3 \amp 0\\
-            0 \amp 1
-            \end{bmatrix}^T
+            2 \amp -1\\
+            2 \amp 1
+            \end{bmatrix}
             \begin{bmatrix}
-            3 \amp 0\\
-            0 \amp 1
+            2 \amp 2\\
+            -1 \amp 1
             \end{bmatrix}
             =
             \begin{bmatrix}
-            9 \amp 0\\
-            0 \amp 1
+            5 \amp 3\\
+            3 \amp 5
             \end{bmatrix}.
           </me>
-          The eigenvalues of <m>A^TA</m> are <m>9</m> and <m>1</m>. Therefore the singular values of <m>A</m> are
+        </p>
+        <p>
+          The characteristic polynomial is
+          <md>
+            <mrow>\det(A^TA-\lambda I)\amp=(5-\lambda)^2-9</mrow>
+            <mrow>\amp=\lambda^2-10\lambda+16.</mrow>
+          </md>
+          Setting it equal to zero and applying the quadratic formula gives
           <me>
-            \sigma_1=3,
-            \qquad
-            \sigma_2=1.
+            \lambda=\frac{10\pm\sqrt{10^2-4(16)}}{2}=\frac{10\pm 6}{2},
           </me>
-          The direction <m>\mathbf{e}_1</m> is stretched most. This is the simplest version of the question
-          <me>\max_{\|\mathbf{x}\|=1}\|A\mathbf{x}\|.</me>
+          so the eigenvalues are <m>8</m> and <m>2</m>. For <m>\lambda=8</m>, both rows of <m>(A^TA-8I)\mathbf{x}=\mathbf{0}</m> give <m>x-y=0</m>. Setting the free variable <m>y=1</m> gives <m>x=1</m>. For <m>\lambda=2</m>, both rows of <m>(A^TA-2I)\mathbf{x}=\mathbf{0}</m> give <m>x+y=0</m>. Setting the free variable <m>y=1</m> gives <m>x=-1</m>. Normalizing,
+          <me>
+            \mathbf{v}_1=\frac{1}{\sqrt2}
+            \begin{bmatrix}
+            1\\
+            1
+            \end{bmatrix},
+            \qquad
+            \mathbf{v}_2=\frac{1}{\sqrt2}
+            \begin{bmatrix}
+            -1\\
+            1
+            \end{bmatrix}.
+          </me>
+        </p>
+        <p>
+          The singular values are
+          <me>
+            \sigma_1=\sqrt8=2\sqrt2,
+            \qquad
+            \sigma_2=\sqrt2.
+          </me>
+        </p>
+        <p>
+          We have
+          <me>
+            A\mathbf{v}_1=\frac{1}{\sqrt2}
+            \begin{bmatrix}
+            4\\
+            0
+            \end{bmatrix}
+            =
+            \begin{bmatrix}
+            2\sqrt2\\
+            0
+            \end{bmatrix},
+            \qquad
+            A\mathbf{v}_2=\frac{1}{\sqrt2}
+            \begin{bmatrix}
+            0\\
+            2
+            \end{bmatrix}
+            =
+            \begin{bmatrix}
+            0\\
+            \sqrt2
+            \end{bmatrix}.
+          </me>
+          Their lengths are <m>2\sqrt2=\sigma_1</m> and <m>\sqrt2=\sigma_2</m>, and <m>A\mathbf{v}_1\cdot A\mathbf{v}_2=0</m>.
+        </p>
+        <p>
+          By <xref ref="fact-u6-maximum-stretch-eigenvectors"/> applied to <m>A^TA</m>, the values of <m>\|A\mathbf{x}\|^2</m> on unit vectors lie between <m>2</m> and <m>8</m>. Thus the maximum of <m>\|A\mathbf{x}\|</m> is <m>2\sqrt2</m>, attained at <m>\pm\mathbf{v}_1</m>, and the minimum is <m>\sqrt2</m>, attained at <m>\pm\mathbf{v}_2</m>. Indeed, <m>\sqrt2\leq\sqrt5\leq 2\sqrt2</m>.
+        </p>
+      </solution>
+    </activity>
+
+    <figure xml:id="fig-u6-stretch-circle-to-ellipse">
+      <caption>The matrix <m>A</m> from the preceding activity maps the unit circle (left) to an ellipse (right). The right singular vectors <m>\mathbf{v}_1</m> and <m>\mathbf{v}_2</m> map to the semi-axes <m>A\mathbf{v}_1=(2\sqrt2,0)</m> and <m>A\mathbf{v}_2=(0,\sqrt2)</m> of the ellipse. Their lengths are the singular values.</caption>
+      <image source="figures/unit6/u6-stretch-circle-to-ellipse" width="100%">
+        <shortdescription>The unit circle with arrows v1 and v2, and its image under A, an ellipse with semi-axes A v1 and A v2.</shortdescription>
+        <description>
+          <p>The left panel shows the unit circle in the <m>x_1x_2</m>-plane with arrows <m>\mathbf{v}_1=(1,1)/\sqrt2</m> and <m>\mathbf{v}_2=(-1,1)/\sqrt2</m>. An arrow labeled <m>\mathbf{x}\mapsto A\mathbf{x}</m> points to the right panel, which shows the image of the circle in the <m>y_1y_2</m>-plane. The image is an ellipse with semi-axes along the coordinate axes. The arrow <m>A\mathbf{v}_1=(2\sqrt2,0)</m> points right along the long semi-axis, and the arrow <m>A\mathbf{v}_2=(0,\sqrt2)</m> points up along the short semi-axis.</p>
+        </description>
+      </image>
+    </figure>
+
+    <activity xml:id="act-u6-crushed-direction">
+      <title>A matrix that crushes a direction (U6-LO4, U2-LO3)</title>
+      <statement>
+        <p>
+          Let
+          <me>
+            A=
+            \begin{bmatrix}
+            1 \amp 2\\
+            2 \amp 4
+            \end{bmatrix}.
+          </me>
+        </p>
+        <ol>
+          <li><p>Compute <m>A^TA</m>.</p></li>
+          <li><p>Find the eigenvalues of <m>A^TA</m> and the singular values of <m>A</m>.</p></li>
+          <li><p>Find a unit eigenvector <m>\mathbf{v}_2</m> of <m>A^TA</m> for the smaller eigenvalue, and compute <m>A\mathbf{v}_2</m>.</p></li>
+          <li><p>Find <m>\operatorname{null}(A)</m>. How is it related to <m>\mathbf{v}_2</m>?</p></li>
+          <li><p>What is the minimum of <m>\|A\mathbf{x}\|</m> over unit vectors <m>\mathbf{x}</m>? Is <m>A</m> invertible?</p></li>
+        </ol>
+      </statement>
+      <solution>
+        <p>
+          We have
+          <me>
+            A^TA=
+            \begin{bmatrix}
+            1 \amp 2\\
+            2 \amp 4
+            \end{bmatrix}
+            \begin{bmatrix}
+            1 \amp 2\\
+            2 \amp 4
+            \end{bmatrix}
+            =
+            \begin{bmatrix}
+            5 \amp 10\\
+            10 \amp 20
+            \end{bmatrix}.
+          </me>
+        </p>
+        <p>
+          The characteristic polynomial is
+          <md>
+            <mrow>\det(A^TA-\lambda I)\amp=(5-\lambda)(20-\lambda)-100</mrow>
+            <mrow>\amp=\lambda^2-25\lambda</mrow>
+            <mrow>\amp=\lambda(\lambda-25).</mrow>
+          </md>
+          The eigenvalues are <m>25</m> and <m>0</m>, so the singular values of <m>A</m> are <m>\sigma_1=5</m> and <m>\sigma_2=0</m>.
+        </p>
+        <p>
+          For <m>\lambda=0</m>, both rows of <m>A^TA\mathbf{x}=\mathbf{0}</m> give <m>x+2y=0</m>. Setting the free variable <m>y=1</m> gives <m>x=-2</m>. Thus
+          <me>
+            \mathbf{v}_2=\frac{1}{\sqrt5}
+            \begin{bmatrix}
+            -2\\
+            1
+            \end{bmatrix},
+            \qquad
+            A\mathbf{v}_2=\frac{1}{\sqrt5}
+            \begin{bmatrix}
+            -2+2\\
+            -4+4
+            \end{bmatrix}
+            =
+            \begin{bmatrix}
+            0\\
+            0
+            \end{bmatrix}.
+          </me>
+        </p>
+        <p>
+          Both rows of <m>A\mathbf{x}=\mathbf{0}</m> give <m>x+2y=0</m>, so
+          <me>
+            \operatorname{null}(A)=\operatorname{span}\left\{
+            \begin{bmatrix}
+            -2\\
+            1
+            \end{bmatrix}
+            \right\}.
+          </me>
+          The right singular vector <m>\mathbf{v}_2</m> is a unit vector in <m>\operatorname{null}(A)</m>.
+        </p>
+        <p>
+          The minimum of <m>\|A\mathbf{x}\|</m> over unit vectors is <m>\sigma_2=0</m>, attained at <m>\pm\mathbf{v}_2</m>. Since <m>A</m> sends a nonzero vector to <m>\mathbf{0}</m>, it is not invertible.
         </p>
       </solution>
     </activity>
@@ -516,12 +866,12 @@
       <title>Reading the same stretch in code (U6-LO4)</title>
       <statement>
         <p>
-          The following code repeats the previous activity using <m>A^TA</m>.
+          The following code repeats <xref ref="act-small-svd-stretch"/> using <m>A^TA</m>.
         </p>
         <program language="python"><code><![CDATA[import numpy as np
 
-A = np.array([[3., 0.],
-              [0., 1.]])
+A = np.array([[2., 2.],
+              [-1., 1.]])
 
 B = A.T @ A
 eigvals, eigvecs = np.linalg.eigh(B)
@@ -532,11 +882,11 @@ dominant_direction = eigvecs[:, -1]
 B, eigvals, singular_values, dominant_direction
 ]]></code></program>
         <p>Output:</p>
-        <pre><![CDATA[(array([[9., 0.],
-        [0., 1.]]),
- array([1., 9.]),
- array([3., 1.]),
- array([1., 0.]))]]></pre>
+        <pre><![CDATA[(array([[5., 3.],
+        [3., 5.]]),
+ array([2., 8.]),
+ array([2.82842712, 1.41421356]),
+ array([0.70710678, 0.70710678]))]]></pre>
         <ol>
           <li><p>What mathematical matrix is stored in <c>B</c>?</p></li>
           <li><p>Why are the entries of <c>eigvals</c> squared stretch factors?</p></li>
@@ -547,8 +897,8 @@ B, eigvals, singular_values, dominant_direction
       </statement>
       <solution>
         <p>
-          The matrix <c>B</c> is <m>A^TA</m>. The entries of <c>eigvals</c> are eigenvalues of <m>A^TA</m>, so they are values of <m>\|A\mathbf{x}\|^2</m> for special unit input directions. The code takes a square root because singular values measure <m>\|A\mathbf{x}\|</m>, not <m>\|A\mathbf{x}\|^2</m>. The command <c>np.linalg.eigh</c> lists eigenvalues in increasing order, so the largest eigenvalue is last, and <c>eigvecs[:, -1]</c> is its eigenvector. The largest singular value is <m>3</m>, so
-          <me>\max_{\|\mathbf{x}\|=1}\|A\mathbf{x}\|=3.</me>
+          The matrix <c>B</c> is <m>A^TA</m>. The entries of <c>eigvals</c> are eigenvalues of <m>A^TA</m>, so they are values of <m>\|A\mathbf{x}\|^2</m> for special unit input directions. The code takes a square root because singular values measure <m>\|A\mathbf{x}\|</m>, not <m>\|A\mathbf{x}\|^2</m>. The command <c>np.linalg.eigh</c> lists eigenvalues in increasing order, so the largest eigenvalue is last, and <c>eigvecs[:, -1]</c> is its eigenvector, here <m>\mathbf{v}_1=(1,1)/\sqrt2</m>. The largest singular value is <m>2\sqrt2\approx 2.828</m>, so
+          <me>\max_{\|\mathbf{x}\|=1}\|A\mathbf{x}\|=2\sqrt2.</me>
         </p>
       </solution>
     </activity>
@@ -587,8 +937,7 @@ B, eigvals, singular_values, dominant_direction
           </me>
           Let <m>Z</m> be the <m>n\times d</m> matrix whose <m>i</m>-th row is <m>\mathbf{z}_i^T</m>. The covariance matrix is
           <md>
-            <mrow>C</mrow>
-            <mrow>\amp=\frac1n Z^TZ</mrow>
+            <mrow>C\amp=\frac1n Z^TZ</mrow>
             <mrow>\amp=\frac1n\sum_{i=1}^n \mathbf{z}_i\mathbf{z}_i^T.</mrow>
           </md>
         </p>
@@ -596,8 +945,95 @@ B, eigvals, singular_values, dominant_direction
     </definition>
 
     <p>
+      The diagonal entry <m>c_{jj}</m> of <m>C</m> is the average of the squared centered values of feature <m>j</m>. It is the <term>variance</term> of that feature. For <m>j\neq k</m>, the entry <m>c_{jk}</m> is the average product of the centered values of features <m>j</m> and <m>k</m>. It is positive when the two features tend to lie above their means together, and negative when one tends to lie above its mean while the other lies below.
+    </p>
+
+    <p>
       Some conventions divide by <m>n-1</m> instead of <m>n</m>. This multiplies every covariance eigenvalue by the same positive constant and does not change the eigenvectors.
     </p>
+
+    <activity xml:id="act-u6-centering-small-data-set">
+      <title>Centering a small data set (U6-LO5)</title>
+      <statement>
+        <p>
+          The rows of
+          <me>
+            X=
+            \begin{bmatrix}
+            4 \amp 3\\
+            3 \amp 4\\
+            0 \amp 1\\
+            1 \amp 0
+            \end{bmatrix}
+          </me>
+          are four data points in <m>\R^2</m>.
+        </p>
+        <ol>
+          <li><p>Compute the mean <m>\bar{\mathbf{x}}</m> and the centered data matrix <m>Z</m>.</p></li>
+          <li>
+            <p>
+              Compute
+              <me>
+                C=\frac14Z^TZ.
+              </me>
+            </p>
+          </li>
+          <li><p>Is the off-diagonal entry of <m>C</m> positive or negative? What does its sign say about the data?</p></li>
+        </ol>
+      </statement>
+      <solution>
+        <p>
+          The mean is
+          <me>
+            \bar{\mathbf{x}}
+            =
+            \begin{bmatrix}
+            2\\
+            2
+            \end{bmatrix}.
+          </me>
+          Therefore
+          <me>
+            Z=
+            \begin{bmatrix}
+            2 \amp 1\\
+            1 \amp 2\\
+            -2 \amp -1\\
+            -1 \amp -2
+            \end{bmatrix}.
+          </me>
+        </p>
+        <p>
+          We calculate
+          <md>
+            <mrow>C\amp=\frac14Z^TZ</mrow>
+            <mrow>\amp=\frac14
+            \begin{bmatrix}
+            10 \amp 8\\
+            8 \amp 10
+            \end{bmatrix}</mrow>
+            <mrow>\amp=
+            \begin{bmatrix}
+            5/2 \amp 2\\
+            2 \amp 5/2
+            \end{bmatrix}.</mrow>
+          </md>
+        </p>
+        <p>
+          The off-diagonal entry is <m>2\gt 0</m>. The points <m>(4,3)</m> and <m>(3,4)</m> lie above the mean in both coordinates, and the points <m>(0,1)</m> and <m>(1,0)</m> lie below the mean in both coordinates. The two features tend to lie above or below their means together.
+        </p>
+      </solution>
+    </activity>
+
+    <figure xml:id="fig-u6-pca-centering">
+      <caption>The data points from the preceding activity with their mean <m>\bar{\mathbf{x}}=(2,2)</m> (left), and the centered points <m>\mathbf{z}_i=\mathbf{x}_i-\bar{\mathbf{x}}</m> (right). Centering moves the mean to the origin. The positive off-diagonal entry of <m>C</m> reflects the upward trend of the points.</caption>
+      <image source="figures/unit6/u6-pca-centering" width="100%">
+        <shortdescription>Four data points with their mean, and the same points after subtracting the mean.</shortdescription>
+        <description>
+          <p>The left panel shows the data points <m>\mathbf{x}_1=(4,3)</m>, <m>\mathbf{x}_2=(3,4)</m>, <m>\mathbf{x}_3=(0,1)</m>, and <m>\mathbf{x}_4=(1,0)</m>, with their mean <m>\bar{\mathbf{x}}=(2,2)</m> marked in a different color. An arrow labeled <m>-\bar{\mathbf{x}}</m> points to the right panel, which shows the centered points <m>\mathbf{z}_1=(2,1)</m>, <m>\mathbf{z}_2=(1,2)</m>, <m>\mathbf{z}_3=(-2,-1)</m>, and <m>\mathbf{z}_4=(-1,-2)</m>, with the mean now at the origin.</p>
+        </description>
+      </image>
+    </figure>
 
     <paragraphs xml:id="par-u6-pca-scores-captured-variation">
       <title>Scores and captured variation</title>
@@ -614,22 +1050,112 @@ B, eigvals, singular_values, dominant_direction
         </me>
         Its average squared score is
         <md>
-          <mrow>\frac1n\sum_{i=1}^n t_i^2</mrow>
-          <mrow>\amp=\frac1n\|Z\mathbf{v}\|^2</mrow>
+          <mrow>\frac1n\sum_{i=1}^n t_i^2\amp=\frac1n\|Z\mathbf{v}\|^2</mrow>
           <mrow>\amp=\mathbf{v}^TC\mathbf{v}.</mrow>
         </md>
-        Thus captured variation is a quadratic form.
+        Thus captured variation is a quadratic form. Since it equals <m>\frac1n\|Z\mathbf{v}\|^2</m>, maximizing captured variation is the maximum-stretch problem of <xref ref="sec-maximum-stretch-svd"/> for the matrix <m>Z</m>.
       </p>
       <p>
         The matrix <m>C</m> is symmetric. Also,
         <md>
-          <mrow>\mathbf{v}^TC\mathbf{v}</mrow>
-          <mrow>\amp=\frac1n\|Z\mathbf{v}\|^2</mrow>
+          <mrow>\mathbf{v}^TC\mathbf{v}\amp=\frac1n\|Z\mathbf{v}\|^2</mrow>
           <mrow>\amp\geq 0</mrow>
         </md>
         for every <m>\mathbf{v}</m>, so the eigenvalues of <m>C</m> are nonnegative.
       </p>
     </paragraphs>
+
+    <activity xml:id="act-u6-captured-variation-directions">
+      <title>Captured variation in given directions (U6-LO5)</title>
+      <statement>
+        <p>
+          Use the matrices <m>Z</m> and <m>C</m> from <xref ref="act-u6-centering-small-data-set"/>. Consider the four unit vectors
+          <me>
+            \mathbf{e}_1,
+            \qquad
+            \frac1{\sqrt2}
+            \begin{bmatrix}
+            1\\
+            1
+            \end{bmatrix},
+            \qquad
+            \frac1{\sqrt2}
+            \begin{bmatrix}
+            1\\
+            -1
+            \end{bmatrix},
+            \qquad
+            \begin{bmatrix}
+            3/5\\
+            4/5
+            \end{bmatrix}.
+          </me>
+        </p>
+        <ol>
+          <li><p>For each unit vector <m>\mathbf{v}</m>, compute the score vector <m>\mathbf{t}=Z\mathbf{v}</m> and the average squared score <m>\frac14\|\mathbf{t}\|^2</m>.</p></li>
+          <li><p>For <m>\mathbf{v}=\mathbf{e}_1</m> and <m>\mathbf{v}=(3/5,4/5)</m>, compute <m>\mathbf{v}^TC\mathbf{v}</m> and compare with part 1.</p></li>
+          <li><p>Which of the four directions captures the most variation? Which captures the least?</p></li>
+        </ol>
+      </statement>
+      <solution>
+        <p>
+          The score vectors are
+          <me>
+            Z\mathbf{e}_1=
+            \begin{bmatrix}
+            2\\
+            1\\
+            -2\\
+            -1
+            \end{bmatrix},
+            \qquad
+            \frac1{\sqrt2}
+            \begin{bmatrix}
+            3\\
+            3\\
+            -3\\
+            -3
+            \end{bmatrix},
+            \qquad
+            \frac1{\sqrt2}
+            \begin{bmatrix}
+            1\\
+            -1\\
+            -1\\
+            1
+            \end{bmatrix},
+            \qquad
+            \begin{bmatrix}
+            2\\
+            11/5\\
+            -2\\
+            -11/5
+            \end{bmatrix}.
+          </me>
+          Their average squared scores are
+          <me>
+            \frac{10}{4}=\frac52,
+            \qquad
+            \frac{18}{4}=\frac92,
+            \qquad
+            \frac{2}{4}=\frac12,
+            \qquad
+            \frac14\left(8+\frac{242}{25}\right)=\frac{221}{50}.
+          </me>
+        </p>
+        <p>
+          For <m>\mathbf{v}=\mathbf{e}_1</m>, <m>\mathbf{v}^TC\mathbf{v}=c_{11}=5/2</m>. For <m>\mathbf{v}=(3/5,4/5)</m>,
+          <md>
+            <mrow>\mathbf{v}^TC\mathbf{v}\amp=\frac52\cdot\frac{9}{25}+2\cdot 2\cdot\frac35\cdot\frac45+\frac52\cdot\frac{16}{25}</mrow>
+            <mrow>\amp=\frac52+\frac{48}{25}=\frac{221}{50}.</mrow>
+          </md>
+          Both agree with part 1.
+        </p>
+        <p>
+          The direction <m>(1,1)/\sqrt2</m> captures the most variation, <m>9/2</m>. The direction <m>(1,-1)/\sqrt2</m> captures the least, <m>1/2</m>. The direction <m>(3/5,4/5)</m> is close to <m>(1,1)/\sqrt2</m>, and its value <m>221/50=4.42</m> is close to <m>9/2</m>.
+        </p>
+      </solution>
+    </activity>
 
     <definition xml:id="def-u6-first-principal-direction">
       <title>First principal direction</title>
@@ -654,6 +1180,93 @@ B, eigvals, singular_values, dominant_direction
         </p>
       </statement>
     </definition>
+
+    <activity xml:id="act-u6-pca-small-data-set">
+      <title>Principal directions of a small data set (U6-LO5, U5-LO3)</title>
+      <statement>
+        <p>
+          Return to the data from <xref ref="act-u6-centering-small-data-set"/>, with
+          <me>
+            Z=
+            \begin{bmatrix}
+            2 \amp 1\\
+            1 \amp 2\\
+            -2 \amp -1\\
+            -1 \amp -2
+            \end{bmatrix},
+            \qquad
+            C=
+            \begin{bmatrix}
+            5/2 \amp 2\\
+            2 \amp 5/2
+            \end{bmatrix}.
+          </me>
+        </p>
+        <ol>
+          <li><p>Find the eigenvalues of <m>C</m> and an orthonormal basis of eigenvectors. Choose <m>\mathbf{v}_1</m> for the larger eigenvalue and <m>\mathbf{v}_2</m> for the smaller eigenvalue.</p></li>
+          <li>
+            <p>
+              Compute the first principal-component score vector
+              <me>
+                \mathbf{t}_1=Z\mathbf{v}_1.
+              </me>
+            </p>
+          </li>
+          <li><p>Compare <m>\lambda_1</m> with the four values in <xref ref="act-u6-captured-variation-directions"/>. Why can none of them be larger than <m>\lambda_1</m>?</p></li>
+        </ol>
+      </statement>
+      <solution xml:id="sol-u6-pca-small-data-set">
+        <p>
+          The characteristic polynomial is
+          <me>
+            \det(C-\lambda I)=\left(\frac52-\lambda\right)^2-4,
+          </me>
+          so <m>5/2-\lambda=\pm 2</m>. The eigenvalues are
+          <me>
+            \lambda_1=\frac92,
+            \qquad
+            \lambda_2=\frac12.
+          </me>
+          For <m>\lambda_1</m>, both rows of <m>(C-\lambda_1I)\mathbf{x}=\mathbf{0}</m> give <m>x-y=0</m>. For <m>\lambda_2</m>, both rows of <m>(C-\lambda_2I)\mathbf{x}=\mathbf{0}</m> give <m>x+y=0</m>. Corresponding unit eigenvectors are
+          <me>
+            \mathbf{v}_1
+            =
+            \frac1{\sqrt2}
+            \begin{bmatrix}
+            1\\
+            1
+            \end{bmatrix},
+            \qquad
+            \mathbf{v}_2
+            =
+            \frac1{\sqrt2}
+            \begin{bmatrix}
+            1\\
+            -1
+            \end{bmatrix}.
+          </me>
+        </p>
+        <p>
+          The first score vector is
+          <me>
+            \mathbf{t}_1
+            =
+            Z\mathbf{v}_1
+            =
+            \frac1{\sqrt2}
+            \begin{bmatrix}
+            3\\
+            3\\
+            -3\\
+            -3
+            \end{bmatrix}.
+          </me>
+        </p>
+        <p>
+          The four values <m>5/2</m>, <m>9/2</m>, <m>1/2</m>, and <m>221/50</m> are all at most <m>\lambda_1=9/2</m>. By <xref ref="fact-u6-maximum-stretch-eigenvectors"/>, <m>\lambda_1</m> is the maximum of <m>\mathbf{v}^TC\mathbf{v}</m> over all unit vectors, so no direction captures more. The direction <m>(1,1)/\sqrt2=\mathbf{v}_1</m> attains it.
+        </p>
+      </solution>
+    </activity>
 
     <paragraphs xml:id="par-u6-pca-reconstruction-view">
       <title>Reconstruction view</title>
@@ -702,41 +1315,13 @@ B, eigvals, singular_values, dominant_direction
       </p>
     </paragraphs>
 
-    <activity xml:id="act-u6-pca-small-data-set">
-      <title>Principal directions of a small data set (U6-LO5, U5-LO3, U4-LO3)</title>
+    <activity xml:id="act-u6-reconstruction-small-data-set">
+      <title>Reconstruction from one principal direction (U6-LO5, U4-LO3)</title>
       <statement>
         <p>
-          The rows of
-          <me>
-            X=
-            \begin{bmatrix}
-            4 \amp 3\\
-            3 \amp 4\\
-            0 \amp 1\\
-            1 \amp 0
-            \end{bmatrix}
-          </me>
-          are four data points in <m>\R^2</m>.
+          Use <m>Z</m>, <m>\mathbf{v}_1</m>, and <m>\mathbf{t}_1</m> from <xref ref="act-u6-pca-small-data-set"/>.
         </p>
         <ol>
-          <li><p>Compute the mean <m>\bar{\mathbf{x}}</m> and the centered data matrix <m>Z</m>.</p></li>
-          <li>
-            <p>
-              Compute
-              <me>
-                C=\frac14Z^TZ.
-              </me>
-            </p>
-          </li>
-          <li><p>Find the eigenvalues of <m>C</m> and an orthonormal basis of eigenvectors. Choose <m>\mathbf{v}_1</m> for the larger eigenvalue and <m>\mathbf{v}_2</m> for the smaller eigenvalue.</p></li>
-          <li>
-            <p>
-              Compute the first principal-component score vector
-              <me>
-                \mathbf{t}_1=Z\mathbf{v}_1.
-              </me>
-            </p>
-          </li>
           <li>
             <p>
               For the first centered point <m>\mathbf{z}_1</m>, compute
@@ -765,17 +1350,16 @@ B, eigvals, singular_values, dominant_direction
           </li>
           <li>
             <p>
-              Form
+              Compute the reconstruction residuals <m>\mathbf{r}_i</m> for all four centered points. Check that
               <me>
-                V=
-                \begin{bmatrix}
-                \mathbf{v}_1 \amp \mathbf{v}_2
-                \end{bmatrix}
+                \sum_{i=1}^4\|\mathbf{z}_i\|^2
+                =
+                \sum_{i=1}^4 t_i^2
+                +
+                \sum_{i=1}^4\|\mathbf{r}_i\|^2.
               </me>
-              and compute <m>V^TCV</m>.
             </p>
           </li>
-          <li><p>What fraction of the total centered variation is captured by the first principal direction?</p></li>
           <li>
             <p>
               Describe the affine line
@@ -786,87 +1370,7 @@ B, eigvals, singular_values, dominant_direction
           </li>
         </ol>
       </statement>
-      <solution xml:id="sol-u6-pca-small-data-set">
-        <p>
-          The mean is
-          <me>
-            \bar{\mathbf{x}}
-            =
-            \begin{bmatrix}
-            2\\
-            2
-            \end{bmatrix}.
-          </me>
-          Therefore
-          <me>
-            Z=
-            \begin{bmatrix}
-            2 \amp 1\\
-            1 \amp 2\\
-            -2 \amp -1\\
-            -1 \amp -2
-            \end{bmatrix}.
-          </me>
-        </p>
-        <p>
-          We calculate
-          <md>
-            <mrow>C</mrow>
-            <mrow>\amp=\frac14Z^TZ</mrow>
-            <mrow>\amp=\frac14
-            \begin{bmatrix}
-            10 \amp 8\\
-            8 \amp 10
-            \end{bmatrix}</mrow>
-            <mrow>\amp=
-            \begin{bmatrix}
-            5/2 \amp 2\\
-            2 \amp 5/2
-            \end{bmatrix}.</mrow>
-          </md>
-        </p>
-        <p>
-          The eigenvalues are
-          <me>
-            \lambda_1=\frac92,
-            \qquad
-            \lambda_2=\frac12.
-          </me>
-          Corresponding unit eigenvectors are
-          <me>
-            \mathbf{v}_1
-            =
-            \frac1{\sqrt2}
-            \begin{bmatrix}
-            1\\
-            1
-            \end{bmatrix},
-            \qquad
-            \mathbf{v}_2
-            =
-            \frac1{\sqrt2}
-            \begin{bmatrix}
-            1\\
-            -1
-            \end{bmatrix}.
-          </me>
-        </p>
-        <p>
-          The first score vector is
-          <me>
-            \mathbf{t}_1
-            =
-            Z\mathbf{v}_1
-            =
-            \frac1{\sqrt2}
-            \begin{bmatrix}
-            3\\
-            3\\
-            -3\\
-            -3
-            \end{bmatrix}.
-          </me>
-        </p>
+      <solution>
         <p>
           For
           <me>
@@ -925,34 +1429,24 @@ B, eigvals, singular_values, dominant_direction
           </me>
         </p>
         <p>
-          With
+          The projections of the four centered points are <m>\pm(3/2,3/2)</m>, and the residuals are
           <me>
-            V
-            =
-            \frac1{\sqrt2}
+            \mathbf{r}_1=\mathbf{r}_4=
             \begin{bmatrix}
-            1 \amp 1\\
-            1 \amp -1
+            1/2\\
+            -1/2
             \end{bmatrix},
-          </me>
-          we obtain
-          <me>
-            V^TCV
-            =
+            \qquad
+            \mathbf{r}_2=\mathbf{r}_3=
             \begin{bmatrix}
-            9/2 \amp 0\\
-            0 \amp 1/2
+            -1/2\\
+            1/2
             \end{bmatrix}.
           </me>
-        </p>
-        <p>
-          The first direction captures the fraction
-          <md>
-            <mrow>\frac{\lambda_1}{\lambda_1+\lambda_2}</mrow>
-            <mrow>\amp=\frac{9/2}{9/2+1/2}</mrow>
-            <mrow>\amp=\frac9{10}</mrow>
-          </md>
-          of the total centered variation.
+          Each <m>\mathbf{z}_i</m> has <m>\|\mathbf{z}_i\|^2=5</m>, each <m>t_i^2=9/2</m>, and each <m>\|\mathbf{r}_i\|^2=1/2</m>. Therefore
+          <me>
+            20=18+2.
+          </me>
         </p>
         <p>
           Finally,
@@ -981,6 +1475,16 @@ B, eigvals, singular_values, dominant_direction
       </solution>
     </activity>
 
+    <figure xml:id="fig-u6-pca-projection">
+      <caption>The centered points from the preceding activity and the line spanned by <m>\mathbf{v}_1=(1,1)/\sqrt2</m>. Each dashed segment is a reconstruction residual <m>\mathbf{r}_i</m>, perpendicular to the line. The hollow dots are the projections <m>\widehat{\mathbf{z}}_i</m>; the points <m>\mathbf{z}_1</m> and <m>\mathbf{z}_2</m> both project to <m>(3/2,3/2)</m>.</caption>
+      <image source="figures/unit6/u6-pca-projection" width="70%">
+        <shortdescription>Four centered points, the line spanned by v1, and dashed perpendicular segments from each point to the line.</shortdescription>
+        <description>
+          <p>The four centered points are drawn with the line through the origin spanned by <m>\mathbf{v}_1=(1,1)/\sqrt2</m>. Dashed segments join each point to its orthogonal projection on the line, marked with a hollow dot. The points <m>\mathbf{z}_1=(2,1)</m> and <m>\mathbf{z}_2=(1,2)</m> both project to <m>(3/2,3/2)</m>, and the other two both project to <m>(-3/2,-3/2)</m>. For <m>\mathbf{z}_1</m>, the projection <m>\widehat{\mathbf{z}}_1</m> and the residual <m>\mathbf{r}_1</m> are labeled, with a right-angle mark where the residual meets the line.</p>
+        </description>
+      </image>
+    </figure>
+
     <definition xml:id="def-u6-second-principal-direction">
       <title>Second principal direction</title>
       <statement>
@@ -999,68 +1503,11 @@ B, eigvals, singular_values, dominant_direction
           </me>
           In <m>\R^2</m>, the second constraint leaves only one axis, up to sign. In higher dimensions, it restricts the optimization to the unit vectors orthogonal to <m>\mathbf{v}_1</m>.
         </p>
+        <p>
+          Let the eigenvalues of <m>C</m> be <m>\lambda_1\geq\lambda_2\geq\cdots\geq\lambda_d</m>. By <xref ref="fact-u6-second-principal-direction-eigenvector"/>, <m>\mathbf{v}_2</m> may be chosen as a unit eigenvector of <m>C</m> for <m>\lambda_2</m> that is orthogonal to <m>\mathbf{v}_1</m>. The maximum captured variation is <m>\lambda_2</m>.
+        </p>
       </statement>
     </definition>
-
-    <fact xml:id="fact-u6-second-principal-direction-eigenvector">
-      <title>The second principal direction is another eigenvector</title>
-      <statement>
-        <p>
-          Let the eigenvalues of <m>C</m> be ordered so that
-          <me>
-            \lambda_1\geq\lambda_2\geq\cdots\geq\lambda_d.
-          </me>
-          If <m>\mathbf{v}_1</m> is a unit eigenvector for <m>\lambda_1</m>, then a second principal direction may be chosen as a unit eigenvector <m>\mathbf{v}_2</m> for <m>\lambda_2</m> that is orthogonal to <m>\mathbf{v}_1</m>.
-        </p>
-      </statement>
-      <proof>
-        <p>
-          On the feasible set, the gradients of the two constraints are
-          <me>
-            2\mathbf{v}
-            \qquad\text{and}\qquad
-            \mathbf{v}_1.
-          </me>
-          They are nonzero and orthogonal, so they are linearly independent by <xref ref="thm-6-1-orthogonality-independent"/>. Thus <xref ref="thm-u6-lagrange-multiplier-several-constraints"/> applies.
-        </p>
-        <p>
-          Define
-          <me>
-            L(\mathbf{v},\mu,\nu)
-            =
-            \mathbf{v}^TC\mathbf{v}
-            -
-            \mu(\mathbf{v}^T\mathbf{v}-1)
-            -
-            \nu\mathbf{v}^T\mathbf{v}_1.
-          </me>
-          The stationarity equation is
-          <me>
-            2C\mathbf{v}
-            =
-            2\mu\mathbf{v}+\nu\mathbf{v}_1.
-          </me>
-        </p>
-        <p>
-          Take the dot product with <m>\mathbf{v}_1</m>. Since <m>C</m> is symmetric,
-          <md>
-            <mrow>\mathbf{v}_1^TC\mathbf{v}</mrow>
-            <mrow>\amp=(C\mathbf{v}_1)^T\mathbf{v}</mrow>
-            <mrow>\amp=\lambda_1\mathbf{v}_1^T\mathbf{v}</mrow>
-            <mrow>\amp=0.</mrow>
-          </md>
-          The first constraint term also has zero dot product with <m>\mathbf{v}_1</m>. Since
-          <me>
-            \|\mathbf{v}_1\|=1,
-          </me>
-          it follows that <m>\nu=0</m>. Hence
-          <me>
-            C\mathbf{v}=\mu\mathbf{v}.
-          </me>
-          Thus a constrained critical direction is an eigenvector of <m>C</m>. Among the eigenvectors orthogonal to <m>\mathbf{v}_1</m>, the largest remaining value of the quadratic form is <m>\lambda_2</m>.
-        </p>
-      </proof>
-    </fact>
 
     <p>
       More generally, the <m>j</m>-th principal direction maximizes
@@ -1071,7 +1518,7 @@ B, eigvals, singular_values, dominant_direction
       <me>
         \mathbf{v}_1,\ldots,\mathbf{v}_{j-1}.
       </me>
-      The same argument gives a unit eigenvector for <m>\lambda_j</m>. If an eigenvalue is repeated, the individual principal directions inside its eigenspace are not unique, but their span is fixed.
+      The argument of <xref ref="fact-u6-second-principal-direction-eigenvector"/> gives a unit eigenvector for <m>\lambda_j</m>. If an eigenvalue is repeated, the individual principal directions inside its eigenspace are not unique, but their span is fixed.
     </p>
 
     <paragraphs xml:id="par-u6-pca-principal-coordinates">
@@ -1107,17 +1554,182 @@ B, eigvals, singular_values, dominant_direction
         Thus <m>\lambda_j</m> is the average squared score in the <m>j</m>-th principal direction, while the off-diagonal entries are zero.
       </p>
       <p>
-        The total centered variation is
+        The <term>total centered variation</term> is the average squared length of the centered data vectors,
         <me>
-          \lambda_1+\cdots+\lambda_d.
+          \frac1n\sum_{i=1}^n\|\mathbf{z}_i\|^2.
         </me>
-        When the centered data are not all zero, the fraction captured by the first <m>k</m> principal directions is
+        The <m>i</m>-th row of <m>T</m> is <m>\mathbf{z}_i^TV</m>, the transpose of <m>V^T\mathbf{z}_i</m>. Since <m>V</m> is orthogonal, <xref ref="lem-orthogonal-matrix-properties"/> gives <m>\|V^T\mathbf{z}_i\|=\|\mathbf{z}_i\|</m>. Writing <m>t_{ij}</m> for the entries of <m>T</m>,
+        <md>
+          <mrow>\frac1n\sum_{i=1}^n\|\mathbf{z}_i\|^2\amp=\sum_{j=1}^d\frac1n\sum_{i=1}^n t_{ij}^2</mrow>
+          <mrow>\amp=\lambda_1+\cdots+\lambda_d,</mrow>
+        </md>
+        since <m>\frac1n\sum_i t_{ij}^2</m> is the <m>j</m>-th diagonal entry of <m>\frac1nT^TT</m>. When the centered data are not all zero, the fraction captured by the first <m>k</m> principal directions is
         <me>
           \frac{\lambda_1+\cdots+\lambda_k}
           {\lambda_1+\cdots+\lambda_d}.
         </me>
       </p>
     </paragraphs>
+
+    <activity xml:id="act-u6-principal-coordinates-small-data-set">
+      <title>Principal coordinates of the small data set (U6-LO5)</title>
+      <statement>
+        <p>
+          Use <m>Z</m>, <m>C</m>, <m>\mathbf{v}_1</m>, and <m>\mathbf{v}_2</m> from <xref ref="act-u6-pca-small-data-set"/>.
+        </p>
+        <ol>
+          <li>
+            <p>
+              Form
+              <me>
+                V=
+                \begin{bmatrix}
+                \mathbf{v}_1 \amp \mathbf{v}_2
+                \end{bmatrix}
+              </me>
+              and compute <m>V^TCV</m>.
+            </p>
+          </li>
+          <li><p>Compute the principal-coordinate matrix <m>T=ZV</m> and the matrix <m>\frac14T^TT</m>.</p></li>
+          <li><p>Compute the total centered variation <m>\frac14\sum_{i=1}^4\|\mathbf{z}_i\|^2</m>, and check that it equals <m>\lambda_1+\lambda_2</m>.</p></li>
+          <li><p>What fraction of the total centered variation is captured by the first principal direction?</p></li>
+        </ol>
+      </statement>
+      <solution>
+        <p>
+          With
+          <me>
+            V
+            =
+            \frac1{\sqrt2}
+            \begin{bmatrix}
+            1 \amp 1\\
+            1 \amp -1
+            \end{bmatrix},
+          </me>
+          we obtain
+          <me>
+            V^TCV
+            =
+            \begin{bmatrix}
+            9/2 \amp 0\\
+            0 \amp 1/2
+            \end{bmatrix}.
+          </me>
+        </p>
+        <p>
+          The principal-coordinate matrix is
+          <me>
+            T=ZV=
+            \frac1{\sqrt2}
+            \begin{bmatrix}
+            3 \amp 1\\
+            3 \amp -1\\
+            -3 \amp -1\\
+            -3 \amp 1
+            \end{bmatrix},
+          </me>
+          so
+          <me>
+            \frac14T^TT
+            =
+            \frac18
+            \begin{bmatrix}
+            36 \amp 0\\
+            0 \amp 4
+            \end{bmatrix}
+            =
+            \begin{bmatrix}
+            9/2 \amp 0\\
+            0 \amp 1/2
+            \end{bmatrix}.
+          </me>
+          This agrees with <m>V^TCV</m>.
+        </p>
+        <p>
+          Each centered point has <m>\|\mathbf{z}_i\|^2=5</m>, so the total centered variation is
+          <me>
+            \frac14(5+5+5+5)=5=\frac92+\frac12.
+          </me>
+        </p>
+        <p>
+          The first direction captures the fraction
+          <md>
+            <mrow>\frac{\lambda_1}{\lambda_1+\lambda_2}\amp=\frac{9/2}{9/2+1/2}</mrow>
+            <mrow>\amp=\frac9{10}</mrow>
+          </md>
+          of the total centered variation.
+        </p>
+      </solution>
+    </activity>
+
+    <activity xml:id="act-u6-pca-three-features">
+      <title>Principal directions from a <m>3\times 3</m> covariance matrix (U6-LO5, U5-LO3)</title>
+      <statement>
+        <p>
+          Suppose a centered data set in <m>\R^3</m> has covariance matrix
+          <me>
+            C=
+            \begin{bmatrix}
+            1 \amp 0 \amp -1\\
+            0 \amp 1 \amp 2\\
+            -1 \amp 2 \amp 5
+            \end{bmatrix}.
+          </me>
+          This is the matrix <m>B</m> from <xref ref="act-u6-second-extremal-direction-3d"/>. Its eigenvalues are <m>6</m>, <m>1</m>, and <m>0</m>, with unit eigenvectors
+          <me>
+            \mathbf{v}_1=\frac{1}{\sqrt{30}}
+            \begin{bmatrix}
+            -1\\
+            2\\
+            5
+            \end{bmatrix},
+            \qquad
+            \mathbf{v}_2=\frac{1}{\sqrt5}
+            \begin{bmatrix}
+            2\\
+            1\\
+            0
+            \end{bmatrix},
+            \qquad
+            \mathbf{v}_3=\frac{1}{\sqrt6}
+            \begin{bmatrix}
+            1\\
+            -2\\
+            1
+            \end{bmatrix}.
+          </me>
+        </p>
+        <ol>
+          <li><p>What are the first, second, and third principal directions, and how much variation does each capture?</p></li>
+          <li><p>What fraction of the total centered variation is captured by the first principal direction? By the first two?</p></li>
+          <li><p>The average squared score in direction <m>\mathbf{v}_3</m> is <m>\lambda_3=0</m>. Explain why every centered data point has score <m>0</m> in this direction.</p></li>
+          <li><p>Conclude that every centered data point lies in a plane through the origin, and find an equation for this plane.</p></li>
+        </ol>
+      </statement>
+      <solution>
+        <p>
+          The principal directions are <m>\mathbf{v}_1</m>, <m>\mathbf{v}_2</m>, and <m>\mathbf{v}_3</m>, in that order. They capture the variation <m>6</m>, <m>1</m>, and <m>0</m>.
+        </p>
+        <p>
+          The total centered variation is <m>6+1+0=7</m>. The first direction captures the fraction <m>6/7</m>, and the first two capture <m>7/7=1</m>.
+        </p>
+        <p>
+          Let <m>t_i=\mathbf{v}_3^T\mathbf{z}_i</m>. Then
+          <me>
+            \frac1n\sum_{i=1}^n t_i^2=0.
+          </me>
+          Each <m>t_i^2</m> is nonnegative, so every <m>t_i</m> is <m>0</m>.
+        </p>
+        <p>
+          Thus every centered data point is orthogonal to <m>(1,-2,1)</m>. If <m>\mathbf{z}_i=(x,y,z)</m>, then
+          <me>
+            x-2y+z=0.
+          </me>
+          This is the plane spanned by <m>\mathbf{v}_1</m> and <m>\mathbf{v}_2</m>. The original data points lie in the parallel plane through <m>\bar{\mathbf{x}}</m>.
+        </p>
+      </solution>
+    </activity>
 
     <paragraphs xml:id="par-u6-pca-linear-regression">
       <title>PCA and linear regression</title>
@@ -1134,6 +1746,94 @@ B, eigvals, singular_values, dominant_direction
         Thus PCA and linear regression can choose different best-fit lines for the same data.
       </p>
     </paragraphs>
+
+    <activity xml:id="act-u6-pca-versus-regression">
+      <title>PCA and regression on the same data (U6-LO5, U4-LO5)</title>
+      <statement>
+        <p>
+          Return to the data points
+          <me>
+            (4,3),\qquad(3,4),\qquad(0,1),\qquad(1,0)
+          </me>
+          from <xref ref="act-u6-centering-small-data-set"/>, and write each point as <m>(s_i,y_i)</m>.
+        </p>
+        <ol>
+          <li><p>Use the normal equations to fit the regression line <m>\widehat y=c_0+c_1s</m>. Use Gaussian elimination to solve them.</p></li>
+          <li><p>Compute the vertical residuals <m>y_i-\widehat y_i</m> and their sum of squares.</p></li>
+          <li><p>The first principal direction gives the line <m>y=s</m>, as in <xref ref="act-u6-reconstruction-small-data-set"/>. Compute the vertical residuals <m>y_i-s_i</m> for this line and their sum of squares.</p></li>
+          <li><p>Which line has the smaller sum of squared vertical residuals? Explain why this is expected.</p></li>
+          <li><p>Check that the regression line passes through <m>\bar{\mathbf{x}}=(2,2)</m>. Use the reconstruction view to explain why its sum of squared perpendicular residuals is at least <m>2</m>, the value found for the PCA line.</p></li>
+        </ol>
+      </statement>
+      <solution>
+        <p>
+          The design matrix <m>M</m> has rows <m>(1,s_i)</m>, so
+          <me>
+            M^TM=
+            \begin{bmatrix}
+            4 \amp 8\\
+            8 \amp 26
+            \end{bmatrix},
+            \qquad
+            M^T\mathbf{y}=
+            \begin{bmatrix}
+            8\\
+            24
+            \end{bmatrix}.
+          </me>
+          Normalize the first pivot with <m>R_1\to\frac14R_1</m>, eliminate below it with <m>R_2\to R_2-8R_1</m>, and normalize the second pivot with <m>R_2\to\frac1{10}R_2</m>:
+          <me>
+            \left[\begin{array}{cc|c}
+            4 \amp 8 \amp 8\\
+            8 \amp 26 \amp 24
+            \end{array}\right]
+            \to
+            \left[\begin{array}{cc|c}
+            1 \amp 2 \amp 2\\
+            0 \amp 10 \amp 8
+            \end{array}\right]
+            \to
+            \left[\begin{array}{cc|c}
+            1 \amp 2 \amp 2\\
+            0 \amp 1 \amp 4/5
+            \end{array}\right].
+          </me>
+          Back-substitution gives <m>c_1=4/5</m> and <m>c_0=2-8/5=2/5</m>. The regression line is
+          <me>
+            \widehat y=\frac25+\frac45s.
+          </me>
+        </p>
+        <p>
+          The fitted values at <m>s=4,3,0,1</m> are <m>18/5</m>, <m>14/5</m>, <m>2/5</m>, and <m>6/5</m>. The vertical residuals are
+          <me>
+            -\frac35,\qquad\frac65,\qquad\frac35,\qquad-\frac65,
+          </me>
+          and their sum of squares is
+          <me>
+            \frac{9+36+9+36}{25}=\frac{18}{5}.
+          </me>
+        </p>
+        <p>
+          For the line <m>y=s</m>, the vertical residuals are <m>-1</m>, <m>1</m>, <m>1</m>, and <m>-1</m>, and their sum of squares is <m>4</m>.
+        </p>
+        <p>
+          The regression line has the smaller sum, since <m>18/5\lt 4</m>. This is expected: regression minimizes the sum of squared vertical residuals over all lines <m>\widehat y=c_0+c_1s</m>.
+        </p>
+        <p>
+          At <m>s=2</m>, the regression line gives <m>2/5+8/5=2</m>, so it passes through <m>(2,2)</m>. Among all lines through <m>\bar{\mathbf{x}}</m>, the reconstruction view shows that the line in the first principal direction minimizes the sum of squared perpendicular residuals. That minimum is <m>2</m>, so the regression line has a sum of squared perpendicular residuals of at least <m>2</m>.
+        </p>
+      </solution>
+    </activity>
+
+    <figure xml:id="fig-u6-pca-versus-regression">
+      <caption>The data from the preceding activity with the regression line (left) and the PCA line (right). Both lines pass through the mean <m>(2,2)</m>. Regression measures vertical residuals, whose squares sum to <m>18/5</m>. PCA measures perpendicular residuals, whose squares sum to <m>2</m>.</caption>
+      <image source="figures/unit6/u6-pca-versus-regression" width="100%">
+        <shortdescription>Two panels of the same four points: a regression line with vertical residuals, and the PCA line with perpendicular residuals.</shortdescription>
+        <description>
+          <p>Both panels show the data points <m>(4,3)</m>, <m>(3,4)</m>, <m>(0,1)</m>, and <m>(1,0)</m> and their mean <m>(2,2)</m>. The left panel shows the regression line <m>\widehat y=2/5+(4/5)s</m> with vertical dashed residual segments. The right panel shows the PCA line <m>y=s</m> with dashed residual segments perpendicular to the line. The pairs <m>(4,3)</m>, <m>(3,4)</m> and <m>(0,1)</m>, <m>(1,0)</m> meet the PCA line at <m>(7/2,7/2)</m> and <m>(1/2,1/2)</m>.</p>
+        </description>
+      </image>
+    </figure>
 
     <p>
       For PCA, the principal directions come from
@@ -1161,14 +1861,14 @@ B, eigvals, singular_values, dominant_direction
     <subsection xml:id="sec-u6-review-activities">
       <title>Review activities</title>
       <p>
-        These activities interpret Python code and output for PCA and SVD: centering data, covariance matrices, principal directions, reconstruction, reduced-SVD shapes, and singular-vector identities. Reopen <xref ref="def-u6-first-principal-direction" text="custom">the definition “First principal direction”</xref> or <xref ref="def-u6-singular-value-decomposition" text="custom">the definition “Singular value decomposition”</xref> as needed.
+        These activities interpret Python code and output for PCA and SVD: centering data, covariance matrices, principal directions, reconstruction, reduced-SVD shapes, and singular-vector identities. See <xref ref="def-u6-first-principal-direction" text="custom">the definition “First principal direction”</xref> or <xref ref="def-u6-singular-value-decomposition" text="custom">the definition “Singular value decomposition”</xref> as needed.
       </p>
 
       <activity xml:id="act-u6-recap-reading-pca-computation">
         <title>Reading a PCA computation (U6-LO5)</title>
         <statement>
           <p>
-            The following code repeats part of <xref ref="act-u6-pca-small-data-set" text="custom">the activity “Principal directions of a small data set”</xref>.
+            The following code repeats the calculations for the small data set in <xref ref="act-u6-centering-small-data-set"/>, <xref ref="act-u6-pca-small-data-set"/>, <xref ref="act-u6-reconstruction-small-data-set"/>, and <xref ref="act-u6-principal-coordinates-small-data-set"/>.
           </p>
           <program language="python"><code><![CDATA[import numpy as np
 
@@ -2067,23 +2767,24 @@ lhs, rhs, np.allclose(lhs, rhs)
         <title>Quadratic forms and maximum stretch</title>
         <p><alert>Unit-sphere extrema.</alert> For a real symmetric <m>B</m>,
           <me>\min_{\|\mathbf x\|=1}\mathbf x^TB\mathbf x=\lambda_{\min}(B),\qquad \max_{\|\mathbf x\|=1}\mathbf x^TB\mathbf x=\lambda_{\max}(B).</me>
-          Unit eigenvectors for the extreme eigenvalues attain the extrema.</p>
+          Unit eigenvectors for the extreme eigenvalues attain the extrema. On the unit vectors orthogonal to a unit eigenvector for <m>\lambda_{\max}(B)</m>, the maximum is the second largest eigenvalue.</p>
         <p><alert>Matrix stretch.</alert> For <m>A\in\mathbb R^{m\times n}</m>,
           <me>\|A\mathbf x\|^2=\mathbf x^TA^TA\mathbf x,\qquad \max_{\|\mathbf x\|=1}\|A\mathbf x\|=\sqrt{\lambda_{\max}(A^TA)}=\sigma_1.</me>
-          The positive singular values are square roots of the positive eigenvalues of <m>A^TA</m>.</p>
+          The positive singular values are square roots of the positive eigenvalues of <m>A^TA</m>. The minimum of <m>\|A\mathbf x\|</m> over unit vectors is <m>\sqrt{\lambda_{\min}(A^TA)}</m>; it is <m>0</m> exactly when <m>\operatorname{null}(A)\neq\{\mathbf 0\}</m>.</p>
       </paragraphs>
       <paragraphs>
         <title>Principal directions and orthogonal reconstruction</title>
         <p><alert>Centering and covariance.</alert> For <m>X\in\mathbb R^{n\times d}</m> with data rows <m>\mathbf x_i^T</m>, let <m>\boldsymbol\mu=\frac1n\sum_i\mathbf x_i</m> and let <m>Z</m> have rows <m>(\mathbf x_i-\boldsymbol\mu)^T</m>. This book uses
           <me>C=\frac1nZ^TZ.</me>
           The symmetric matrix <m>C</m> has nonnegative eigenvalues.</p>
-        <p><alert>Principal directions.</alert> Choose orthonormal eigenvectors <m>\mathbf v_1,\ldots,\mathbf v_d</m> of <m>C</m>, ordered by <m>\lambda_1\geq\cdots\geq\lambda_d\geq0</m>. The first direction maximizes <m>\mathbf v^TC\mathbf v</m> over unit vectors; each later direction maximizes it subject to orthogonality to earlier directions.</p>
+        <p><alert>Principal directions.</alert> Choose orthonormal eigenvectors <m>\mathbf v_1,\ldots,\mathbf v_d</m> of <m>C</m>, ordered by <m>\lambda_1\geq\cdots\geq\lambda_d\geq0</m>. The first direction maximizes <m>\mathbf v^TC\mathbf v=\frac1n\|Z\mathbf v\|^2</m> over unit vectors, so it is the most-stretched unit input for <m>Z</m>; each later direction maximizes it subject to orthogonality to earlier directions.</p>
         <p><alert>Scores and reconstruction.</alert> Put <m>V_k=[\mathbf v_1\ \cdots\ \mathbf v_k]</m>. Then
           <me>T_k=ZV_k,\qquad \widehat Z=T_kV_k^T=ZV_kV_k^T,\qquad R=Z-\widehat Z,\quad RV_k=0.</me>
           Rows of <m>\widehat Z</m> are projections onto the chosen subspace. Add the mean vector to recover approximations in the original coordinates.</p>
-        <p><alert>Captured variation.</alert> When total variation is positive, the fraction retained by the first <m>k</m> directions is
+        <p><alert>Captured variation.</alert> The total centered variation is <m>\frac1n\sum_i\|\mathbf z_i\|^2=\lambda_1+\cdots+\lambda_d</m>. When it is positive, the fraction retained by the first <m>k</m> directions is
           <me>\frac{\lambda_1+\cdots+\lambda_k}{\lambda_1+\cdots+\lambda_d}.</me>
           Maximizing the sum of squared scores is equivalent to minimizing the sum of squared reconstruction residuals. A repeated eigenvalue permits different orthonormal choices within its eigenspace.</p>
+        <p><alert>PCA and regression.</alert> PCA chooses the line through the mean that minimizes squared perpendicular residuals. Regression treats one coordinate as the response and minimizes squared vertical residuals, so the two lines usually differ.</p>
       </paragraphs>
       <paragraphs>
         <title>Singular value decomposition</title>
@@ -2106,7 +2807,7 @@ lhs, rhs, np.allclose(lhs, rhs)
     <subsection xml:id="u6-highlights-mistakes">
       <title>Common mistakes</title>
       <p>Ignoring boundaries or constraint equations; treating every multiplier solution as an extremum; failing to compare objective values; applying the multiplier theorem when constraint gradients are dependent; or requiring the objective gradient to be parallel to every constraint gradient separately.</p>
-      <p>Dropping the unit-length condition in a quadratic-form extremum; forgetting to center before forming covariance; selecting the smallest eigenvalue for the first principal direction; confusing a direction, a score, and a reconstructed vector; dividing by a zero singular value; interchanging left and right singular vectors; or using an incomplete set of singular vectors to describe a null space.</p>
+      <p>Dropping the unit-length condition in a quadratic-form extremum; forgetting to center before forming covariance; selecting the smallest eigenvalue for the first principal direction; confusing a direction, a score, and a reconstructed vector; confusing the perpendicular residuals of PCA with the vertical residuals of regression; dividing by a zero singular value; interchanging left and right singular vectors; or using an incomplete set of singular vectors to describe a null space.</p>
     </subsection>
     <subsection xml:id="u6-highlights-connections">
       <title>Connections</title>

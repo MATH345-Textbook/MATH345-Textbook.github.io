@@ -38,7 +38,7 @@
 q_B(\mathbf{x})=\mathbf{x}^TB\mathbf{x}.
 \end{equation*}
 </div>
-<div class="para">If <span class="process-math">\(\lambda_{\min}\)</span> and <span class="process-math">\(\lambda_{\max}\)</span> are the smallest and largest eigenvalues of <span class="process-math">\(B\text{,}\)</span> then</div>
+<div class="para">If <span class="process-math">\(\lambda_{\min}\)</span> and <span class="process-math">\(\lambda_{\max}\)</span> are the <dfn class="terminology">smallest</dfn> and <dfn class="terminology">largest</dfn> <dfn class="terminology">eigenvalues</dfn> of <span class="process-math">\(B\text{,}\)</span> then</div>
 <div class="displaymath process-math">
 \begin{equation*}
 \min_{\|\mathbf{x}\|=1}q_B(\mathbf{x})
@@ -54,54 +54,55 @@ q_B(\mathbf{x})=\mathbf{x}^TB\mathbf{x}.
 \lambda_{\max}.
 \end{equation*}
 </div>
-<div class="para">These values are achieved at unit eigenvectors for <span class="process-math">\(\lambda_{\min}\)</span> and <span class="process-math">\(\lambda_{\max}\text{.}\)</span> More generally, every constrained critical point is a unit eigenvector of <span class="process-math">\(B\text{.}\)</span>
+<div class="para">These values are achieved at unit eigenvectors for <span class="process-math">\(\lambda_{\min}\)</span> and <span class="process-math">\(\lambda_{\max}\text{.}\)</span> More generally, every <dfn class="terminology">constrained critical point</dfn> is a <dfn class="terminology">unit eigenvector</dfn> of <span class="process-math">\(B\text{.}\)</span>
 </div>
 <div class="autopermalink" data-description="Paragraph"><a href="#fact-u6-maximum-stretch-eigenvectors-2-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="autopermalink" data-description="Fact 6.3.1: Extrema of a symmetric quadratic form on the unit sphere"><a href="#fact-u6-maximum-stretch-eigenvectors" title="Copy heading and permalink for Fact 6.3.1: Extrema of a symmetric quadratic form on the unit sphere">🔗</a></div></article><details class="hiddenproof born-hidden-knowl"><summary class="knowl__link"><h3 class="heading"><span class="type">Why is this true?<span class="period">.</span></span></h3></summary><article class="hiddenproof knowl__content"><div class="para logical">
-<div class="para">Use the constraint</div>
-<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/thm-u6-lagrange-multiplier.html">
+<div class="para">Let <span class="process-math">\(I\)</span> be the <span class="process-math">\(n\times n\)</span> identity matrix. Since <span class="process-math">\(I\mathbf{x}=\mathbf{x}\text{,}\)</span> we can write the unit sphere constraint as</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/act-u5-derivative-identities-least-squares.html">
 \begin{equation*}
-g(\mathbf{x})=\mathbf{x}^T\mathbf{x}=1.
+g(\mathbf{x})=\mathbf{x}^T\mathbf{x}=\mathbf{x}^TI\mathbf{x}=1.
 \end{equation*}
 </div>
-<div class="para">Since <span class="process-math">\(B\)</span> is symmetric,</div>
+<div class="para">Apply the quadratic-form gradient formula from <a href="sec-least-squares-redux.html#act-u5-derivative-identities-least-squares" class="xref" data-knowl="./knowl/xref/act-u5-derivative-identities-least-squares.html" data-reveal-label="Reveal" data-close-label="Close" title="Activity 5.5.1: Derivative identities for least squares (U3-LO3)">Activity 5.5.1</a> with matrix <span class="process-math">\(B\)</span> for the objective and matrix <span class="process-math">\(I\)</span> for the constraint function. Since <span class="process-math">\(B^T=B\)</span> and <span class="process-math">\(I^T=I\text{,}\)</span> we get</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/act-u5-derivative-identities-least-squares.html">
+\begin{align*}
+\nabla q_B(\mathbf{x})\amp=(B+B^T)\mathbf{x}=2B\mathbf{x},\\
+\nabla g(\mathbf{x})\amp=(I+I^T)\mathbf{x}=2I\mathbf{x}=2\mathbf{x}.
+\end{align*}
+</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#fact-u6-maximum-stretch-eigenvectors-3-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">On the unit sphere, <span class="process-math">\(\|\mathbf{x}\|=1\text{,}\)</span> so <span class="process-math">\(\nabla g(\mathbf{x})=2\mathbf{x}\neq\mathbf{0}\text{.}\)</span> By <a href="sec-lagrange-multipliers.html#thm-u6-lagrange-multiplier" class="xref" data-knowl="./knowl/xref/thm-u6-lagrange-multiplier.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 6.2.4: Lagrange multiplier theorem">Theorem 6.2.4</a>, a constrained extremum satisfies <span class="process-math">\(\nabla q_B(\mathbf{x})=\mu\nabla g(\mathbf{x})\text{.}\)</span> Substituting the two gradients gives</div>
 <div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/thm-u6-lagrange-multiplier.html">
 \begin{equation*}
-\nabla q_B(\mathbf{x})=2B\mathbf{x},
-\qquad
-\nabla g(\mathbf{x})=2\mathbf{x}.
+2B\mathbf{x}=\mu(2\mathbf{x}).
 \end{equation*}
 </div>
-<div class="para">On the unit sphere, <span class="process-math">\(\nabla g(\mathbf{x})\neq\mathbf{0}\text{,}\)</span> so <a href="sec-lagrange-multipliers.html#thm-u6-lagrange-multiplier" class="xref" data-knowl="./knowl/xref/thm-u6-lagrange-multiplier.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 6.2.4: Lagrange multiplier theorem">Theorem 6.2.4</a> applies. Its equations are</div>
-<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/thm-u6-lagrange-multiplier.html">
-\begin{equation*}
-2B\mathbf{x}=2\mu\mathbf{x},
-\end{equation*}
-</div>
-<div class="para">or</div>
+<div class="para">Dividing by <span class="process-math">\(2\)</span> gives</div>
 <div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/thm-u6-lagrange-multiplier.html">
 \begin{equation*}
 B\mathbf{x}=\mu\mathbf{x}.
 \end{equation*}
 </div>
 <div class="para">Thus the constrained critical points are unit eigenvectors of <span class="process-math">\(B\text{.}\)</span> In this calculation, the Lagrange multiplier <span class="process-math">\(\mu\)</span> is the corresponding eigenvalue.</div>
-<div class="autopermalink" data-description="Paragraph"><a href="#fact-u6-maximum-stretch-eigenvectors-3-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" data-description="Paragraph"><a href="#fact-u6-maximum-stretch-eigenvectors-3-2" title="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="para logical">
 <div class="para">If <span class="process-math">\(B\mathbf{x}=\lambda\mathbf{x}\)</span> and <span class="process-math">\(\|\mathbf{x}\|=1\text{,}\)</span> then</div>
 <div class="displaymath process-math">
 \begin{align*}
-q_B(\mathbf{x})\\
-\amp=\mathbf{x}^TB\mathbf{x}\\
+q_B(\mathbf{x})\amp=\mathbf{x}^TB\mathbf{x}\\
 \amp=\mathbf{x}^T(\lambda\mathbf{x})\\
 \amp=\lambda\|\mathbf{x}\|^2\\
 \amp=\lambda.
 \end{align*}
 </div>
-<div class="autopermalink" data-description="Paragraph"><a href="#fact-u6-maximum-stretch-eigenvectors-3-2" title="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" data-description="Paragraph"><a href="#fact-u6-maximum-stretch-eigenvectors-3-3" title="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para">The unit sphere is closed and bounded, so absolute extrema exist by <a href="sec-absolute-maxima.html#thm-u6-extreme-value" class="xref" data-knowl="./knowl/xref/thm-u6-extreme-value.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 6.1.3: Extreme value theorem">Theorem 6.1.3</a>. Comparing the eigenvalues gives the smallest and largest values.<div class="autopermalink" data-description="Paragraph"><a href="#fact-u6-maximum-stretch-eigenvectors-3-3" title="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para">The unit sphere is closed and bounded, so absolute extrema exist by <a href="sec-absolute-maxima.html#thm-u6-extreme-value" class="xref" data-knowl="./knowl/xref/thm-u6-extreme-value.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 6.1.3: Extreme value theorem">Theorem 6.1.3</a>. Comparing the eigenvalues gives the smallest and largest values.<div class="autopermalink" data-description="Paragraph"><a href="#fact-u6-maximum-stretch-eigenvectors-3-4" title="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 <div class="autopermalink" data-description="Why is this true? 6.3.1.1"><a href="#fact-u6-maximum-stretch-eigenvectors-3" title="Copy heading and permalink for Why is this true? 6.3.1.1">🔗</a></div></article></details><span class="incontext"><a class="internal" href="sec-maximum-stretch-svd.html#fact-u6-maximum-stretch-eigenvectors">in-context</a></span>
 </body>

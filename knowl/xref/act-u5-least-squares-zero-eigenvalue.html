@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: greeley                        *-->
+<!--*  Palette:                              *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BF0JBPE3L2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-BF0JBPE3L2');
+</script>
+
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="activity project-like"><h4 class="heading">
+<span class="type">Activity</span><span class="space"> </span><span class="codenumber">5.5.9</span><span class="period">.</span><span class="space"> </span><span class="title">A least-squares problem with a zero Hessian eigenvalue (U5-LO5, U5-LO6).</span>
+</h4>
+<div class="para logical">
+<div class="para">Fit the line <span class="process-math">\(\widehat y=x_1+x_2t\)</span> to the data points</div>
+<div class="displaymath process-math">
+\begin{equation*}
+(1,1),\qquad(1,3).
+\end{equation*}
+</div>
+<div class="para">Both data points have <span class="process-math">\(t=1\text{.}\)</span> The design matrix and target vector are</div>
+<div class="displaymath process-math">
+\begin{equation*}
+A=
+\begin{bmatrix}
+1\amp 1\\
+1\amp 1
+\end{bmatrix},
+\qquad
+\mathbf b=
+\begin{bmatrix}
+1\\
+3
+\end{bmatrix}.
+\end{equation*}
+</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-zero-eigenvalue-2-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> <ol class="decimal" id="act-u5-least-squares-zero-eigenvalue-2-2">
+<li>
+<div class="para">Compute <span class="process-math">\(A^TA\)</span> and <span class="process-math">\(A^T\mathbf b\text{,}\)</span> and use Gaussian elimination to solve the normal equations.<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-zero-eigenvalue-2-2-1-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 1"><a href="#act-u5-least-squares-zero-eigenvalue-2-2-1" title="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li>
+<div class="para">Find the eigenvalues of the Hessian <span class="process-math">\(H_L\text{.}\)</span> What does the second derivative test conclude?<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-zero-eigenvalue-2-2-2-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 2"><a href="#act-u5-least-squares-zero-eigenvalue-2-2-2" title="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+<li>
+<div class="para">Find a unit eigenvector for the eigenvalue <span class="process-math">\(0\text{,}\)</span> and check that it lies in <span class="process-math">\(\operatorname{null}(A)\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-zero-eigenvalue-2-2-3-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 3"><a href="#act-u5-least-squares-zero-eigenvalue-2-2-3" title="Copy heading and permalink for Item 3">🔗</a></div>
+</li>
+<li>
+<div class="para">Use the identity from <a href="sec-least-squares-redux.html#sec-least-squares-redux-6" class="xref" data-knowl="./knowl/xref/sec-least-squares-redux-6.html" data-reveal-label="Reveal" data-close-label="Close" title="Activity 5.5.5: Curvature, global minimality, and uniqueness (U5-LO6)">Activity 5.5.5</a> to show that every solution of the normal equations is a global minimizer. What is the minimum value of <span class="process-math">\(L\text{?}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-zero-eigenvalue-2-2-4-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 4"><a href="#act-u5-least-squares-zero-eigenvalue-2-2-4" title="Copy heading and permalink for Item 4">🔗</a></div>
+</li>
+<li>
+<div class="para">Is the fitted vector <span class="process-math">\(A\widehat{\mathbf x}\)</span> unique? Is the coefficient vector <span class="process-math">\(\widehat{\mathbf x}\)</span> unique? Explain in terms of the data.<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-zero-eigenvalue-2-2-5-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 5"><a href="#act-u5-least-squares-zero-eigenvalue-2-2-5" title="Copy heading and permalink for Item 5">🔗</a></div>
+</li>
+</ol>
+<div class="solutions"><details class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period">.</span></summary><div class="solution solution-like knowl__content">
+<div class="para logical">
+<div class="para">We have</div>
+<div class="displaymath process-math">
+\begin{equation*}
+A^TA=
+\begin{bmatrix}
+2\amp 2\\
+2\amp 2
+\end{bmatrix},
+\qquad
+A^T\mathbf b=
+\begin{bmatrix}
+4\\
+4
+\end{bmatrix}.
+\end{equation*}
+</div>
+<div class="para">Normalize the first pivot of the augmented matrix with <span class="process-math">\(R_1\to\frac12 R_1\text{,}\)</span> and eliminate below it with <span class="process-math">\(R_2\to R_2-2R_1\text{:}\)</span>
+</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\left[\begin{array}{cc|c}
+2\amp 2\amp 4\\
+2\amp 2\amp 4
+\end{array}\right]
+\to
+\left[\begin{array}{cc|c}
+1\amp 1\amp 2\\
+0\amp 0\amp 0
+\end{array}\right].
+\end{equation*}
+</div>
+<div class="para">The variable <span class="process-math">\(x_2\)</span> is free, and <span class="process-math">\(x_1=2-x_2\text{.}\)</span> Writing <span class="process-math">\(x_2=s\text{,}\)</span> the solutions are</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\widehat{\mathbf x}=
+\begin{bmatrix}
+2\\
+0
+\end{bmatrix}
++s
+\begin{bmatrix}
+-1\\
+1
+\end{bmatrix},
+\qquad s\in\R.
+\end{equation*}
+</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-zero-eigenvalue-3-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">The Hessian is</div>
+<div class="displaymath process-math">
+\begin{equation*}
+H_L=2A^TA=
+\begin{bmatrix}
+4\amp 4\\
+4\amp 4
+\end{bmatrix}.
+\end{equation*}
+</div>
+<div class="para">The characteristic polynomial of <span class="process-math">\(A^TA\)</span> is</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\det(A^TA-\lambda I)=(2-\lambda)^2-4=\lambda(\lambda-4),
+\end{equation*}
+</div>
+<div class="para">so the eigenvalues of <span class="process-math">\(A^TA\)</span> are <span class="process-math">\(4\)</span> and <span class="process-math">\(0\text{,}\)</span> and the eigenvalues of <span class="process-math">\(H_L\)</span> are <span class="process-math">\(8\)</span> and <span class="process-math">\(0\text{.}\)</span> Because one eigenvalue is zero and the other is positive, the second derivative test is inconclusive.</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-zero-eigenvalue-3-2" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">For <span class="process-math">\(\lambda=0\text{,}\)</span> both rows of <span class="process-math">\(A^TA\mathbf x=\mathbf0\)</span> give <span class="process-math">\(x_1+x_2=0\text{.}\)</span> Setting the free variable <span class="process-math">\(x_2=1\)</span> gives <span class="process-math">\(x_1=-1\text{.}\)</span> A unit eigenvector is</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/fact-u5-least-squares-hessian-eigenvalues.html">
+\begin{equation*}
+\mathbf v=\frac1{\sqrt2}
+\begin{bmatrix}
+-1\\
+1
+\end{bmatrix}.
+\end{equation*}
+</div>
+<div class="para">We have <span class="process-math">\(A\mathbf v=\mathbf0\text{,}\)</span> so <span class="process-math">\(\mathbf v\in\operatorname{null}(A)\text{,}\)</span> as in <a href="sec-least-squares-redux.html#fact-u5-least-squares-hessian-eigenvalues" class="xref" data-knowl="./knowl/xref/fact-u5-least-squares-hessian-eigenvalues.html" data-reveal-label="Reveal" data-close-label="Close" title="Fact 5.5.6: Eigenvalues of the least-squares Hessian">Fact 5.5.6</a>.</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-zero-eigenvalue-3-3" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">If <span class="process-math">\(\widehat{\mathbf x}\)</span> solves the normal equations, then for every <span class="process-math">\(\mathbf z\text{,}\)</span>
+</div>
+<div class="displaymath process-math">
+\begin{equation*}
+L(\widehat{\mathbf x}+\mathbf z)=L(\widehat{\mathbf x})+\|A\mathbf z\|^2\geq L(\widehat{\mathbf x}).
+\end{equation*}
+</div>
+<div class="para">Thus every solution of the normal equations is a global minimizer. For <span class="process-math">\(\widehat{\mathbf x}=(2,0)\text{,}\)</span> the residual is</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\mathbf b-A\widehat{\mathbf x}=
+\begin{bmatrix}
+1-2\\
+3-2
+\end{bmatrix}
+=
+\begin{bmatrix}
+-1\\
+1
+\end{bmatrix},
+\end{equation*}
+</div>
+<div class="para">so the minimum value of <span class="process-math">\(L\)</span> is <span class="process-math">\(2\text{.}\)</span>
+</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-zero-eigenvalue-3-4" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para">The fitted vector is the same for every solution, since <span class="process-math">\(A(\widehat{\mathbf x}+s\mathbf v)=A\widehat{\mathbf x}=(2,2)\text{.}\)</span> The coefficient vector is not unique. Both data points have <span class="process-math">\(t=1\text{,}\)</span> so the data determine the value <span class="process-math">\(x_1+x_2=2\)</span> of the line at <span class="process-math">\(t=1\text{,}\)</span> but not its slope.<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-zero-eigenvalue-3-5" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Solution 5.5.9.1"><a href="#act-u5-least-squares-zero-eigenvalue-3" title="Copy heading and permalink for Solution 5.5.9.1">🔗</a></div>
+</div></details></div>
+<div class="autopermalink" data-description="Activity 5.5.9: A least-squares problem with a zero Hessian eigenvalue (U5-LO5, U5-LO6)"><a href="#act-u5-least-squares-zero-eigenvalue" title="Copy heading and permalink for Activity 5.5.9: A least-squares problem with a zero Hessian eigenvalue (U5-LO5, U5-LO6)">🔗</a></div></article><span class="incontext"><a class="internal" href="sec-least-squares-redux.html#act-u5-least-squares-zero-eigenvalue">in-context</a></span>
+</body>
+</html>

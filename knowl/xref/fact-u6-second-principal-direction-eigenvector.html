@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: greeley                        *-->
+<!--*  Palette:                              *-->
+<!--******************************************-->
+
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-BF0JBPE3L2"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-BF0JBPE3L2');
+</script>
+
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body class="ignore-math">
+<article class="fact theorem-like"><h3 class="heading">
+<span class="type">Fact</span><span class="space"> </span><span class="codenumber">6.3.4</span><span class="period">.</span><span class="space"> </span><span class="title">Extrema with an added orthogonality constraint.</span>
+</h3>
+<div class="para logical">
+<div class="para">Let <span class="process-math">\(B\)</span> be a symmetric <span class="process-math">\(n\times n\)</span> matrix with <dfn class="terminology">eigenvalues</dfn>
+</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\lambda_1\geq\lambda_2\geq\cdots\geq\lambda_n,
+\end{equation*}
+</div>
+<div class="para">and let <span class="process-math">\(\mathbf{v}_1\)</span> be a <dfn class="terminology">unit eigenvector</dfn> for <span class="process-math">\(\lambda_1\text{.}\)</span> On the set of unit vectors <span class="process-math">\(\mathbf{x}\)</span> with <span class="process-math">\(\mathbf{x}^T\mathbf{v}_1=0\text{,}\)</span> the <dfn class="terminology">maximum value</dfn> of <span class="process-math">\(q_B(\mathbf{x})\)</span> is <span class="process-math">\(\lambda_2\text{.}\)</span> It is achieved at a unit eigenvector for <span class="process-math">\(\lambda_2\)</span> that is <dfn class="terminology">orthogonal</dfn> to <span class="process-math">\(\mathbf{v}_1\text{.}\)</span> More generally, every constrained critical point is a unit eigenvector of <span class="process-math">\(B\)</span> that is orthogonal to <span class="process-math">\(\mathbf{v}_1\text{.}\)</span>
+</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#fact-u6-second-principal-direction-eigenvector-2-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Fact 6.3.4: Extrema with an added orthogonality constraint"><a href="#fact-u6-second-principal-direction-eigenvector" title="Copy heading and permalink for Fact 6.3.4: Extrema with an added orthogonality constraint">🔗</a></div></article><details class="hiddenproof born-hidden-knowl"><summary class="knowl__link"><h3 class="heading"><span class="type">Why is this true?<span class="period">.</span></span></h3></summary><article class="hiddenproof knowl__content"><div class="para logical">
+<div class="para">The constraints are <span class="process-math">\(\mathbf{x}^T\mathbf{x}=1\)</span> and <span class="process-math">\(\mathbf{x}^T\mathbf{v}_1=0\text{.}\)</span> On the feasible set, their gradients</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/thm-6-1-orthogonality-independent.html ./knowl/xref/thm-u6-lagrange-multiplier-several-constraints.html">
+\begin{equation*}
+2\mathbf{x}
+\qquad\text{and}\qquad
+\mathbf{v}_1
+\end{equation*}
+</div>
+<div class="para">are nonzero and orthogonal, so they are linearly independent by <a href="sec-orthogonality.html#thm-6-1-orthogonality-independent" class="xref" data-knowl="./knowl/xref/thm-6-1-orthogonality-independent.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 4.1.5: Linear independence of orthogonal sets">Theorem 4.1.5</a>. Thus <a href="sec-lagrange-multipliers.html#thm-u6-lagrange-multiplier-several-constraints" class="xref" data-knowl="./knowl/xref/thm-u6-lagrange-multiplier-several-constraints.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 6.2.11: Lagrange multiplier theorem with several constraints">Theorem 6.2.11</a> applies. Its equations are</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/thm-6-1-orthogonality-independent.html ./knowl/xref/thm-u6-lagrange-multiplier-several-constraints.html">
+\begin{equation*}
+2B\mathbf{x}
+=
+2\mu\mathbf{x}+\nu\mathbf{v}_1.
+\end{equation*}
+</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#fact-u6-second-principal-direction-eigenvector-3-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">Taking the dot product of both sides with <span class="process-math">\(\mathbf{v}_1\)</span> gives</div>
+<div class="displaymath process-math">
+\begin{equation*}
+2\mathbf{v}_1^TB\mathbf{x}
+=2\mu\mathbf{v}_1^T\mathbf{x}+\nu\mathbf{v}_1^T\mathbf{v}_1.
+\end{equation*}
+</div>
+<div class="para">On the left, use the symmetry of <span class="process-math">\(B\text{,}\)</span> the eigenvector equation <span class="process-math">\(B\mathbf{v}_1=\lambda_1\mathbf{v}_1\text{,}\)</span> and the constraint <span class="process-math">\(\mathbf{v}_1^T\mathbf{x}=0\)</span> to obtain</div>
+<div class="displaymath process-math">
+\begin{align*}
+\mathbf{v}_1^TB\mathbf{x}\amp=\mathbf{v}_1^TB^T\mathbf{x}=(B\mathbf{v}_1)^T\mathbf{x}\\
+\amp=\lambda_1\mathbf{v}_1^T\mathbf{x}\\
+\amp=0.
+\end{align*}
+</div>
+<div class="para">On the right, the same constraint makes the first term zero. Since <span class="process-math">\(\mathbf{v}_1\)</span> is a unit vector, <span class="process-math">\(\mathbf{v}_1^T\mathbf{v}_1=1\text{.}\)</span> The dot-product equation therefore reduces to</div>
+<div class="displaymath process-math">
+\begin{equation*}
+0=2\mu(0)+\nu(1)=\nu.
+\end{equation*}
+</div>
+<div class="para">Substituting <span class="process-math">\(\nu=0\)</span> into the vector equation and dividing by <span class="process-math">\(2\)</span> gives</div>
+<div class="displaymath process-math">
+\begin{equation*}
+B\mathbf{x}=\mu\mathbf{x}.
+\end{equation*}
+</div>
+<div class="para">Thus every constrained critical point is a unit eigenvector of <span class="process-math">\(B\)</span> orthogonal to <span class="process-math">\(\mathbf{v}_1\text{.}\)</span>
+</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#fact-u6-second-principal-direction-eigenvector-3-2" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical">
+<div class="para">To find the maximum value, use orthonormal eigenvectors <span class="process-math">\(\mathbf{v}_1,\mathbf{v}_2,\ldots,\mathbf{v}_n\)</span> for <span class="process-math">\(\lambda_1,\lambda_2,\ldots,\lambda_n\text{,}\)</span> as in <a href="sec-orthogonal-diagonalization.html#thm-principal-axes" class="xref" data-knowl="./knowl/xref/thm-principal-axes.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 5.2.11: Principal Axes Theorem">Theorem 5.2.11</a>, with <span class="process-math">\(\mathbf{v}_1\)</span> the given vector. For a feasible <span class="process-math">\(\mathbf{x}\text{,}\)</span> the first principal coordinate is <span class="process-math">\(c_1=\mathbf{v}_1^T\mathbf{x}=0\text{.}\)</span> By <a href="sec-maximum-stretch-svd.html#par-u6-principal-coordinate-view" class="xref" data-knowl="./knowl/xref/par-u6-principal-coordinate-view.html" data-reveal-label="Reveal" data-close-label="Close" title="Paragraphs: Principal-coordinate view">the principal-coordinate view</a>,</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/thm-principal-axes.html ./knowl/xref/par-u6-principal-coordinate-view.html">
+\begin{equation*}
+q_B(\mathbf{x})=\lambda_2c_2^2+\cdots+\lambda_nc_n^2,
+\qquad
+c_2^2+\cdots+c_n^2=1.
+\end{equation*}
+</div>
+<div class="para">This weighted average is at most <span class="process-math">\(\lambda_2\text{,}\)</span> with equality at <span class="process-math">\(\mathbf{x}=\mathbf{v}_2\text{.}\)</span>
+</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#fact-u6-second-principal-direction-eigenvector-3-3" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Why is this true? 6.3.4.1"><a href="#fact-u6-second-principal-direction-eigenvector-3" title="Copy heading and permalink for Why is this true? 6.3.4.1">🔗</a></div></article></details><span class="incontext"><a class="internal" href="sec-maximum-stretch-svd.html#fact-u6-second-principal-direction-eigenvector">in-context</a></span>
+</body>
+</html>

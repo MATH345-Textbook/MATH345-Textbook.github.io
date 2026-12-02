@@ -24,7 +24,7 @@
 </script>
 
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<title>Revisiting least squares</title>
+<title>Optional: Revisiting least squares, two viewpoints</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
@@ -113,20 +113,20 @@ eBookConfig.allow_pairs = false;
 eBookConfig.enableScratchAC = false;
 eBookConfig.build_info = "";
 eBookConfig.python3 = null;
-eBookConfig.runestone_version = '8.4.0';
+eBookConfig.runestone_version = '8.4.4';
 eBookConfig.jobehost = '';
 eBookConfig.proxyuri_runs = '';
 eBookConfig.proxyuri_files = '';
 eBookConfig.enable_chatcodes =  false;
 </script>
 <!--*** Runestone Services ***-->
-<script src="_static/prefix-runtime.7e2ee203f2ecd6c8.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.35a40fea06647cf2.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.7062ede5334282a6.css">
+<script src="_static/prefix-runtime.f8f1b0356e390ae7.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.c97e392d8ab1b208.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.52ceae47a9e6e8ed.css">
 <script src="_static/pretext/js/lti_iframe_resizer.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/components/prism-core.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/autoloader/prism-autoloader.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/line-numbers/prism-line-numbers.min.js" integrity="sha512-dubtf8xMHSQlExGRQ5R7toxHLgSDZ0K7AunqPWHXmJQ8XyVIG19S1T95gBxlAeGOK02P4Da2RTnQz0Za0H0ebQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.26.0/plugins/line-highlight/prism-line-highlight.min.js" integrity="sha512-93uCmm0q+qO5Lb1huDqr7tywS8A2TFA+1/WHvyiWaK6/pvsFl6USnILagntBx8JnVbQH5s3n0vQZY6xNthNfKA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/pretext_search.js"></script><script src="_static/pretext/js/lib/knowl.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
 </script>
 <!-- legacy-fragment-redirects:start -->
 <script>
   (() => {
-    const redirects = {"act-u3-recap-actual-vs-linear":"sec-u3-applications-computation-recap.html#act-u3-recap-actual-vs-linear","act-u3-recap-actual-vs-linear-2-2":"sec-u3-applications-computation-recap.html#act-u3-recap-actual-vs-linear-2-2","act-u3-recap-actual-vs-linear-2-3":"sec-u3-applications-computation-recap.html#act-u3-recap-actual-vs-linear-2-3","act-u3-recap-actual-vs-linear-2-4":"sec-u3-applications-computation-recap.html#act-u3-recap-actual-vs-linear-2-4","act-u3-recap-actual-vs-linear-2-4-1":"sec-u3-applications-computation-recap.html#act-u3-recap-actual-vs-linear-2-4-1","act-u3-recap-actual-vs-linear-2-4-1-1":"sec-u3-applications-computation-recap.html#act-u3-recap-actual-vs-linear-2-4-1-1","act-u3-recap-actual-vs-linear-2-4-2":"sec-u3-applications-computation-recap.html#act-u3-recap-actual-vs-linear-2-4-2","act-u3-recap-actual-vs-linear-2-4-2-1":"sec-u3-applications-computation-recap.html#act-u3-recap-actual-vs-linear-2-4-2-1","act-u3-recap-actual-vs-linear-2-4-3":"sec-u3-applications-computation-recap.html#act-u3-recap-actual-vs-linear-2-4-3","act-u3-recap-actual-vs-linear-2-4-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-actual-vs-linear-2-4-3-1","act-u3-recap-actual-vs-linear-3":"sec-u3-applications-computation-recap.html#act-u3-recap-actual-vs-linear-3","act-u3-recap-actual-vs-linear-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-actual-vs-linear-3-1","act-u3-recap-chain-rule-shapes":"sec-u3-applications-computation-recap.html#act-u3-recap-chain-rule-shapes","act-u3-recap-chain-rule-shapes-2-2":"sec-u3-applications-computation-recap.html#act-u3-recap-chain-rule-shapes-2-2","act-u3-recap-chain-rule-shapes-2-4":"sec-u3-applications-computation-recap.html#act-u3-recap-chain-rule-shapes-2-4","act-u3-recap-chain-rule-shapes-2-4-1":"sec-u3-applications-computation-recap.html#act-u3-recap-chain-rule-shapes-2-4-1","act-u3-recap-chain-rule-shapes-2-4-1-1":"sec-u3-applications-computation-recap.html#act-u3-recap-chain-rule-shapes-2-4-1-1","act-u3-recap-chain-rule-shapes-2-4-2":"sec-u3-applications-computation-recap.html#act-u3-recap-chain-rule-shapes-2-4-2","act-u3-recap-chain-rule-shapes-2-4-2-1":"sec-u3-applications-computation-recap.html#act-u3-recap-chain-rule-shapes-2-4-2-1","act-u3-recap-chain-rule-shapes-2-4-3":"sec-u3-applications-computation-recap.html#act-u3-recap-chain-rule-shapes-2-4-3","act-u3-recap-chain-rule-shapes-2-4-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-chain-rule-shapes-2-4-3-1","act-u3-recap-chain-rule-shapes-3":"sec-u3-applications-computation-recap.html#act-u3-recap-chain-rule-shapes-3","act-u3-recap-chain-rule-shapes-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-chain-rule-shapes-3-1","act-u3-recap-jacobian-columns":"sec-u3-applications-computation-recap.html#act-u3-recap-jacobian-columns","act-u3-recap-jacobian-columns-2-2":"sec-u3-applications-computation-recap.html#act-u3-recap-jacobian-columns-2-2","act-u3-recap-jacobian-columns-2-4":"sec-u3-applications-computation-recap.html#act-u3-recap-jacobian-columns-2-4","act-u3-recap-jacobian-columns-2-6":"sec-u3-applications-computation-recap.html#act-u3-recap-jacobian-columns-2-6","act-u3-recap-jacobian-columns-2-6-1":"sec-u3-applications-computation-recap.html#act-u3-recap-jacobian-columns-2-6-1","act-u3-recap-jacobian-columns-2-6-1-1":"sec-u3-applications-computation-recap.html#act-u3-recap-jacobian-columns-2-6-1-1","act-u3-recap-jacobian-columns-2-6-2":"sec-u3-applications-computation-recap.html#act-u3-recap-jacobian-columns-2-6-2","act-u3-recap-jacobian-columns-2-6-2-1":"sec-u3-applications-computation-recap.html#act-u3-recap-jacobian-columns-2-6-2-1","act-u3-recap-jacobian-columns-2-6-3":"sec-u3-applications-computation-recap.html#act-u3-recap-jacobian-columns-2-6-3","act-u3-recap-jacobian-columns-2-6-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-jacobian-columns-2-6-3-1","act-u3-recap-jacobian-columns-3":"sec-u3-applications-computation-recap.html#act-u3-recap-jacobian-columns-3","act-u3-recap-jacobian-columns-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-jacobian-columns-3-1","act-u3-recap-nonlinear-block":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block","act-u3-recap-nonlinear-block-2-2":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-2","act-u3-recap-nonlinear-block-2-3":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-3","act-u3-recap-nonlinear-block-2-4":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-4","act-u3-recap-nonlinear-block-2-4-1":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-4-1","act-u3-recap-nonlinear-block-2-4-1-1":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-4-1-1","act-u3-recap-nonlinear-block-2-4-2":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-4-2","act-u3-recap-nonlinear-block-2-4-2-1":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-4-2-1","act-u3-recap-nonlinear-block-2-4-3":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-4-3","act-u3-recap-nonlinear-block-2-4-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-4-3-1","act-u3-recap-nonlinear-block-2-4-4":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-4-4","act-u3-recap-nonlinear-block-2-4-4-1":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-4-4-1","act-u3-recap-nonlinear-block-2-4-5":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-4-5","act-u3-recap-nonlinear-block-2-4-5-1":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-4-5-1","act-u3-recap-nonlinear-block-2-4-6":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-4-6","act-u3-recap-nonlinear-block-2-4-6-1":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-4-6-1","act-u3-recap-nonlinear-block-3":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-3","act-u3-recap-nonlinear-block-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-3-1","act-u3-recap-nonlinear-block-3-2":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-3-2","act-u3-recap-nonlinear-block-3-3":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-3-3","act-u3-recap-nonlinear-block-3-4":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-3-4","act-u3-recap-prediction-loss-pipeline":"sec-u3-applications-computation-recap.html#act-u3-recap-prediction-loss-pipeline","act-u3-recap-prediction-loss-pipeline-2-1":"sec-u3-applications-computation-recap.html#act-u3-recap-prediction-loss-pipeline-2-1","act-u3-recap-prediction-loss-pipeline-2-3":"sec-u3-applications-computation-recap.html#act-u3-recap-prediction-loss-pipeline-2-3","act-u3-recap-prediction-loss-pipeline-2-4":"sec-u3-applications-computation-recap.html#act-u3-recap-prediction-loss-pipeline-2-4","act-u3-recap-prediction-loss-pipeline-2-4-1":"sec-u3-applications-computation-recap.html#act-u3-recap-prediction-loss-pipeline-2-4-1","act-u3-recap-prediction-loss-pipeline-2-4-1-1":"sec-u3-applications-computation-recap.html#act-u3-recap-prediction-loss-pipeline-2-4-1-1","act-u3-recap-prediction-loss-pipeline-2-4-2":"sec-u3-applications-computation-recap.html#act-u3-recap-prediction-loss-pipeline-2-4-2","act-u3-recap-prediction-loss-pipeline-2-4-2-1":"sec-u3-applications-computation-recap.html#act-u3-recap-prediction-loss-pipeline-2-4-2-1","act-u3-recap-prediction-loss-pipeline-2-4-3":"sec-u3-applications-computation-recap.html#act-u3-recap-prediction-loss-pipeline-2-4-3","act-u3-recap-prediction-loss-pipeline-2-4-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-prediction-loss-pipeline-2-4-3-1","act-u3-recap-prediction-loss-pipeline-2-4-4":"sec-u3-applications-computation-recap.html#act-u3-recap-prediction-loss-pipeline-2-4-4","act-u3-recap-prediction-loss-pipeline-2-4-4-1":"sec-u3-applications-computation-recap.html#act-u3-recap-prediction-loss-pipeline-2-4-4-1","act-u3-recap-prediction-loss-pipeline-3":"sec-u3-applications-computation-recap.html#act-u3-recap-prediction-loss-pipeline-3","act-u3-recap-prediction-loss-pipeline-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-prediction-loss-pipeline-3-1","act-u3-recap-symbolic-jacobian":"sec-u3-applications-computation-recap.html#act-u3-recap-symbolic-jacobian","act-u3-recap-symbolic-jacobian-2-2":"sec-u3-applications-computation-recap.html#act-u3-recap-symbolic-jacobian-2-2","act-u3-recap-symbolic-jacobian-2-4":"sec-u3-applications-computation-recap.html#act-u3-recap-symbolic-jacobian-2-4","act-u3-recap-symbolic-jacobian-2-4-1":"sec-u3-applications-computation-recap.html#act-u3-recap-symbolic-jacobian-2-4-1","act-u3-recap-symbolic-jacobian-2-4-1-1":"sec-u3-applications-computation-recap.html#act-u3-recap-symbolic-jacobian-2-4-1-1","act-u3-recap-symbolic-jacobian-2-4-2":"sec-u3-applications-computation-recap.html#act-u3-recap-symbolic-jacobian-2-4-2","act-u3-recap-symbolic-jacobian-2-4-2-1":"sec-u3-applications-computation-recap.html#act-u3-recap-symbolic-jacobian-2-4-2-1","act-u3-recap-symbolic-jacobian-2-4-3":"sec-u3-applications-computation-recap.html#act-u3-recap-symbolic-jacobian-2-4-3","act-u3-recap-symbolic-jacobian-2-4-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-symbolic-jacobian-2-4-3-1","act-u3-recap-symbolic-jacobian-3":"sec-u3-applications-computation-recap.html#act-u3-recap-symbolic-jacobian-3","act-u3-recap-symbolic-jacobian-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-symbolic-jacobian-3-1","act-u3-recap-sympy-derivative-order":"sec-u3-applications-computation-recap.html#act-u3-recap-sympy-derivative-order","act-u3-recap-sympy-derivative-order-2-2":"sec-u3-applications-computation-recap.html#act-u3-recap-sympy-derivative-order-2-2","act-u3-recap-sympy-derivative-order-2-3":"sec-u3-applications-computation-recap.html#act-u3-recap-sympy-derivative-order-2-3","act-u3-recap-sympy-derivative-order-2-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-sympy-derivative-order-2-3-1","act-u3-recap-sympy-derivative-order-2-3-1-1":"sec-u3-applications-computation-recap.html#act-u3-recap-sympy-derivative-order-2-3-1-1","act-u3-recap-sympy-derivative-order-2-3-2":"sec-u3-applications-computation-recap.html#act-u3-recap-sympy-derivative-order-2-3-2","act-u3-recap-sympy-derivative-order-2-3-2-1":"sec-u3-applications-computation-recap.html#act-u3-recap-sympy-derivative-order-2-3-2-1","act-u3-recap-sympy-derivative-order-2-3-3":"sec-u3-applications-computation-recap.html#act-u3-recap-sympy-derivative-order-2-3-3","act-u3-recap-sympy-derivative-order-2-3-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-sympy-derivative-order-2-3-3-1","act-u3-recap-sympy-derivative-order-3":"sec-u3-applications-computation-recap.html#act-u3-recap-sympy-derivative-order-3","act-u3-recap-sympy-derivative-order-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-sympy-derivative-order-3-1","act-u5-final-layer-gradient":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient","act-u5-final-layer-gradient-2-1":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-2-1","act-u5-final-layer-gradient-2-2":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-2-2","act-u5-final-layer-gradient-2-2-1":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-2-2-1","act-u5-final-layer-gradient-2-2-1-1":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-2-2-1-1","act-u5-final-layer-gradient-2-2-2":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-2-2-2","act-u5-final-layer-gradient-2-2-2-1":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-2-2-2-1","act-u5-final-layer-gradient-2-2-3":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-2-2-3","act-u5-final-layer-gradient-2-2-3-1":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-2-2-3-1","act-u5-final-layer-gradient-2-2-4":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-2-2-4","act-u5-final-layer-gradient-2-2-4-1":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-2-2-4-1","act-u5-final-layer-gradient-2-2-5":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-2-2-5","act-u5-final-layer-gradient-2-2-5-1":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-2-2-5-1","act-u5-final-layer-gradient-3":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-3","act-u5-final-layer-gradient-3-1":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-3-1","act-u5-final-layer-gradient-3-2":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-3-2","act-u5-final-layer-gradient-3-3":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-3-3","act-u5-reading-next-token-loss-optimization":"sec-u3-applications-computation-recap.html#act-u5-reading-next-token-loss-optimization","act-u5-reading-next-token-loss-optimization-3":"sec-u3-applications-computation-recap.html#act-u5-reading-next-token-loss-optimization-3","act-u5-reading-next-token-loss-optimization-3-1":"sec-u3-applications-computation-recap.html#act-u5-reading-next-token-loss-optimization-3-1","act-u5-reading-next-token-loss-optimization-3-2":"sec-u3-applications-computation-recap.html#act-u5-reading-next-token-loss-optimization-3-2","ai-u5-next-token-optimization":"sec-u3-applications-computation-recap.html#ai-u5-next-token-optimization","ai-u5-next-token-optimization-2":"sec-u3-applications-computation-recap.html#ai-u5-next-token-optimization","ai-u5-next-token-optimization-3":"sec-u3-applications-computation-recap.html#ai-u5-next-token-optimization","ai-u5-next-token-optimization-4":"sec-u3-applications-computation-recap.html#ai-u5-next-token-optimization","ai-u5-next-token-optimization-5":"sec-u3-applications-computation-recap.html#ai-u5-next-token-optimization","closesearchresults":"sec-u3-applications-computation-recap.html#closesearchresults","lab-u3-callout":"sec-u3-applications-computation-recap.html#lab-u3-callout","lab-u3-callout-2":"sec-u3-applications-computation-recap.html#lab-u3-callout-2","lab-u3-callout-2-2":"sec-u3-applications-computation-recap.html#lab-u3-callout-2-2","lab-u3-callout-3":"sec-u3-applications-computation-recap.html#lab-u3-callout-3","lab-u3-callout-4":"sec-u3-applications-computation-recap.html#lab-u3-callout-4","latex-macros":"sec-u3-applications-computation-recap.html#latex-macros","light-dark-button":"sec-u3-applications-computation-recap.html#light-dark-button","math345textbook":"sec-u3-applications-computation-recap.html#math345textbook","ptx-content":"sec-u3-applications-computation-recap.html#ptx-content","ptx-content-footer":"sec-u3-applications-computation-recap.html#ptx-content-footer","ptx-masthead":"sec-u3-applications-computation-recap.html#ptx-masthead","ptx-navbar":"sec-u3-applications-computation-recap.html#ptx-navbar","ptx-page-footer":"sec-u3-applications-computation-recap.html#ptx-page-footer","ptx-sidebar":"sec-u3-applications-computation-recap.html#ptx-sidebar","ptx-toc":"sec-u3-applications-computation-recap.html#ptx-toc","ptxsearch":"sec-u3-applications-computation-recap.html#ptxsearch","searchbutton":"sec-u3-applications-computation-recap.html#searchbutton","searchempty":"sec-u3-applications-computation-recap.html#searchempty","searchresults":"sec-u3-applications-computation-recap.html#searchresults","searchresultsplaceholder":"sec-u3-applications-computation-recap.html#searchresultsplaceholder","sec-u3-applications-computation-recap":"sec-u3-applications-computation-recap.html#sec-u3-applications-computation-recap","sec-u3-review-checkpoints":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints","sec-u3-review-checkpoints-10":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10","sec-u3-review-checkpoints-10-2-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-1","sec-u3-review-checkpoints-10-2-2-5-1-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-5-1-1","sec-u3-review-checkpoints-10-2-2-5-2-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-5-2-1","sec-u3-review-checkpoints-10-2-2-5-3-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-5-3-1","sec-u3-review-checkpoints-10-2-2-5-4-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-5-4-1","sec-u3-review-checkpoints-10-2-2-6-1-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-6-1-1","sec-u3-review-checkpoints-10-2-2-6-2-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-6-2-1","sec-u3-review-checkpoints-10-2-2-6-3-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-6-3-1","sec-u3-review-checkpoints-10-2-2-6-4-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-6-4-1","sec-u3-review-checkpoints-10-2-2-7-1-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-7-1-1","sec-u3-review-checkpoints-10-2-2-7-2-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-7-2-1","sec-u3-review-checkpoints-10-2-2-7-3-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-7-3-1","sec-u3-review-checkpoints-10-2-2-7-4-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-7-4-1","sec-u3-review-checkpoints-10-2-2-8-1-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-8-1-1","sec-u3-review-checkpoints-10-2-2-8-2-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-8-2-1","sec-u3-review-checkpoints-10-2-2-8-3-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-8-3-1","sec-u3-review-checkpoints-10-2-2-8-4-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-8-4-1","sec-u3-review-checkpoints-10-2-2-9-1-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-9-1-1","sec-u3-review-checkpoints-10-2-2-9-2-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-9-2-1","sec-u3-review-checkpoints-10-2-2-9-3-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-9-3-1","sec-u3-review-checkpoints-10-2-2-9-4-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-9-4-1","sec-u3-review-checkpoints-10-2-3":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-3","sec-u3-review-checkpoints-10-2-3-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-3-1","sec-u3-review-checkpoints-10-2-3-1-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-3-1-1","sec-u3-review-checkpoints-10-2-3-2":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-3-2","sec-u3-review-checkpoints-10-2-3-2-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-3-2-1","sec-u3-review-checkpoints-10-2-3-3":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-3-3","sec-u3-review-checkpoints-10-2-3-3-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-3-3-1","sec-u3-review-checkpoints-10-2-3-4":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-3-4","sec-u3-review-checkpoints-10-2-3-4-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-3-4-1","sec-u3-review-checkpoints-10-3":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-3","sec-u3-review-checkpoints-10-3-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-3-1","sec-u3-review-checkpoints-13":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13","sec-u3-review-checkpoints-13-2-2":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-2-2","sec-u3-review-checkpoints-13-2-2-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-2-2-1","sec-u3-review-checkpoints-13-2-2-1-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-2-2-1-1","sec-u3-review-checkpoints-13-2-2-2":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-2-2-2","sec-u3-review-checkpoints-13-2-2-2-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-2-2-2-1","sec-u3-review-checkpoints-13-2-2-3":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-2-2-3","sec-u3-review-checkpoints-13-2-2-3-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-2-2-3-1","sec-u3-review-checkpoints-13-2-2-4":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-2-2-4","sec-u3-review-checkpoints-13-2-2-4-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-2-2-4-1","sec-u3-review-checkpoints-13-2-2-5":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-2-2-5","sec-u3-review-checkpoints-13-2-2-5-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-2-2-5-1","sec-u3-review-checkpoints-13-3":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-3","sec-u3-review-checkpoints-13-3-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-3-1","sec-u3-review-checkpoints-13-3-2":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-3-2","sec-u3-review-checkpoints-13-3-3":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-3-3","sec-u5-code-gradient-loop":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop","sec-u5-code-gradient-loop-2-1":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop-2-1","sec-u5-code-gradient-loop-2-3":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop-2-3","sec-u5-code-gradient-loop-2-3-1":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop-2-3-1","sec-u5-code-gradient-loop-2-3-1-1":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop-2-3-1-1","sec-u5-code-gradient-loop-2-3-2":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop-2-3-2","sec-u5-code-gradient-loop-2-3-2-1":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop-2-3-2-1","sec-u5-code-gradient-loop-2-3-3":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop-2-3-3","sec-u5-code-gradient-loop-2-3-3-1":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop-2-3-3-1","sec-u5-code-gradient-loop-2-3-4":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop-2-3-4","sec-u5-code-gradient-loop-2-3-4-1":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop-2-3-4-1","sec-u5-code-gradient-loop-2-3-5":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop-2-3-5","sec-u5-code-gradient-loop-2-3-5-1":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop-2-3-5-1","sec-u5-code-gradient-loop-3":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop-3","sec-u5-code-gradient-loop-3-1":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop-3-1","subsec-u3-training-objectives-final-layer-updates-2":"sec-u3-applications-computation-recap.html#subsec-u3-training-objectives-final-layer-updates-2","subsec-u3-training-objectives-final-layer-updates-3":"sec-u3-applications-computation-recap.html#subsec-u3-training-objectives-final-layer-updates-3","subsec-u3-training-objectives-final-layer-updates-3-1":"sec-u3-applications-computation-recap.html#subsec-u3-training-objectives-final-layer-updates-3-1","subsec-u3-training-objectives-final-layer-updates-3-1-1":"sec-u3-applications-computation-recap.html#subsec-u3-training-objectives-final-layer-updates-3-1-1","subsec-u3-training-objectives-final-layer-updates-3-2":"sec-u3-applications-computation-recap.html#subsec-u3-training-objectives-final-layer-updates-3-2","subsec-u3-training-objectives-final-layer-updates-3-2-1":"sec-u3-applications-computation-recap.html#subsec-u3-training-objectives-final-layer-updates-3-2-1","subsec-u3-training-objectives-final-layer-updates-3-3":"sec-u3-applications-computation-recap.html#subsec-u3-training-objectives-final-layer-updates-3-3","subsec-u3-training-objectives-final-layer-updates-3-3-1":"sec-u3-applications-computation-recap.html#subsec-u3-training-objectives-final-layer-updates-3-3-1","subsec-u3-training-objectives-final-layer-updates-3-4":"sec-u3-applications-computation-recap.html#subsec-u3-training-objectives-final-layer-updates-3-4","subsec-u3-training-objectives-final-layer-updates-3-4-1":"sec-u3-applications-computation-recap.html#subsec-u3-training-objectives-final-layer-updates-3-4-1","subsec-u3-training-objectives-final-layer-updates-3-5":"sec-u3-applications-computation-recap.html#subsec-u3-training-objectives-final-layer-updates-3-5","subsec-u3-training-objectives-final-layer-updates-3-5-1":"sec-u3-applications-computation-recap.html#subsec-u3-training-objectives-final-layer-updates-3-5-1","subsec-u3-training-objectives-final-layer-updates-3-6":"sec-u3-applications-computation-recap.html#subsec-u3-training-objectives-final-layer-updates-3-6","subsec-u3-training-objectives-final-layer-updates-3-6-1":"sec-u3-applications-computation-recap.html#subsec-u3-training-objectives-final-layer-updates-3-6-1"};
+    const redirects = {"act-u3-recap-actual-vs-linear":"sec-u3-applications-computation-recap.html#act-u3-recap-actual-vs-linear","act-u3-recap-actual-vs-linear-2-2":"sec-u3-applications-computation-recap.html#act-u3-recap-actual-vs-linear-2-2","act-u3-recap-actual-vs-linear-2-3":"sec-u3-applications-computation-recap.html#act-u3-recap-actual-vs-linear-2-3","act-u3-recap-actual-vs-linear-2-4":"sec-u3-applications-computation-recap.html#act-u3-recap-actual-vs-linear-2-4","act-u3-recap-actual-vs-linear-2-4-1":"sec-u3-applications-computation-recap.html#act-u3-recap-actual-vs-linear-2-4-1","act-u3-recap-actual-vs-linear-2-4-1-1":"sec-u3-applications-computation-recap.html#act-u3-recap-actual-vs-linear-2-4-1-1","act-u3-recap-actual-vs-linear-2-4-2":"sec-u3-applications-computation-recap.html#act-u3-recap-actual-vs-linear-2-4-2","act-u3-recap-actual-vs-linear-2-4-2-1":"sec-u3-applications-computation-recap.html#act-u3-recap-actual-vs-linear-2-4-2-1","act-u3-recap-actual-vs-linear-2-4-3":"sec-u3-applications-computation-recap.html#act-u3-recap-actual-vs-linear-2-4-3","act-u3-recap-actual-vs-linear-2-4-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-actual-vs-linear-2-4-3-1","act-u3-recap-actual-vs-linear-3":"sec-u3-applications-computation-recap.html#act-u3-recap-actual-vs-linear-3","act-u3-recap-actual-vs-linear-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-actual-vs-linear-3-1","act-u3-recap-chain-rule-shapes":"sec-u3-applications-computation-recap.html#act-u3-recap-chain-rule-shapes","act-u3-recap-chain-rule-shapes-2-2":"sec-u3-applications-computation-recap.html#act-u3-recap-chain-rule-shapes-2-2","act-u3-recap-chain-rule-shapes-2-4":"sec-u3-applications-computation-recap.html#act-u3-recap-chain-rule-shapes-2-4","act-u3-recap-chain-rule-shapes-2-4-1":"sec-u3-applications-computation-recap.html#act-u3-recap-chain-rule-shapes-2-4-1","act-u3-recap-chain-rule-shapes-2-4-1-1":"sec-u3-applications-computation-recap.html#act-u3-recap-chain-rule-shapes-2-4-1-1","act-u3-recap-chain-rule-shapes-2-4-2":"sec-u3-applications-computation-recap.html#act-u3-recap-chain-rule-shapes-2-4-2","act-u3-recap-chain-rule-shapes-2-4-2-1":"sec-u3-applications-computation-recap.html#act-u3-recap-chain-rule-shapes-2-4-2-1","act-u3-recap-chain-rule-shapes-2-4-3":"sec-u3-applications-computation-recap.html#act-u3-recap-chain-rule-shapes-2-4-3","act-u3-recap-chain-rule-shapes-2-4-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-chain-rule-shapes-2-4-3-1","act-u3-recap-chain-rule-shapes-3":"sec-u3-applications-computation-recap.html#act-u3-recap-chain-rule-shapes-3","act-u3-recap-chain-rule-shapes-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-chain-rule-shapes-3-1","act-u3-recap-jacobian-columns":"sec-u3-applications-computation-recap.html#act-u3-recap-jacobian-columns","act-u3-recap-jacobian-columns-2-2":"sec-u3-applications-computation-recap.html#act-u3-recap-jacobian-columns-2-2","act-u3-recap-jacobian-columns-2-4":"sec-u3-applications-computation-recap.html#act-u3-recap-jacobian-columns-2-4","act-u3-recap-jacobian-columns-2-6":"sec-u3-applications-computation-recap.html#act-u3-recap-jacobian-columns-2-6","act-u3-recap-jacobian-columns-2-6-1":"sec-u3-applications-computation-recap.html#act-u3-recap-jacobian-columns-2-6-1","act-u3-recap-jacobian-columns-2-6-1-1":"sec-u3-applications-computation-recap.html#act-u3-recap-jacobian-columns-2-6-1-1","act-u3-recap-jacobian-columns-2-6-2":"sec-u3-applications-computation-recap.html#act-u3-recap-jacobian-columns-2-6-2","act-u3-recap-jacobian-columns-2-6-2-1":"sec-u3-applications-computation-recap.html#act-u3-recap-jacobian-columns-2-6-2-1","act-u3-recap-jacobian-columns-2-6-3":"sec-u3-applications-computation-recap.html#act-u3-recap-jacobian-columns-2-6-3","act-u3-recap-jacobian-columns-2-6-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-jacobian-columns-2-6-3-1","act-u3-recap-jacobian-columns-3":"sec-u3-applications-computation-recap.html#act-u3-recap-jacobian-columns-3","act-u3-recap-jacobian-columns-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-jacobian-columns-3-1","act-u3-recap-nonlinear-block":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block","act-u3-recap-nonlinear-block-2-2":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-2","act-u3-recap-nonlinear-block-2-3":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-3","act-u3-recap-nonlinear-block-2-4":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-4","act-u3-recap-nonlinear-block-2-4-1":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-4-1","act-u3-recap-nonlinear-block-2-4-1-1":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-4-1-1","act-u3-recap-nonlinear-block-2-4-2":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-4-2","act-u3-recap-nonlinear-block-2-4-2-1":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-4-2-1","act-u3-recap-nonlinear-block-2-4-3":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-4-3","act-u3-recap-nonlinear-block-2-4-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-4-3-1","act-u3-recap-nonlinear-block-2-4-4":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-4-4","act-u3-recap-nonlinear-block-2-4-4-1":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-4-4-1","act-u3-recap-nonlinear-block-2-4-5":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-4-5","act-u3-recap-nonlinear-block-2-4-5-1":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-4-5-1","act-u3-recap-nonlinear-block-2-4-6":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-4-6","act-u3-recap-nonlinear-block-2-4-6-1":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-2-4-6-1","act-u3-recap-nonlinear-block-3":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-3","act-u3-recap-nonlinear-block-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-3-1","act-u3-recap-nonlinear-block-3-2":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-3-2","act-u3-recap-nonlinear-block-3-3":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-3-3","act-u3-recap-nonlinear-block-3-4":"sec-u3-applications-computation-recap.html#act-u3-recap-nonlinear-block-3-4","act-u3-recap-prediction-loss-pipeline":"sec-u3-applications-computation-recap.html#act-u3-recap-prediction-loss-pipeline","act-u3-recap-prediction-loss-pipeline-2-1":"sec-u3-applications-computation-recap.html#act-u3-recap-prediction-loss-pipeline-2-1","act-u3-recap-prediction-loss-pipeline-2-3":"sec-u3-applications-computation-recap.html#act-u3-recap-prediction-loss-pipeline-2-3","act-u3-recap-prediction-loss-pipeline-2-4":"sec-u3-applications-computation-recap.html#act-u3-recap-prediction-loss-pipeline-2-4","act-u3-recap-prediction-loss-pipeline-2-4-1":"sec-u3-applications-computation-recap.html#act-u3-recap-prediction-loss-pipeline-2-4-1","act-u3-recap-prediction-loss-pipeline-2-4-1-1":"sec-u3-applications-computation-recap.html#act-u3-recap-prediction-loss-pipeline-2-4-1-1","act-u3-recap-prediction-loss-pipeline-2-4-2":"sec-u3-applications-computation-recap.html#act-u3-recap-prediction-loss-pipeline-2-4-2","act-u3-recap-prediction-loss-pipeline-2-4-2-1":"sec-u3-applications-computation-recap.html#act-u3-recap-prediction-loss-pipeline-2-4-2-1","act-u3-recap-prediction-loss-pipeline-2-4-3":"sec-u3-applications-computation-recap.html#act-u3-recap-prediction-loss-pipeline-2-4-3","act-u3-recap-prediction-loss-pipeline-2-4-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-prediction-loss-pipeline-2-4-3-1","act-u3-recap-prediction-loss-pipeline-2-4-4":"sec-u3-applications-computation-recap.html#act-u3-recap-prediction-loss-pipeline-2-4-4","act-u3-recap-prediction-loss-pipeline-2-4-4-1":"sec-u3-applications-computation-recap.html#act-u3-recap-prediction-loss-pipeline-2-4-4-1","act-u3-recap-prediction-loss-pipeline-3":"sec-u3-applications-computation-recap.html#act-u3-recap-prediction-loss-pipeline-3","act-u3-recap-prediction-loss-pipeline-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-prediction-loss-pipeline-3-1","act-u3-recap-symbolic-jacobian":"sec-u3-applications-computation-recap.html#act-u3-recap-symbolic-jacobian","act-u3-recap-symbolic-jacobian-2-2":"sec-u3-applications-computation-recap.html#act-u3-recap-symbolic-jacobian-2-2","act-u3-recap-symbolic-jacobian-2-4":"sec-u3-applications-computation-recap.html#act-u3-recap-symbolic-jacobian-2-4","act-u3-recap-symbolic-jacobian-2-4-1":"sec-u3-applications-computation-recap.html#act-u3-recap-symbolic-jacobian-2-4-1","act-u3-recap-symbolic-jacobian-2-4-1-1":"sec-u3-applications-computation-recap.html#act-u3-recap-symbolic-jacobian-2-4-1-1","act-u3-recap-symbolic-jacobian-2-4-2":"sec-u3-applications-computation-recap.html#act-u3-recap-symbolic-jacobian-2-4-2","act-u3-recap-symbolic-jacobian-2-4-2-1":"sec-u3-applications-computation-recap.html#act-u3-recap-symbolic-jacobian-2-4-2-1","act-u3-recap-symbolic-jacobian-2-4-3":"sec-u3-applications-computation-recap.html#act-u3-recap-symbolic-jacobian-2-4-3","act-u3-recap-symbolic-jacobian-2-4-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-symbolic-jacobian-2-4-3-1","act-u3-recap-symbolic-jacobian-3":"sec-u3-applications-computation-recap.html#act-u3-recap-symbolic-jacobian-3","act-u3-recap-symbolic-jacobian-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-symbolic-jacobian-3-1","act-u3-recap-sympy-derivative-order":"sec-u3-applications-computation-recap.html#act-u3-recap-sympy-derivative-order","act-u3-recap-sympy-derivative-order-2-2":"sec-u3-applications-computation-recap.html#act-u3-recap-sympy-derivative-order-2-2","act-u3-recap-sympy-derivative-order-2-3":"sec-u3-applications-computation-recap.html#act-u3-recap-sympy-derivative-order-2-3","act-u3-recap-sympy-derivative-order-2-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-sympy-derivative-order-2-3-1","act-u3-recap-sympy-derivative-order-2-3-1-1":"sec-u3-applications-computation-recap.html#act-u3-recap-sympy-derivative-order-2-3-1-1","act-u3-recap-sympy-derivative-order-2-3-2":"sec-u3-applications-computation-recap.html#act-u3-recap-sympy-derivative-order-2-3-2","act-u3-recap-sympy-derivative-order-2-3-2-1":"sec-u3-applications-computation-recap.html#act-u3-recap-sympy-derivative-order-2-3-2-1","act-u3-recap-sympy-derivative-order-2-3-3":"sec-u3-applications-computation-recap.html#act-u3-recap-sympy-derivative-order-2-3-3","act-u3-recap-sympy-derivative-order-2-3-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-sympy-derivative-order-2-3-3-1","act-u3-recap-sympy-derivative-order-3":"sec-u3-applications-computation-recap.html#act-u3-recap-sympy-derivative-order-3","act-u3-recap-sympy-derivative-order-3-1":"sec-u3-applications-computation-recap.html#act-u3-recap-sympy-derivative-order-3-1","act-u5-final-layer-gradient":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient","act-u5-final-layer-gradient-2-1":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-2-1","act-u5-final-layer-gradient-2-2":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-2-2","act-u5-final-layer-gradient-2-2-1":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-2-2-1","act-u5-final-layer-gradient-2-2-1-1":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-2-2-1-1","act-u5-final-layer-gradient-2-2-2":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-2-2-2","act-u5-final-layer-gradient-2-2-2-1":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-2-2-2-1","act-u5-final-layer-gradient-2-2-3":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-2-2-3","act-u5-final-layer-gradient-2-2-3-1":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-2-2-3-1","act-u5-final-layer-gradient-2-2-4":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-2-2-4","act-u5-final-layer-gradient-2-2-4-1":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-2-2-4-1","act-u5-final-layer-gradient-2-2-5":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-2-2-5","act-u5-final-layer-gradient-2-2-5-1":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-2-2-5-1","act-u5-final-layer-gradient-3":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-3","act-u5-final-layer-gradient-3-1":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-3-1","act-u5-final-layer-gradient-3-2":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-3-2","act-u5-final-layer-gradient-3-3":"sec-u3-applications-computation-recap.html#act-u5-final-layer-gradient-3-3","act-u5-fixed-features-trained-coefficients":"sec-u4-least-squares-as-projection.html#act-u5-fixed-features-trained-coefficients","act-u5-reading-next-token-loss-optimization":"sec-u3-applications-computation-recap.html#act-u5-reading-next-token-loss-optimization","act-u5-reading-next-token-loss-optimization-3":"sec-u3-applications-computation-recap.html#act-u5-reading-next-token-loss-optimization-3","act-u5-reading-next-token-loss-optimization-3-1":"sec-u3-applications-computation-recap.html#act-u5-reading-next-token-loss-optimization-3-1","act-u5-reading-next-token-loss-optimization-3-2":"sec-u3-applications-computation-recap.html#act-u5-reading-next-token-loss-optimization-3-2","ai-u5-next-token-optimization":"sec-u3-applications-computation-recap.html#ai-u5-next-token-optimization","ai-u5-next-token-optimization-2":"sec-u3-applications-computation-recap.html#ai-u5-next-token-optimization","ai-u5-next-token-optimization-3":"sec-u3-applications-computation-recap.html#ai-u5-next-token-optimization","ai-u5-next-token-optimization-4":"sec-u3-applications-computation-recap.html#ai-u5-next-token-optimization","ai-u5-next-token-optimization-5":"sec-u3-applications-computation-recap.html#ai-u5-next-token-optimization","closesearchresults":"sec-u3-applications-computation-recap.html#closesearchresults","lab-u3-callout":"sec-u3-applications-computation-recap.html#lab-u3-callout","lab-u3-callout-2":"sec-u3-applications-computation-recap.html#lab-u3-callout-2","lab-u3-callout-2-2":"sec-u3-applications-computation-recap.html#lab-u3-callout-2-2","lab-u3-callout-3":"sec-u3-applications-computation-recap.html#lab-u3-callout-3","lab-u3-callout-4":"sec-u3-applications-computation-recap.html#lab-u3-callout-4","latex-macros":"sec-u3-applications-computation-recap.html#latex-macros","light-dark-button":"sec-u3-applications-computation-recap.html#light-dark-button","math345textbook":"sec-u3-applications-computation-recap.html#math345textbook","ptx-content":"sec-u3-applications-computation-recap.html#ptx-content","ptx-content-footer":"sec-u3-applications-computation-recap.html#ptx-content-footer","ptx-masthead":"sec-u3-applications-computation-recap.html#ptx-masthead","ptx-navbar":"sec-u3-applications-computation-recap.html#ptx-navbar","ptx-page-footer":"sec-u3-applications-computation-recap.html#ptx-page-footer","ptx-sidebar":"sec-u3-applications-computation-recap.html#ptx-sidebar","ptx-toc":"sec-u3-applications-computation-recap.html#ptx-toc","ptxsearch":"sec-u3-applications-computation-recap.html#ptxsearch","searchbutton":"sec-u3-applications-computation-recap.html#searchbutton","searchempty":"sec-u3-applications-computation-recap.html#searchempty","searchresults":"sec-u3-applications-computation-recap.html#searchresults","searchresultsplaceholder":"sec-u3-applications-computation-recap.html#searchresultsplaceholder","sec-tiny-nn-training":"sec-u4-least-squares-as-projection.html#sec-tiny-nn-training","sec-u3-applications-computation-recap":"sec-u3-applications-computation-recap.html#sec-u3-applications-computation-recap","sec-u3-review-checkpoints":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints","sec-u3-review-checkpoints-10":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10","sec-u3-review-checkpoints-10-2-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-1","sec-u3-review-checkpoints-10-2-2-5-1-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-5-1-1","sec-u3-review-checkpoints-10-2-2-5-2-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-5-2-1","sec-u3-review-checkpoints-10-2-2-5-3-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-5-3-1","sec-u3-review-checkpoints-10-2-2-5-4-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-5-4-1","sec-u3-review-checkpoints-10-2-2-6-1-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-6-1-1","sec-u3-review-checkpoints-10-2-2-6-2-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-6-2-1","sec-u3-review-checkpoints-10-2-2-6-3-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-6-3-1","sec-u3-review-checkpoints-10-2-2-6-4-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-6-4-1","sec-u3-review-checkpoints-10-2-2-7-1-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-7-1-1","sec-u3-review-checkpoints-10-2-2-7-2-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-7-2-1","sec-u3-review-checkpoints-10-2-2-7-3-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-7-3-1","sec-u3-review-checkpoints-10-2-2-7-4-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-7-4-1","sec-u3-review-checkpoints-10-2-2-8-1-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-8-1-1","sec-u3-review-checkpoints-10-2-2-8-2-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-8-2-1","sec-u3-review-checkpoints-10-2-2-8-3-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-8-3-1","sec-u3-review-checkpoints-10-2-2-8-4-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-8-4-1","sec-u3-review-checkpoints-10-2-2-9-1-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-9-1-1","sec-u3-review-checkpoints-10-2-2-9-2-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-9-2-1","sec-u3-review-checkpoints-10-2-2-9-3-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-9-3-1","sec-u3-review-checkpoints-10-2-2-9-4-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-2-9-4-1","sec-u3-review-checkpoints-10-2-3":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-3","sec-u3-review-checkpoints-10-2-3-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-3-1","sec-u3-review-checkpoints-10-2-3-1-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-3-1-1","sec-u3-review-checkpoints-10-2-3-2":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-3-2","sec-u3-review-checkpoints-10-2-3-2-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-3-2-1","sec-u3-review-checkpoints-10-2-3-3":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-3-3","sec-u3-review-checkpoints-10-2-3-3-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-3-3-1","sec-u3-review-checkpoints-10-2-3-4":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-3-4","sec-u3-review-checkpoints-10-2-3-4-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-2-3-4-1","sec-u3-review-checkpoints-10-3":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-3","sec-u3-review-checkpoints-10-3-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-10-3-1","sec-u3-review-checkpoints-13":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13","sec-u3-review-checkpoints-13-2-2":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-2-2","sec-u3-review-checkpoints-13-2-2-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-2-2-1","sec-u3-review-checkpoints-13-2-2-1-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-2-2-1-1","sec-u3-review-checkpoints-13-2-2-2":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-2-2-2","sec-u3-review-checkpoints-13-2-2-2-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-2-2-2-1","sec-u3-review-checkpoints-13-2-2-3":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-2-2-3","sec-u3-review-checkpoints-13-2-2-3-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-2-2-3-1","sec-u3-review-checkpoints-13-2-2-4":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-2-2-4","sec-u3-review-checkpoints-13-2-2-4-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-2-2-4-1","sec-u3-review-checkpoints-13-2-2-5":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-2-2-5","sec-u3-review-checkpoints-13-2-2-5-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-2-2-5-1","sec-u3-review-checkpoints-13-3":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-3","sec-u3-review-checkpoints-13-3-1":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-3-1","sec-u3-review-checkpoints-13-3-2":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-3-2","sec-u3-review-checkpoints-13-3-3":"sec-u3-applications-computation-recap.html#sec-u3-review-checkpoints-13-3-3","sec-u5-code-fixed-hidden-layer":"sec-u4-least-squares-as-projection.html#sec-u5-code-fixed-hidden-layer","sec-u5-code-gradient-loop":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop","sec-u5-code-gradient-loop-2-1":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop-2-1","sec-u5-code-gradient-loop-2-3":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop-2-3","sec-u5-code-gradient-loop-2-3-1":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop-2-3-1","sec-u5-code-gradient-loop-2-3-1-1":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop-2-3-1-1","sec-u5-code-gradient-loop-2-3-2":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop-2-3-2","sec-u5-code-gradient-loop-2-3-2-1":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop-2-3-2-1","sec-u5-code-gradient-loop-2-3-3":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop-2-3-3","sec-u5-code-gradient-loop-2-3-3-1":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop-2-3-3-1","sec-u5-code-gradient-loop-2-3-4":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop-2-3-4","sec-u5-code-gradient-loop-2-3-4-1":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop-2-3-4-1","sec-u5-code-gradient-loop-2-3-5":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop-2-3-5","sec-u5-code-gradient-loop-2-3-5-1":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop-2-3-5-1","sec-u5-code-gradient-loop-3":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop-3","sec-u5-code-gradient-loop-3-1":"sec-u3-applications-computation-recap.html#sec-u5-code-gradient-loop-3-1","subsec-u3-training-objectives-final-layer-updates-2":"sec-u3-applications-computation-recap.html#subsec-u3-training-objectives-final-layer-updates-2","subsec-u3-training-objectives-final-layer-updates-3":"sec-u3-applications-computation-recap.html#subsec-u3-training-objectives-final-layer-updates-3","subsec-u3-training-objectives-final-layer-updates-3-1":"sec-u3-applications-computation-recap.html#subsec-u3-training-objectives-final-layer-updates-3-1","subsec-u3-training-objectives-final-layer-updates-3-1-1":"sec-u3-applications-computation-recap.html#subsec-u3-training-objectives-final-layer-updates-3-1-1","subsec-u3-training-objectives-final-layer-updates-3-2":"sec-u3-applications-computation-recap.html#subsec-u3-training-objectives-final-layer-updates-3-2","subsec-u3-training-objectives-final-layer-updates-3-2-1":"sec-u3-applications-computation-recap.html#subsec-u3-training-objectives-final-layer-updates-3-2-1","subsec-u3-training-objectives-final-layer-updates-3-3":"sec-u3-applications-computation-recap.html#subsec-u3-training-objectives-final-layer-updates-3-3","subsec-u3-training-objectives-final-layer-updates-3-3-1":"sec-u3-applications-computation-recap.html#subsec-u3-training-objectives-final-layer-updates-3-3-1","subsec-u3-training-objectives-final-layer-updates-3-4":"sec-u3-applications-computation-recap.html#subsec-u3-training-objectives-final-layer-updates-3-4","subsec-u3-training-objectives-final-layer-updates-3-4-1":"sec-u3-applications-computation-recap.html#subsec-u3-training-objectives-final-layer-updates-3-4-1","subsec-u3-training-objectives-final-layer-updates-3-5":"sec-u3-applications-computation-recap.html#subsec-u3-training-objectives-final-layer-updates-3-5","subsec-u3-training-objectives-final-layer-updates-3-5-1":"sec-u3-applications-computation-recap.html#subsec-u3-training-objectives-final-layer-updates-3-5-1","subsec-u3-training-objectives-final-layer-updates-3-6":"sec-u3-applications-computation-recap.html#subsec-u3-training-objectives-final-layer-updates-3-6","subsec-u3-training-objectives-final-layer-updates-3-6-1":"sec-u3-applications-computation-recap.html#subsec-u3-training-objectives-final-layer-updates-3-6-1"};
     const fragment = decodeURIComponent(window.location.hash.slice(1));
     if (!fragment || document.getElementById(fragment)) return;
     const target = redirects[fragment];
@@ -529,10 +529,10 @@ eBookConfig.enable_chatcodes =  false;
 </ul>
 </li>
 <li class="toc-item toc-section contains-active">
-<div class="toc-title-box"><a href="sec-least-squares-redux.html" class="internal"><span class="codenumber">5.5</span> <span class="title">Revisiting least squares</span></a></div>
+<div class="toc-title-box"><a href="sec-least-squares-redux.html" class="internal"><span class="codenumber">5.5</span> <span class="title">Optional: Revisiting least squares, two viewpoints</span></a></div>
 <ul class="structural toc-item-list active">
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-least-squares-redux.html#subsec-least-squares-three-viewpoints" class="internal"><span class="title">Least squares: three viewpoints</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-least-squares-redux.html#sec-tiny-nn-training" class="internal"><span class="title">Least squares with fixed nonlinear features</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-least-squares-redux.html#subsec-least-squares-three-viewpoints" class="internal"><span class="title">The squared-residual loss</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-least-squares-redux.html#sec-least-squares-redux-8" class="internal"><span class="title">One equation, two viewpoints</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-section">
@@ -568,7 +568,7 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="sec-maximum-stretch-svd.html" class="internal"><span class="codenumber">6.3</span> <span class="title">Quadratic forms and maximum stretch</span></a></div></li>
 <li class="toc-item toc-section"><div class="toc-title-box"><a href="sec-u6-principal-component-analysis.html" class="internal"><span class="codenumber">6.4</span> <span class="title">Principal component analysis</span></a></div></li>
 <li class="toc-item toc-section">
-<div class="toc-title-box"><a href="sec-singular-value-decomposition.html" class="internal"><span class="codenumber">6.5</span> <span class="title">Singular value decomposition</span></a></div>
+<div class="toc-title-box"><a href="sec-singular-value-decomposition.html" class="internal"><span class="codenumber">6.5</span> <span class="title">Optional: Singular value decomposition</span></a></div>
 <ul class="structural toc-item-list">
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-singular-value-decomposition.html#subsec-u6-svd-definition-properties" class="internal"><span class="title">Definition and properties</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-singular-value-decomposition.html#sec-u6-svd-information-channels" class="internal"><span class="title">PCA from the SVD</span></a></div></li>
@@ -747,6 +747,7 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="app-sol-u4-applied-computational.html#sol-u4-debug-wrong-residual-check" class="internal"><span class="title">Debug: wrong residual check</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="app-sol-u4-applied-computational.html#sol-u4-rank-nonunique-coefficients" class="internal"><span class="title">Rank and nonunique coefficients</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="app-sol-u4-applied-computational.html#sol-u4-qr-code-reading" class="internal"><span class="title"><span class="process-math">\(QR\)</span> least-squares code reading</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="app-sol-u4-applied-computational.html#sol-u5-fixed-hidden-layer-design-matrix" class="internal"><span class="title">Fixed-feature design matrix</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-section">
@@ -758,7 +759,6 @@ eBookConfig.enable_chatcodes =  false;
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="app-u5-applied-solutions.html#sol-u5-hessian-eigenvalue-classification" class="internal"><span class="title">Hessian eigenvalue classification</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="app-u5-applied-solutions.html#sol-u5-least-squares-from-gradients" class="internal"><span class="title">Least squares from gradients</span></a></div></li>
 <li class="toc-item toc-subsection"><div class="toc-title-box"><a href="app-u5-applied-solutions.html#sol-u5-residual-orthogonality-code" class="internal"><span class="title">Residual orthogonality in code</span></a></div></li>
-<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="app-u5-applied-solutions.html#sol-u5-fixed-hidden-layer-design-matrix" class="internal"><span class="title">Fixed-feature design matrix</span></a></div></li>
 </ul>
 </li>
 <li class="toc-item toc-section">
@@ -805,37 +805,35 @@ eBookConfig.enable_chatcodes =  false;
 </li>
 </ul></nav></div>
 <main class="ptx-main"><div id="ptx-content" class="ptx-content"><section class="section" id="sec-least-squares-redux"><h2 class="heading hide-type">
-<span class="type">Section</span><span class="space"> </span><span class="codenumber">5.5</span><span class="space"> </span><span class="title">Revisiting least squares</span>
+<span class="type">Section</span><span class="space"> </span><span class="codenumber">5.5</span><span class="space"> </span><span class="title">Optional: Revisiting least squares, two viewpoints</span>
 </h2>
 <section class="subsection" id="subsec-least-squares-three-viewpoints"><h3 class="heading hide-type">
-<span class="type">Subsection</span><span class="space"> </span><span class="codenumber"></span><span class="space"> </span><span class="title">Least squares: three viewpoints</span>
+<span class="type">Subsection</span><span class="space"> </span><span class="codenumber"></span><span class="space"> </span><span class="title">The squared-residual loss</span>
 </h3>
-<section class="paragraphs" id="sec-least-squares-redux-2"><h4 class="heading"><span class="title">The squared-residual loss.</span></h4>
-<div class="para" id="sec-least-squares-redux-2-2">In <a href="sec-u4-least-squares-as-projection.html" class="internal" title="Section 4.3: Least squares as projection">the Unit 4 least-squares section</a>, least squares was a <a href="sec-orthogonal-complements-and-projections.html#thm-6-2projection" class="xref" data-knowl="./knowl/xref/thm-6-2projection.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 4.2.7: Projection theorem">projection problem</a>. Given a matrix <span class="process-math">\(A\)</span> and a target vector <span class="process-math">\(\mathbf b\text{,}\)</span> a <a href="sec-u4-least-squares-as-projection.html#sec-least-squares-projection" class="xref" data-knowl="./knowl/xref/sec-least-squares-projection.html" data-reveal-label="Reveal" data-close-label="Close" title="Definition 4.3.1: Least-squares solution, fitted vector, and residual">least-squares coefficient vector</a> <span class="process-math">\(\widehat{\mathbf x}\)</span> makes <span class="process-math">\(A\widehat{\mathbf x}\)</span> as close as possible to <span class="process-math">\(\mathbf b\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#sec-least-squares-redux-2-2" title="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="subsec-least-squares-three-viewpoints-2">In <a href="sec-u4-least-squares-as-projection.html" class="internal" title="Section 4.3: Least squares as projection">the Unit 4 least-squares section</a>, least squares was a <a href="sec-orthogonal-complements-and-projections.html#thm-6-2projection" class="xref" data-knowl="./knowl/xref/thm-6-2projection.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 4.2.7: Projection theorem">projection problem</a>. Given a matrix <span class="process-math">\(A\)</span> and a target vector <span class="process-math">\(\mathbf b\text{,}\)</span> a <a href="sec-u4-least-squares-as-projection.html#sec-least-squares-projection" class="xref" data-knowl="./knowl/xref/sec-least-squares-projection.html" data-reveal-label="Reveal" data-close-label="Close" title="Definition 4.3.1: Least-squares solution, fitted vector, and residual">least-squares coefficient vector</a> <span class="process-math">\(\widehat{\mathbf x}\)</span> makes <span class="process-math">\(A\widehat{\mathbf x}\)</span> as close as possible to <span class="process-math">\(\mathbf b\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#subsec-least-squares-three-viewpoints-2" title="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="sec-least-squares-redux-2-3">
+<div class="para logical" id="subsec-least-squares-three-viewpoints-3">
 <div class="para">We now study the same problem through the squared-residual loss</div>
 <div class="displaymath process-math">
 \begin{equation*}
 L(\mathbf x)=\|A\mathbf x-\mathbf b\|^2.
 \end{equation*}
 </div>
-<div class="autopermalink" data-description="Paragraph"><a href="#sec-least-squares-redux-2-3" title="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" data-description="Paragraph"><a href="#subsec-least-squares-three-viewpoints-3" title="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para logical" id="sec-least-squares-redux-2-4">
-<div class="para">Squaring the <a href="sec-u4-least-squares-as-projection.html#sec-least-squares-projection" class="xref" data-knowl="./knowl/xref/sec-least-squares-projection.html" data-reveal-label="Reveal" data-close-label="Close" title="Definition 4.3.1: Least-squares solution, fitted vector, and residual">residual</a> norm does not change its minimizers, and the squared expression is easier to differentiate. This subsection connects three viewpoints:</div>
-<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/sec-least-squares-projection.html">
+<div class="para logical" id="subsec-least-squares-three-viewpoints-4">
+<div class="para">Squaring the <a href="sec-u4-least-squares-as-projection.html#sec-least-squares-projection" class="xref" data-knowl="./knowl/xref/sec-least-squares-projection.html" data-reveal-label="Reveal" data-close-label="Close" title="Definition 4.3.1: Least-squares solution, fitted vector, and residual">residual</a> norm does not change its minimizers, and the squared expression is easier to differentiate. This section connects two viewpoints:</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/sec-least-squares-projection.html ./knowl/xref/thm-u5-general-second-derivative-test.html">
 \begin{equation*}
 \text{residual orthogonality}
 \longleftrightarrow
-\text{zero gradient}
-\longleftrightarrow
-\text{curvature from }A^TA.
+\text{zero gradient and Hessian eigenvalues}.
 \end{equation*}
 </div>
-<div class="autopermalink" data-description="Paragraph"><a href="#sec-least-squares-redux-2-4" title="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para">The first viewpoint is the projection picture from Unit 4. The second is the calculus picture: the gradient gives the critical-point equation, and the eigenvalues of the Hessian classify the critical point as in <a href="sec-second-derivative-test-and-saddle-points.html#thm-u5-general-second-derivative-test" class="xref" data-knowl="./knowl/xref/thm-u5-general-second-derivative-test.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 5.4.9: Second derivative test">the second derivative test</a>.</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#subsec-least-squares-three-viewpoints-4" title="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" data-description="Paragraphs: The squared-residual loss"><a href="#sec-least-squares-redux-2" title="Copy heading and permalink for Paragraphs: The squared-residual loss">🔗</a></div></section><article class="activity project-like" id="act-u5-derivative-identities-least-squares"><h4 class="heading">
+<article class="activity project-like" id="act-u5-derivative-identities-least-squares"><h4 class="heading">
 <span class="type">Activity</span><span class="space"> </span><span class="codenumber">5.5.1</span><span class="period">.</span><span class="space"> </span><span class="title">Derivative identities for least squares (U3-LO3).</span>
 </h4>
 <div class="para" id="act-u5-derivative-identities-least-squares-2-1">Compute the following derivatives.<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-derivative-identities-least-squares-2-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
@@ -1081,38 +1079,256 @@ A^T\mathbf r=\mathbf0.
 </div>
 <div class="autopermalink" data-description="Solution 5.5.2.1"><a href="#sec-least-squares-redux-4-3" title="Copy heading and permalink for Solution 5.5.2.1">🔗</a></div>
 </div></details></div>
-<div class="autopermalink" data-description="Activity 5.5.2: Gradient zero gives the normal equations (U5-LO6)"><a href="#sec-least-squares-redux-4" title="Copy heading and permalink for Activity 5.5.2: Gradient zero gives the normal equations (U5-LO6)">🔗</a></div></article><article class="activity project-like" id="act-u5-same-normal-equations-in-code"><h4 class="heading">
-<span class="type">Activity</span><span class="space"> </span><span class="codenumber">5.5.3</span><span class="period">.</span><span class="space"> </span><span class="title">The same condition in code (U5-LO6, U4-LO4).</span>
+<div class="autopermalink" data-description="Activity 5.5.2: Gradient zero gives the normal equations (U5-LO6)"><a href="#sec-least-squares-redux-4" title="Copy heading and permalink for Activity 5.5.2: Gradient zero gives the normal equations (U5-LO6)">🔗</a></div></article><article class="activity project-like" id="act-u5-least-squares-three-points-calculus"><h4 class="heading">
+<span class="type">Activity</span><span class="space"> </span><span class="codenumber">5.5.3</span><span class="period">.</span><span class="space"> </span><span class="title">Least squares by calculus for three data points (U5-LO6, U4-LO5).</span>
 </h4>
-<div class="para" id="act-u5-same-normal-equations-in-code-2-1">Consider the code<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-same-normal-equations-in-code-2-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> <div class="code-box"><pre class="program"><code class="language-py">xhat = np.linalg.lstsq(A, b, rcond=None)[0]
+<div class="para logical" id="act-u5-least-squares-three-points-calculus-2-1">
+<div class="para">Fit the line <span class="process-math">\(\widehat y=x_1+x_2t\)</span> to the data points</div>
+<div class="displaymath process-math">
+\begin{equation*}
+(-1,0),\qquad(1,3),\qquad(3,3).
+\end{equation*}
+</div>
+<div class="para">The design matrix and target vector are</div>
+<div class="displaymath process-math">
+\begin{equation*}
+A=
+\begin{bmatrix}
+1\amp -1\\
+1\amp 1\\
+1\amp 3
+\end{bmatrix},
+\qquad
+\mathbf b=
+\begin{bmatrix}
+0\\
+3\\
+3
+\end{bmatrix},
+\end{equation*}
+</div>
+<div class="para">and the squared-residual loss is <span class="process-math">\(L(\mathbf x)=\|A\mathbf x-\mathbf b\|^2\text{.}\)</span>
+</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-three-points-calculus-2-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> <ol class="decimal" id="act-u5-least-squares-three-points-calculus-2-2">
+<li id="act-u5-least-squares-three-points-calculus-2-2-1">
+<div class="para" id="act-u5-least-squares-three-points-calculus-2-2-1-1">Write <span class="process-math">\(L(x_1,x_2)\)</span> as a sum of three squared residuals.<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-three-points-calculus-2-2-1-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 1"><a href="#act-u5-least-squares-three-points-calculus-2-2-1" title="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="act-u5-least-squares-three-points-calculus-2-2-2">
+<div class="para" id="act-u5-least-squares-three-points-calculus-2-2-2-1">Compute <span class="process-math">\(\partial L/\partial x_1\)</span> and <span class="process-math">\(\partial L/\partial x_2\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-three-points-calculus-2-2-2-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 2"><a href="#act-u5-least-squares-three-points-calculus-2-2-2" title="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+<li id="act-u5-least-squares-three-points-calculus-2-2-3">
+<div class="para" id="act-u5-least-squares-three-points-calculus-2-2-3-1">Use Gaussian elimination to solve <span class="process-math">\(\nabla L(\mathbf x)=\mathbf0\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-three-points-calculus-2-2-3-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 3"><a href="#act-u5-least-squares-three-points-calculus-2-2-3" title="Copy heading and permalink for Item 3">🔗</a></div>
+</li>
+<li id="act-u5-least-squares-three-points-calculus-2-2-4">
+<div class="para" id="act-u5-least-squares-three-points-calculus-2-2-4-1">Compute <span class="process-math">\(A^TA\)</span> and <span class="process-math">\(A^T\mathbf b\text{,}\)</span> and check that the normal equations give the same system.<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-three-points-calculus-2-2-4-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 4"><a href="#act-u5-least-squares-three-points-calculus-2-2-4" title="Copy heading and permalink for Item 4">🔗</a></div>
+</li>
+<li id="act-u5-least-squares-three-points-calculus-2-2-5">
+<div class="para" id="act-u5-least-squares-three-points-calculus-2-2-5-1">Compute the residual <span class="process-math">\(\mathbf r=\mathbf b-A\widehat{\mathbf x}\)</span> and check that <span class="process-math">\(A^T\mathbf r=\mathbf0\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-three-points-calculus-2-2-5-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 5"><a href="#act-u5-least-squares-three-points-calculus-2-2-5" title="Copy heading and permalink for Item 5">🔗</a></div>
+</li>
+<li id="act-u5-least-squares-three-points-calculus-2-2-6">
+<div class="para" id="act-u5-least-squares-three-points-calculus-2-2-6-1">Compute <span class="process-math">\(L(\widehat{\mathbf x})\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-three-points-calculus-2-2-6-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 6"><a href="#act-u5-least-squares-three-points-calculus-2-2-6" title="Copy heading and permalink for Item 6">🔗</a></div>
+</li>
+</ol>
+<div class="solutions"><details id="act-u5-least-squares-three-points-calculus-3" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period">.</span></summary><div class="solution solution-like knowl__content">
+<div class="para logical" id="act-u5-least-squares-three-points-calculus-3-1">
+<div class="para">The entries of <span class="process-math">\(A\mathbf x-\mathbf b\)</span> are <span class="process-math">\(x_1-x_2\text{,}\)</span> <span class="process-math">\(x_1+x_2-3\text{,}\)</span> and <span class="process-math">\(x_1+3x_2-3\text{.}\)</span> Therefore</div>
+<div class="displaymath process-math">
+\begin{equation*}
+L(x_1,x_2)=(x_1-x_2)^2+(x_1+x_2-3)^2+(x_1+3x_2-3)^2.
+\end{equation*}
+</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-three-points-calculus-3-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="act-u5-least-squares-three-points-calculus-3-2">
+<div class="para">The partial derivatives are</div>
+<div class="displaymath process-math" id="act-u5-least-squares-three-points-calculus-3-2-1">
+\begin{align*}
+\frac{\partial L}{\partial x_1}\amp=2(x_1-x_2)+2(x_1+x_2-3)+2(x_1+3x_2-3)\\
+\amp=6x_1+6x_2-12,\\
+\frac{\partial L}{\partial x_2}\amp=-2(x_1-x_2)+2(x_1+x_2-3)+6(x_1+3x_2-3)\\
+\amp=6x_1+22x_2-24.
+\end{align*}
+</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-three-points-calculus-3-2" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="act-u5-least-squares-three-points-calculus-3-3">
+<div class="para">Setting both partial derivatives equal to zero gives the augmented matrix</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\left[\begin{array}{cc|c}
+6\amp 6\amp 12\\
+6\amp 22\amp 24
+\end{array}\right].
+\end{equation*}
+</div>
+<div class="para">Normalize the first pivot with <span class="process-math">\(R_1\to\frac16 R_1\text{,}\)</span> and eliminate below it with <span class="process-math">\(R_2\to R_2-6R_1\text{:}\)</span>
+</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\left[\begin{array}{cc|c}
+1\amp 1\amp 2\\
+0\amp 16\amp 12
+\end{array}\right].
+\end{equation*}
+</div>
+<div class="para">Normalize the second pivot with <span class="process-math">\(R_2\to\frac1{16}R_2\text{:}\)</span>
+</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\left[\begin{array}{cc|c}
+1\amp 1\amp 2\\
+0\amp 1\amp 3/4
+\end{array}\right].
+\end{equation*}
+</div>
+<div class="para">Back-substitution gives <span class="process-math">\(\widehat x_2=3/4\)</span> and <span class="process-math">\(\widehat x_1=2-3/4=5/4\text{.}\)</span> Thus</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\widehat{\mathbf x}=
+\begin{bmatrix}
+5/4\\
+3/4
+\end{bmatrix}.
+\end{equation*}
+</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-three-points-calculus-3-3" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="act-u5-least-squares-three-points-calculus-3-4">
+<div class="para">We have</div>
+<div class="displaymath process-math">
+\begin{equation*}
+A^TA=
+\begin{bmatrix}
+3\amp 3\\
+3\amp 11
+\end{bmatrix},
+\qquad
+A^T\mathbf b=
+\begin{bmatrix}
+6\\
+12
+\end{bmatrix}.
+\end{equation*}
+</div>
+<div class="para">The normal equations are <span class="process-math">\(3x_1+3x_2=6\)</span> and <span class="process-math">\(3x_1+11x_2=12\text{.}\)</span> Multiplying both equations by <span class="process-math">\(2\)</span> gives the system above, as expected from</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\nabla L(\mathbf x)=2A^TA\mathbf x-2A^T\mathbf b.
+\end{equation*}
+</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-three-points-calculus-3-4" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="act-u5-least-squares-three-points-calculus-3-5">
+<div class="para">The fitted vector and residual are</div>
+<div class="displaymath process-math">
+\begin{equation*}
+A\widehat{\mathbf x}=
+\begin{bmatrix}
+1/2\\
+2\\
+7/2
+\end{bmatrix},
+\qquad
+\mathbf r=
+\begin{bmatrix}
+-1/2\\
+1\\
+-1/2
+\end{bmatrix}.
+\end{equation*}
+</div>
+<div class="para">Then</div>
+<div class="displaymath process-math">
+\begin{equation*}
+A^T\mathbf r=
+\begin{bmatrix}
+-1/2+1-1/2\\
+1/2+1-3/2
+\end{bmatrix}
+=
+\begin{bmatrix}
+0\\
+0
+\end{bmatrix}.
+\end{equation*}
+</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-three-points-calculus-3-5" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="act-u5-least-squares-three-points-calculus-3-6">
+<div class="para">Finally,</div>
+<div class="displaymath process-math">
+\begin{equation*}
+L(\widehat{\mathbf x})=\|\mathbf r\|^2=\frac14+1+\frac14=\frac32.
+\end{equation*}
+</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-three-points-calculus-3-6" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Solution 5.5.3.1"><a href="#act-u5-least-squares-three-points-calculus-3" title="Copy heading and permalink for Solution 5.5.3.1">🔗</a></div>
+</div></details></div>
+<div class="autopermalink" data-description="Activity 5.5.3: Least squares by calculus for three data points (U5-LO6, U4-LO5)"><a href="#act-u5-least-squares-three-points-calculus" title="Copy heading and permalink for Activity 5.5.3: Least squares by calculus for three data points (U5-LO6, U4-LO5)">🔗</a></div></article><article class="activity project-like" id="act-u5-same-normal-equations-in-code"><h4 class="heading">
+<span class="type">Activity</span><span class="space"> </span><span class="codenumber">5.5.4</span><span class="period">.</span><span class="space"> </span><span class="title">The same condition in code (U5-LO6, U4-LO4).</span>
+</h4>
+<div class="para" id="act-u5-same-normal-equations-in-code-2-1">The following code repeats the previous activity.<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-same-normal-equations-in-code-2-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> <div class="code-box"><pre class="program"><code class="language-py">import numpy as np
+
+A = np.array([[1., -1.],
+              [1., 1.],
+              [1., 3.]])
+b = np.array([0., 3., 3.])
+
+xhat = np.linalg.lstsq(A, b, rcond=None)[0]
 r = b - A @ xhat
-A.T @ r
-</code></pre></div> <ol class="decimal" id="act-u5-same-normal-equations-in-code-2-3">
-<li id="act-u5-same-normal-equations-in-code-2-3-1">
-<div class="para" id="act-u5-same-normal-equations-in-code-2-3-1-1">What does <code class="code-inline tex2jax_ignore">xhat</code> represent?<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-same-normal-equations-in-code-2-3-1-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+
+xhat, r, A.T @ r
+</code></pre></div> <div class="para" id="act-u5-same-normal-equations-in-code-2-3">Output:<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-same-normal-equations-in-code-2-3" title="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" data-description="Item 1"><a href="#act-u5-same-normal-equations-in-code-2-3-1" title="Copy heading and permalink for Item 1">🔗</a></div>
+<pre class="code-block tex2jax_ignore">(array([1.25, 0.75]),
+ array([-0.5,  1. , -0.5]),
+ array([ 3.33066907e-16, -4.44089210e-16]))
+</pre>
+<ol class="decimal" id="act-u5-same-normal-equations-in-code-2-5">
+<li id="act-u5-same-normal-equations-in-code-2-5-1">
+<div class="para" id="act-u5-same-normal-equations-in-code-2-5-1-1">What does <code class="code-inline tex2jax_ignore">xhat</code> represent?<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-same-normal-equations-in-code-2-5-1-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 1"><a href="#act-u5-same-normal-equations-in-code-2-5-1" title="Copy heading and permalink for Item 1">🔗</a></div>
 </li>
-<li id="act-u5-same-normal-equations-in-code-2-3-2">
-<div class="para" id="act-u5-same-normal-equations-in-code-2-3-2-1">What does <code class="code-inline tex2jax_ignore">r</code> represent?<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-same-normal-equations-in-code-2-3-2-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+<li id="act-u5-same-normal-equations-in-code-2-5-2">
+<div class="para" id="act-u5-same-normal-equations-in-code-2-5-2-1">What does <code class="code-inline tex2jax_ignore">r</code> represent?<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-same-normal-equations-in-code-2-5-2-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" data-description="Item 2"><a href="#act-u5-same-normal-equations-in-code-2-3-2" title="Copy heading and permalink for Item 2">🔗</a></div>
+<div class="autopermalink" data-description="Item 2"><a href="#act-u5-same-normal-equations-in-code-2-5-2" title="Copy heading and permalink for Item 2">🔗</a></div>
 </li>
-<li id="act-u5-same-normal-equations-in-code-2-3-3">
-<div class="para" id="act-u5-same-normal-equations-in-code-2-3-3-1">What condition is checked by <code class="code-inline tex2jax_ignore">A.T @ r</code>?<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-same-normal-equations-in-code-2-3-3-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+<li id="act-u5-same-normal-equations-in-code-2-5-3">
+<div class="para" id="act-u5-same-normal-equations-in-code-2-5-3-1">What condition is checked by <code class="code-inline tex2jax_ignore">A.T @ r</code>?<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-same-normal-equations-in-code-2-5-3-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" data-description="Item 3"><a href="#act-u5-same-normal-equations-in-code-2-3-3" title="Copy heading and permalink for Item 3">🔗</a></div>
+<div class="autopermalink" data-description="Item 3"><a href="#act-u5-same-normal-equations-in-code-2-5-3" title="Copy heading and permalink for Item 3">🔗</a></div>
 </li>
-<li id="act-u5-same-normal-equations-in-code-2-3-4">
-<div class="para" id="act-u5-same-normal-equations-in-code-2-3-4-1">How do the projection and gradient viewpoints interpret the same output?<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-same-normal-equations-in-code-2-3-4-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+<li id="act-u5-same-normal-equations-in-code-2-5-4">
+<div class="para" id="act-u5-same-normal-equations-in-code-2-5-4-1">Why are the entries of <code class="code-inline tex2jax_ignore">A.T @ r</code> not exactly zero?<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-same-normal-equations-in-code-2-5-4-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" data-description="Item 4"><a href="#act-u5-same-normal-equations-in-code-2-3-4" title="Copy heading and permalink for Item 4">🔗</a></div>
+<div class="autopermalink" data-description="Item 4"><a href="#act-u5-same-normal-equations-in-code-2-5-4" title="Copy heading and permalink for Item 4">🔗</a></div>
+</li>
+<li id="act-u5-same-normal-equations-in-code-2-5-5">
+<div class="para" id="act-u5-same-normal-equations-in-code-2-5-5-1">How do the projection and gradient viewpoints interpret the same output?<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-same-normal-equations-in-code-2-5-5-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 5"><a href="#act-u5-same-normal-equations-in-code-2-5-5" title="Copy heading and permalink for Item 5">🔗</a></div>
 </li>
 </ol>
 <div class="solutions"><details id="act-u5-same-normal-equations-in-code-3" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period">.</span></summary><div class="solution solution-like knowl__content">
 <div class="para logical" id="act-u5-same-normal-equations-in-code-3-1">
-<div class="para">The vector <code class="code-inline tex2jax_ignore">xhat</code> is a least-squares coefficient vector. The vector <code class="code-inline tex2jax_ignore">r</code> is the residual</div>
+<div class="para">The vector <code class="code-inline tex2jax_ignore">xhat</code> is the least-squares coefficient vector <span class="process-math">\(\widehat{\mathbf x}=(5/4,3/4)\)</span> from the previous activity. The vector <code class="code-inline tex2jax_ignore">r</code> is the residual</div>
 <div class="displaymath process-math">
 \begin{equation*}
 \mathbf r=\mathbf b-A\widehat{\mathbf x}.
@@ -1124,6 +1340,10 @@ A.T @ r
 A^T\mathbf r=\mathbf0.
 \end{equation*}
 </div>
+<div class="para">Its entries have size about <span class="process-math">\(10^{-16}\text{.}\)</span> They are zero up to roundoff in floating-point arithmetic.</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-same-normal-equations-in-code-3-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="act-u5-same-normal-equations-in-code-3-2">
 <div class="para">Unit 4 interprets this condition as residual orthogonality. In the current subsection,</div>
 <div class="displaymath process-math">
 \begin{equation*}
@@ -1135,12 +1355,12 @@ A^T\mathbf r=\mathbf0.
 \end{equation*}
 </div>
 <div class="para">so the same calculation also checks whether the gradient is zero.</div>
-<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-same-normal-equations-in-code-3-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-same-normal-equations-in-code-3-2" title="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" data-description="Solution 5.5.3.1"><a href="#act-u5-same-normal-equations-in-code-3" title="Copy heading and permalink for Solution 5.5.3.1">🔗</a></div>
+<div class="autopermalink" data-description="Solution 5.5.4.1"><a href="#act-u5-same-normal-equations-in-code-3" title="Copy heading and permalink for Solution 5.5.4.1">🔗</a></div>
 </div></details></div>
-<div class="autopermalink" data-description="Activity 5.5.3: The same condition in code (U5-LO6, U4-LO4)"><a href="#act-u5-same-normal-equations-in-code" title="Copy heading and permalink for Activity 5.5.3: The same condition in code (U5-LO6, U4-LO4)">🔗</a></div></article><article class="activity project-like" id="sec-least-squares-redux-6"><h4 class="heading">
-<span class="type">Activity</span><span class="space"> </span><span class="codenumber">5.5.4</span><span class="period">.</span><span class="space"> </span><span class="title">Curvature, global minimality, and uniqueness (U5-LO6).</span>
+<div class="autopermalink" data-description="Activity 5.5.4: The same condition in code (U5-LO6, U4-LO4)"><a href="#act-u5-same-normal-equations-in-code" title="Copy heading and permalink for Activity 5.5.4: The same condition in code (U5-LO6, U4-LO4)">🔗</a></div></article><article class="activity project-like" id="sec-least-squares-redux-6"><h4 class="heading">
+<span class="type">Activity</span><span class="space"> </span><span class="codenumber">5.5.5</span><span class="period">.</span><span class="space"> </span><span class="title">Curvature, global minimality, and uniqueness (U5-LO6).</span>
 </h4>
 <div class="para logical" id="sec-least-squares-redux-6-2-1">
 <div class="para">Suppose <span class="process-math">\(\widehat{\mathbf x}\)</span> satisfies the normal equations, and define</div>
@@ -1325,10 +1545,347 @@ L(\widehat{\mathbf x}).
 <div class="para">Thus the fitted vector remains the same, but the coefficient vector is not unique.</div>
 <div class="autopermalink" data-description="Paragraph"><a href="#sec-least-squares-redux-6-3-5" title="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" data-description="Solution 5.5.4.1"><a href="#sec-least-squares-redux-6-3" title="Copy heading and permalink for Solution 5.5.4.1">🔗</a></div>
+<div class="autopermalink" data-description="Solution 5.5.5.1"><a href="#sec-least-squares-redux-6-3" title="Copy heading and permalink for Solution 5.5.5.1">🔗</a></div>
 </div></details></div>
-<div class="autopermalink" data-description="Activity 5.5.4: Curvature, global minimality, and uniqueness (U5-LO6)"><a href="#sec-least-squares-redux-6" title="Copy heading and permalink for Activity 5.5.4: Curvature, global minimality, and uniqueness (U5-LO6)">🔗</a></div></article><article class="warning remark-like" id="sec-least-squares-redux-7"><h4 class="heading">
-<span class="type">Warning</span><span class="space"> </span><span class="codenumber">5.5.5</span><span class="period">.</span>
+<div class="autopermalink" data-description="Activity 5.5.5: Curvature, global minimality, and uniqueness (U5-LO6)"><a href="#sec-least-squares-redux-6" title="Copy heading and permalink for Activity 5.5.5: Curvature, global minimality, and uniqueness (U5-LO6)">🔗</a></div></article><article class="fact theorem-like" id="fact-u5-least-squares-hessian-eigenvalues"><h4 class="heading">
+<span class="type">Fact</span><span class="space"> </span><span class="codenumber">5.5.6</span><span class="period">.</span><span class="space"> </span><span class="title">Eigenvalues of the least-squares Hessian.</span>
+</h4>
+<div class="para" id="fact-u5-least-squares-hessian-eigenvalues-2-1">Let <span class="process-math">\(A\)</span> be an <span class="process-math">\(m\times n\)</span> matrix, and let <span class="process-math">\(L(\mathbf x)=\|A\mathbf x-\mathbf b\|^2\text{.}\)</span> The Hessian <span class="process-math">\(H_L=2A^TA\)</span> is symmetric, and every eigenvalue of <span class="process-math">\(A^TA\)</span> is nonnegative. Moreover, <span class="process-math">\(0\)</span> is an eigenvalue of <span class="process-math">\(A^TA\)</span> exactly when the columns of <span class="process-math">\(A\)</span> are linearly dependent. In that case, its eigenvectors are the nonzero vectors in <span class="process-math">\(\operatorname{null}(A)\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#fact-u5-least-squares-hessian-eigenvalues-2-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Fact 5.5.6: Eigenvalues of the least-squares Hessian"><a href="#fact-u5-least-squares-hessian-eigenvalues" title="Copy heading and permalink for Fact 5.5.6: Eigenvalues of the least-squares Hessian">🔗</a></div></article><details id="fact-u5-least-squares-hessian-eigenvalues-3" class="hiddenproof born-hidden-knowl"><summary class="knowl__link"><h4 class="heading"><span class="type">Why is this true?<span class="period">.</span></span></h4></summary><article class="hiddenproof knowl__content"><div class="para logical" id="fact-u5-least-squares-hessian-eigenvalues-3-1">
+<div class="para">Since <span class="process-math">\((A^TA)^T=A^TA\text{,}\)</span> the Hessian is symmetric. Suppose <span class="process-math">\(A^TA\mathbf v=\lambda\mathbf v\)</span> with <span class="process-math">\(\mathbf v\neq\mathbf0\text{.}\)</span> Then</div>
+<div class="displaymath process-math" id="fact-u5-least-squares-hessian-eigenvalues-3-1-4">
+\begin{align*}
+\lambda\|\mathbf v\|^2\amp=\mathbf v^T(\lambda\mathbf v)\\
+\amp=\mathbf v^TA^TA\mathbf v\\
+\amp=\|A\mathbf v\|^2.
+\end{align*}
+</div>
+<div class="para">Since <span class="process-math">\(\|\mathbf v\|^2\gt 0\text{,}\)</span> we get <span class="process-math">\(\lambda\geq 0\text{,}\)</span> and <span class="process-math">\(\lambda=0\)</span> exactly when <span class="process-math">\(A\mathbf v=\mathbf0\text{.}\)</span>
+</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#fact-u5-least-squares-hessian-eigenvalues-3-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="fact-u5-least-squares-hessian-eigenvalues-3-2">Conversely, if <span class="process-math">\(A\mathbf v=\mathbf0\)</span> with <span class="process-math">\(\mathbf v\neq\mathbf0\text{,}\)</span> then <span class="process-math">\(A^TA\mathbf v=\mathbf0\text{,}\)</span> so <span class="process-math">\(\mathbf v\)</span> is an eigenvector for the eigenvalue <span class="process-math">\(0\text{.}\)</span> By the <a href="sec-u2-independence-bases-dimension.html#sec-u2-linear-independence-8" class="xref" data-knowl="./knowl/xref/sec-u2-linear-independence-8.html" data-reveal-label="Reveal" data-close-label="Close" title="Paragraph">matrix characterization of linear independence</a>, <span class="process-math">\(\operatorname{null}(A)\)</span> contains a nonzero vector exactly when the columns of <span class="process-math">\(A\)</span> are linearly dependent.<div class="autopermalink" data-description="Paragraph"><a href="#fact-u5-least-squares-hessian-eigenvalues-3-2" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Why is this true? 5.5.6.1"><a href="#fact-u5-least-squares-hessian-eigenvalues-3" title="Copy heading and permalink for Why is this true? 5.5.6.1">🔗</a></div></article></details><div class="para logical" id="subsec-least-squares-three-viewpoints-11">
+<div class="para">If the columns of <span class="process-math">\(A\)</span> are linearly independent, every eigenvalue of <span class="process-math">\(H_L\)</span> is positive, and the <a href="sec-second-derivative-test-and-saddle-points.html#thm-u5-general-second-derivative-test" class="xref" data-knowl="./knowl/xref/thm-u5-general-second-derivative-test.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 5.4.9: Second derivative test">second derivative test</a> shows that <span class="process-math">\(\widehat{\mathbf x}\)</span> is a strict local minimizer. If the columns are dependent, <span class="process-math">\(H_L\)</span> has the eigenvalue <span class="process-math">\(0\)</span> and the test is inconclusive. The identity in <a href="sec-least-squares-redux.html#sec-least-squares-redux-6" class="xref" data-knowl="./knowl/xref/sec-least-squares-redux-6.html" data-reveal-label="Reveal" data-close-label="Close" title="Activity 5.5.5: Curvature, global minimality, and uniqueness (U5-LO6)">Activity 5.5.5</a> settles both cases. It is the <a href="sec-second-derivative-test-and-saddle-points.html#def-u5-quadratic-approximation" class="xref" data-knowl="./knowl/xref/def-u5-quadratic-approximation.html" data-reveal-label="Reveal" data-close-label="Close" title="Definition 5.4.5: Quadratic approximation">quadratic approximation</a> of <span class="process-math">\(L\)</span> at <span class="process-math">\(\widehat{\mathbf x}\text{,}\)</span> which is exact because <span class="process-math">\(L\)</span> is a quadratic function and <span class="process-math">\(\nabla L(\widehat{\mathbf x})=\mathbf0\text{:}\)</span>
+</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/thm-u5-general-second-derivative-test.html ./knowl/xref/sec-least-squares-redux-6.html ./knowl/xref/def-u5-quadratic-approximation.html" id="subsec-least-squares-three-viewpoints-11-13">
+\begin{align*}
+L(\widehat{\mathbf x}+\mathbf z)\amp=L(\widehat{\mathbf x})+\nabla L(\widehat{\mathbf x})^T\mathbf z+\frac12\mathbf z^TH_L\mathbf z\\
+\amp=L(\widehat{\mathbf x})+\|A\mathbf z\|^2.
+\end{align*}
+</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#subsec-least-squares-three-viewpoints-11" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<article class="activity project-like" id="act-u5-least-squares-hessian-eigenvalues"><h4 class="heading">
+<span class="type">Activity</span><span class="space"> </span><span class="codenumber">5.5.7</span><span class="period">.</span><span class="space"> </span><span class="title">Hessian eigenvalues for the three-point fit (U5-LO5, U5-LO6).</span>
+</h4>
+<div class="para" id="act-u5-least-squares-hessian-eigenvalues-2-1">Return to the matrix <span class="process-math">\(A\text{,}\)</span> the vector <span class="process-math">\(\mathbf b\text{,}\)</span> and the least-squares solution <span class="process-math">\(\widehat{\mathbf x}=(5/4,3/4)\)</span> from <a href="sec-least-squares-redux.html#act-u5-least-squares-three-points-calculus" class="xref" data-knowl="./knowl/xref/act-u5-least-squares-three-points-calculus.html" data-reveal-label="Reveal" data-close-label="Close" title="Activity 5.5.3: Least squares by calculus for three data points (U5-LO6, U4-LO5)">Activity 5.5.3</a>.<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-hessian-eigenvalues-2-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> <ol class="decimal" id="act-u5-least-squares-hessian-eigenvalues-2-2">
+<li id="act-u5-least-squares-hessian-eigenvalues-2-2-1">
+<div class="para" id="act-u5-least-squares-hessian-eigenvalues-2-2-1-1">Compute the Hessian <span class="process-math">\(H_L\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-hessian-eigenvalues-2-2-1-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 1"><a href="#act-u5-least-squares-hessian-eigenvalues-2-2-1" title="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="act-u5-least-squares-hessian-eigenvalues-2-2-2">
+<div class="para" id="act-u5-least-squares-hessian-eigenvalues-2-2-2-1">Find the eigenvalues of <span class="process-math">\(A^TA\)</span> and of <span class="process-math">\(H_L\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-hessian-eigenvalues-2-2-2-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 2"><a href="#act-u5-least-squares-hessian-eigenvalues-2-2-2" title="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+<li id="act-u5-least-squares-hessian-eigenvalues-2-2-3">
+<div class="para" id="act-u5-least-squares-hessian-eigenvalues-2-2-3-1">Find an orthonormal basis of eigenvectors of <span class="process-math">\(A^TA\text{.}\)</span> Let <span class="process-math">\(\mathbf u_1\)</span> correspond to the larger eigenvalue and <span class="process-math">\(\mathbf u_2\)</span> to the smaller eigenvalue.<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-hessian-eigenvalues-2-2-3-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 3"><a href="#act-u5-least-squares-hessian-eigenvalues-2-2-3" title="Copy heading and permalink for Item 3">🔗</a></div>
+</li>
+<li id="act-u5-least-squares-hessian-eigenvalues-2-2-4">
+<div class="para" id="act-u5-least-squares-hessian-eigenvalues-2-2-4-1">Use the second derivative test to classify <span class="process-math">\(\widehat{\mathbf x}\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-hessian-eigenvalues-2-2-4-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 4"><a href="#act-u5-least-squares-hessian-eigenvalues-2-2-4" title="Copy heading and permalink for Item 4">🔗</a></div>
+</li>
+<li id="act-u5-least-squares-hessian-eigenvalues-2-2-5">
+<div class="para logical" id="act-u5-least-squares-hessian-eigenvalues-2-2-5-1">
+<div class="para">Write <span class="process-math">\(\mathbf z=w_1\mathbf u_1+w_2\mathbf u_2\text{.}\)</span> Use the identity from <a href="sec-least-squares-redux.html#sec-least-squares-redux-6" class="xref" data-knowl="./knowl/xref/sec-least-squares-redux-6.html" data-reveal-label="Reveal" data-close-label="Close" title="Activity 5.5.5: Curvature, global minimality, and uniqueness (U5-LO6)">Activity 5.5.5</a> to show that</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/sec-least-squares-redux-6.html">
+\begin{equation*}
+L(\widehat{\mathbf x}+\mathbf z)=\frac32+12w_1^2+2w_2^2.
+\end{equation*}
+</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-hessian-eigenvalues-2-2-5-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 5"><a href="#act-u5-least-squares-hessian-eigenvalues-2-2-5" title="Copy heading and permalink for Item 5">🔗</a></div>
+</li>
+<li id="act-u5-least-squares-hessian-eigenvalues-2-2-6">
+<div class="para" id="act-u5-least-squares-hessian-eigenvalues-2-2-6-1">Among unit vectors <span class="process-math">\(\mathbf z\text{,}\)</span> which ones make <span class="process-math">\(L(\widehat{\mathbf x}+\mathbf z)-L(\widehat{\mathbf x})\)</span> largest and smallest?<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-hessian-eigenvalues-2-2-6-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 6"><a href="#act-u5-least-squares-hessian-eigenvalues-2-2-6" title="Copy heading and permalink for Item 6">🔗</a></div>
+</li>
+</ol>
+<div class="solutions"><details id="act-u5-least-squares-hessian-eigenvalues-3" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period">.</span></summary><div class="solution solution-like knowl__content">
+<div class="para logical" id="act-u5-least-squares-hessian-eigenvalues-3-1">
+<div class="para">From <span class="process-math">\(A^TA\)</span> in <a href="sec-least-squares-redux.html#act-u5-least-squares-three-points-calculus" class="xref" data-knowl="./knowl/xref/act-u5-least-squares-three-points-calculus.html" data-reveal-label="Reveal" data-close-label="Close" title="Activity 5.5.3: Least squares by calculus for three data points (U5-LO6, U4-LO5)">Activity 5.5.3</a>,</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/act-u5-least-squares-three-points-calculus.html">
+\begin{equation*}
+H_L=2A^TA=
+\begin{bmatrix}
+6\amp 6\\
+6\amp 22
+\end{bmatrix}.
+\end{equation*}
+</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-hessian-eigenvalues-3-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="act-u5-least-squares-hessian-eigenvalues-3-2">
+<div class="para">The characteristic polynomial of <span class="process-math">\(A^TA\)</span> is</div>
+<div class="displaymath process-math" id="act-u5-least-squares-hessian-eigenvalues-3-2-2">
+\begin{align*}
+\det(A^TA-\lambda I)\amp=(3-\lambda)(11-\lambda)-9\\
+\amp=\lambda^2-14\lambda+24.
+\end{align*}
+</div>
+<div class="para">Setting this polynomial equal to zero and applying the quadratic formula gives</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\lambda=\frac{14\pm\sqrt{14^2-4(24)}}{2}=\frac{14\pm 10}{2}.
+\end{equation*}
+</div>
+<div class="para">Thus the eigenvalues of <span class="process-math">\(A^TA\)</span> are <span class="process-math">\(12\)</span> and <span class="process-math">\(2\text{,}\)</span> and the eigenvalues of <span class="process-math">\(H_L\)</span> are <span class="process-math">\(24\)</span> and <span class="process-math">\(4\text{.}\)</span>
+</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-hessian-eigenvalues-3-2" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="act-u5-least-squares-hessian-eigenvalues-3-3">
+<div class="para">For <span class="process-math">\(\lambda=12\text{,}\)</span> the two rows of <span class="process-math">\((A^TA-12I)\mathbf x=\mathbf0\)</span> both give <span class="process-math">\(x_2=3x_1\text{.}\)</span> Setting the free variable <span class="process-math">\(x_2=3\)</span> gives <span class="process-math">\(x_1=1\text{.}\)</span> For <span class="process-math">\(\lambda=2\text{,}\)</span> both rows of <span class="process-math">\((A^TA-2I)\mathbf x=\mathbf0\)</span> give <span class="process-math">\(x_1+3x_2=0\text{.}\)</span> Setting the free variable <span class="process-math">\(x_2=1\)</span> gives <span class="process-math">\(x_1=-3\text{.}\)</span> Normalizing these eigenvectors gives</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\mathbf u_1=\frac1{\sqrt{10}}
+\begin{bmatrix}
+1\\
+3
+\end{bmatrix},
+\qquad
+\mathbf u_2=\frac1{\sqrt{10}}
+\begin{bmatrix}
+-3\\
+1
+\end{bmatrix}.
+\end{equation*}
+</div>
+<div class="para">These vectors are orthogonal, since <span class="process-math">\(\mathbf u_1\cdot\mathbf u_2=(-3+3)/10=0\text{.}\)</span>
+</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-hessian-eigenvalues-3-3" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="act-u5-least-squares-hessian-eigenvalues-3-4">Both eigenvalues of <span class="process-math">\(H_L\)</span> are positive. By the second derivative test, <span class="process-math">\(\widehat{\mathbf x}\)</span> is a strict local minimizer.<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-hessian-eigenvalues-3-4" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="act-u5-least-squares-hessian-eigenvalues-3-5">
+<div class="para">Since <span class="process-math">\(A^TA\mathbf u_1=12\mathbf u_1\text{,}\)</span> <span class="process-math">\(A^TA\mathbf u_2=2\mathbf u_2\text{,}\)</span> and the vectors <span class="process-math">\(\mathbf u_1,\mathbf u_2\)</span> are orthonormal,</div>
+<div class="displaymath process-math" id="act-u5-least-squares-hessian-eigenvalues-3-5-4">
+\begin{align*}
+\|A\mathbf z\|^2\amp=\mathbf z^TA^TA\mathbf z\\
+\amp=(w_1\mathbf u_1+w_2\mathbf u_2)^T(12w_1\mathbf u_1+2w_2\mathbf u_2)\\
+\amp=12w_1^2+2w_2^2.
+\end{align*}
+</div>
+<div class="para">Since <span class="process-math">\(L(\widehat{\mathbf x})=3/2\text{,}\)</span> the identity <span class="process-math">\(L(\widehat{\mathbf x}+\mathbf z)=L(\widehat{\mathbf x})+\|A\mathbf z\|^2\)</span> gives</div>
+<div class="displaymath process-math">
+\begin{equation*}
+L(\widehat{\mathbf x}+\mathbf z)=\frac32+12w_1^2+2w_2^2.
+\end{equation*}
+</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-hessian-eigenvalues-3-5" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="act-u5-least-squares-hessian-eigenvalues-3-6">
+<div class="para">If <span class="process-math">\(\mathbf z\)</span> is a unit vector, then <span class="process-math">\(w_1^2+w_2^2=1\text{,}\)</span> so</div>
+<div class="displaymath process-math">
+\begin{equation*}
+L(\widehat{\mathbf x}+\mathbf z)-L(\widehat{\mathbf x})=2+10w_1^2.
+\end{equation*}
+</div>
+<div class="para">This increase is largest, equal to <span class="process-math">\(12\text{,}\)</span> when <span class="process-math">\(\mathbf z=\pm\mathbf u_1\text{.}\)</span> It is smallest, equal to <span class="process-math">\(2\text{,}\)</span> when <span class="process-math">\(\mathbf z=\pm\mathbf u_2\text{.}\)</span>
+</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-hessian-eigenvalues-3-6" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Solution 5.5.7.1"><a href="#act-u5-least-squares-hessian-eigenvalues-3" title="Copy heading and permalink for Solution 5.5.7.1">🔗</a></div>
+</div></details></div>
+<div class="autopermalink" data-description="Activity 5.5.7: Hessian eigenvalues for the three-point fit (U5-LO5, U5-LO6)"><a href="#act-u5-least-squares-hessian-eigenvalues" title="Copy heading and permalink for Activity 5.5.7: Hessian eigenvalues for the three-point fit (U5-LO5, U5-LO6)">🔗</a></div></article><figure class="figure figure-like" id="fig-u5-least-squares-level-curves"><div class="image-box" style="width: 90%; margin-left: 5%; margin-right: 5%;">
+<img src="external/figures/unit5/u5-least-squares-level-curves.svg?v=5dd8e9ca0934" role="img" class="contained" alt="Nested ellipses centered at x-hat, with a short principal axis along u1 and a long principal axis along u2."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-u5-least-squares-level-curves-2-description"><div class="para" id="fig-u5-least-squares-level-curves-2-2-1">The horizontal axis is <span class="process-math">\(x_1\)</span> and the vertical axis is <span class="process-math">\(x_2\text{.}\)</span> A dot marks <span class="process-math">\(\widehat{\mathbf x}=(5/4,3/4)\text{.}\)</span> Four ellipses centered at this point show the levels <span class="process-math">\(L=2\text{,}\)</span> <span class="process-math">\(3.5\text{,}\)</span> <span class="process-math">\(6\text{,}\)</span> and <span class="process-math">\(9.5\text{,}\)</span> from innermost to outermost. The arrow <span class="process-math">\(\mathbf u_1\)</span> points up and slightly right, along <span class="process-math">\((1,3)\text{,}\)</span> across the short axis of each ellipse. The arrow <span class="process-math">\(\mathbf u_2\)</span> points left and slightly up, along <span class="process-math">\((-3,1)\text{,}\)</span> along the long axis of each ellipse.<div class="autopermalink" data-description="Paragraph"><a href="#fig-u5-least-squares-level-curves-2-2-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div></div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space"> </span><span class="codenumber">5.5.8<span class="period">.</span></span><span class="space"> </span>Level curves of the loss <span class="process-math">\(L\)</span> from the preceding activity. The dot marks <span class="process-math">\(\widehat{\mathbf x}=(5/4,3/4)\text{.}\)</span> The shorter axis of each ellipse follows <span class="process-math">\(\mathbf u_1\text{,}\)</span> with eigenvalue <span class="process-math">\(12\)</span> of <span class="process-math">\(A^TA\text{,}\)</span> and the longer axis follows <span class="process-math">\(\mathbf u_2\text{,}\)</span> with eigenvalue <span class="process-math">\(2\text{.}\)</span><div class="autopermalink" data-description="Figure 5.5.8"><a href="#fig-u5-least-squares-level-curves" title="Copy heading and permalink for Figure 5.5.8">🔗</a></div></figcaption></figure><article class="activity project-like" id="act-u5-least-squares-zero-eigenvalue"><h4 class="heading">
+<span class="type">Activity</span><span class="space"> </span><span class="codenumber">5.5.9</span><span class="period">.</span><span class="space"> </span><span class="title">A least-squares problem with a zero Hessian eigenvalue (U5-LO5, U5-LO6).</span>
+</h4>
+<div class="para logical" id="act-u5-least-squares-zero-eigenvalue-2-1">
+<div class="para">Fit the line <span class="process-math">\(\widehat y=x_1+x_2t\)</span> to the data points</div>
+<div class="displaymath process-math">
+\begin{equation*}
+(1,1),\qquad(1,3).
+\end{equation*}
+</div>
+<div class="para">Both data points have <span class="process-math">\(t=1\text{.}\)</span> The design matrix and target vector are</div>
+<div class="displaymath process-math">
+\begin{equation*}
+A=
+\begin{bmatrix}
+1\amp 1\\
+1\amp 1
+\end{bmatrix},
+\qquad
+\mathbf b=
+\begin{bmatrix}
+1\\
+3
+\end{bmatrix}.
+\end{equation*}
+</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-zero-eigenvalue-2-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> <ol class="decimal" id="act-u5-least-squares-zero-eigenvalue-2-2">
+<li id="act-u5-least-squares-zero-eigenvalue-2-2-1">
+<div class="para" id="act-u5-least-squares-zero-eigenvalue-2-2-1-1">Compute <span class="process-math">\(A^TA\)</span> and <span class="process-math">\(A^T\mathbf b\text{,}\)</span> and use Gaussian elimination to solve the normal equations.<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-zero-eigenvalue-2-2-1-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 1"><a href="#act-u5-least-squares-zero-eigenvalue-2-2-1" title="Copy heading and permalink for Item 1">🔗</a></div>
+</li>
+<li id="act-u5-least-squares-zero-eigenvalue-2-2-2">
+<div class="para" id="act-u5-least-squares-zero-eigenvalue-2-2-2-1">Find the eigenvalues of the Hessian <span class="process-math">\(H_L\text{.}\)</span> What does the second derivative test conclude?<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-zero-eigenvalue-2-2-2-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 2"><a href="#act-u5-least-squares-zero-eigenvalue-2-2-2" title="Copy heading and permalink for Item 2">🔗</a></div>
+</li>
+<li id="act-u5-least-squares-zero-eigenvalue-2-2-3">
+<div class="para" id="act-u5-least-squares-zero-eigenvalue-2-2-3-1">Find a unit eigenvector for the eigenvalue <span class="process-math">\(0\text{,}\)</span> and check that it lies in <span class="process-math">\(\operatorname{null}(A)\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-zero-eigenvalue-2-2-3-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 3"><a href="#act-u5-least-squares-zero-eigenvalue-2-2-3" title="Copy heading and permalink for Item 3">🔗</a></div>
+</li>
+<li id="act-u5-least-squares-zero-eigenvalue-2-2-4">
+<div class="para" id="act-u5-least-squares-zero-eigenvalue-2-2-4-1">Use the identity from <a href="sec-least-squares-redux.html#sec-least-squares-redux-6" class="xref" data-knowl="./knowl/xref/sec-least-squares-redux-6.html" data-reveal-label="Reveal" data-close-label="Close" title="Activity 5.5.5: Curvature, global minimality, and uniqueness (U5-LO6)">Activity 5.5.5</a> to show that every solution of the normal equations is a global minimizer. What is the minimum value of <span class="process-math">\(L\text{?}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-zero-eigenvalue-2-2-4-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 4"><a href="#act-u5-least-squares-zero-eigenvalue-2-2-4" title="Copy heading and permalink for Item 4">🔗</a></div>
+</li>
+<li id="act-u5-least-squares-zero-eigenvalue-2-2-5">
+<div class="para" id="act-u5-least-squares-zero-eigenvalue-2-2-5-1">Is the fitted vector <span class="process-math">\(A\widehat{\mathbf x}\)</span> unique? Is the coefficient vector <span class="process-math">\(\widehat{\mathbf x}\)</span> unique? Explain in terms of the data.<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-zero-eigenvalue-2-2-5-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Item 5"><a href="#act-u5-least-squares-zero-eigenvalue-2-2-5" title="Copy heading and permalink for Item 5">🔗</a></div>
+</li>
+</ol>
+<div class="solutions"><details id="act-u5-least-squares-zero-eigenvalue-3" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period">.</span></summary><div class="solution solution-like knowl__content">
+<div class="para logical" id="act-u5-least-squares-zero-eigenvalue-3-1">
+<div class="para">We have</div>
+<div class="displaymath process-math">
+\begin{equation*}
+A^TA=
+\begin{bmatrix}
+2\amp 2\\
+2\amp 2
+\end{bmatrix},
+\qquad
+A^T\mathbf b=
+\begin{bmatrix}
+4\\
+4
+\end{bmatrix}.
+\end{equation*}
+</div>
+<div class="para">Normalize the first pivot of the augmented matrix with <span class="process-math">\(R_1\to\frac12 R_1\text{,}\)</span> and eliminate below it with <span class="process-math">\(R_2\to R_2-2R_1\text{:}\)</span>
+</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\left[\begin{array}{cc|c}
+2\amp 2\amp 4\\
+2\amp 2\amp 4
+\end{array}\right]
+\to
+\left[\begin{array}{cc|c}
+1\amp 1\amp 2\\
+0\amp 0\amp 0
+\end{array}\right].
+\end{equation*}
+</div>
+<div class="para">The variable <span class="process-math">\(x_2\)</span> is free, and <span class="process-math">\(x_1=2-x_2\text{.}\)</span> Writing <span class="process-math">\(x_2=s\text{,}\)</span> the solutions are</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\widehat{\mathbf x}=
+\begin{bmatrix}
+2\\
+0
+\end{bmatrix}
++s
+\begin{bmatrix}
+-1\\
+1
+\end{bmatrix},
+\qquad s\in\R.
+\end{equation*}
+</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-zero-eigenvalue-3-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="act-u5-least-squares-zero-eigenvalue-3-2">
+<div class="para">The Hessian is</div>
+<div class="displaymath process-math">
+\begin{equation*}
+H_L=2A^TA=
+\begin{bmatrix}
+4\amp 4\\
+4\amp 4
+\end{bmatrix}.
+\end{equation*}
+</div>
+<div class="para">The characteristic polynomial of <span class="process-math">\(A^TA\)</span> is</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\det(A^TA-\lambda I)=(2-\lambda)^2-4=\lambda(\lambda-4),
+\end{equation*}
+</div>
+<div class="para">so the eigenvalues of <span class="process-math">\(A^TA\)</span> are <span class="process-math">\(4\)</span> and <span class="process-math">\(0\text{,}\)</span> and the eigenvalues of <span class="process-math">\(H_L\)</span> are <span class="process-math">\(8\)</span> and <span class="process-math">\(0\text{.}\)</span> Because one eigenvalue is zero and the other is positive, the second derivative test is inconclusive.</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-zero-eigenvalue-3-2" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="act-u5-least-squares-zero-eigenvalue-3-3">
+<div class="para">For <span class="process-math">\(\lambda=0\text{,}\)</span> both rows of <span class="process-math">\(A^TA\mathbf x=\mathbf0\)</span> give <span class="process-math">\(x_1+x_2=0\text{.}\)</span> Setting the free variable <span class="process-math">\(x_2=1\)</span> gives <span class="process-math">\(x_1=-1\text{.}\)</span> A unit eigenvector is</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/fact-u5-least-squares-hessian-eigenvalues.html">
+\begin{equation*}
+\mathbf v=\frac1{\sqrt2}
+\begin{bmatrix}
+-1\\
+1
+\end{bmatrix}.
+\end{equation*}
+</div>
+<div class="para">We have <span class="process-math">\(A\mathbf v=\mathbf0\text{,}\)</span> so <span class="process-math">\(\mathbf v\in\operatorname{null}(A)\text{,}\)</span> as in <a href="sec-least-squares-redux.html#fact-u5-least-squares-hessian-eigenvalues" class="xref" data-knowl="./knowl/xref/fact-u5-least-squares-hessian-eigenvalues.html" data-reveal-label="Reveal" data-close-label="Close" title="Fact 5.5.6: Eigenvalues of the least-squares Hessian">Fact 5.5.6</a>.</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-zero-eigenvalue-3-3" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="act-u5-least-squares-zero-eigenvalue-3-4">
+<div class="para">If <span class="process-math">\(\widehat{\mathbf x}\)</span> solves the normal equations, then for every <span class="process-math">\(\mathbf z\text{,}\)</span>
+</div>
+<div class="displaymath process-math">
+\begin{equation*}
+L(\widehat{\mathbf x}+\mathbf z)=L(\widehat{\mathbf x})+\|A\mathbf z\|^2\geq L(\widehat{\mathbf x}).
+\end{equation*}
+</div>
+<div class="para">Thus every solution of the normal equations is a global minimizer. For <span class="process-math">\(\widehat{\mathbf x}=(2,0)\text{,}\)</span> the residual is</div>
+<div class="displaymath process-math">
+\begin{equation*}
+\mathbf b-A\widehat{\mathbf x}=
+\begin{bmatrix}
+1-2\\
+3-2
+\end{bmatrix}
+=
+\begin{bmatrix}
+-1\\
+1
+\end{bmatrix},
+\end{equation*}
+</div>
+<div class="para">so the minimum value of <span class="process-math">\(L\)</span> is <span class="process-math">\(2\text{.}\)</span>
+</div>
+<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-zero-eigenvalue-3-4" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="act-u5-least-squares-zero-eigenvalue-3-5">The fitted vector is the same for every solution, since <span class="process-math">\(A(\widehat{\mathbf x}+s\mathbf v)=A\widehat{\mathbf x}=(2,2)\text{.}\)</span> The coefficient vector is not unique. Both data points have <span class="process-math">\(t=1\text{,}\)</span> so the data determine the value <span class="process-math">\(x_1+x_2=2\)</span> of the line at <span class="process-math">\(t=1\text{,}\)</span> but not its slope.<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-least-squares-zero-eigenvalue-3-5" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" data-description="Solution 5.5.9.1"><a href="#act-u5-least-squares-zero-eigenvalue-3" title="Copy heading and permalink for Solution 5.5.9.1">🔗</a></div>
+</div></details></div>
+<div class="autopermalink" data-description="Activity 5.5.9: A least-squares problem with a zero Hessian eigenvalue (U5-LO5, U5-LO6)"><a href="#act-u5-least-squares-zero-eigenvalue" title="Copy heading and permalink for Activity 5.5.9: A least-squares problem with a zero Hessian eigenvalue (U5-LO5, U5-LO6)">🔗</a></div></article><figure class="figure figure-like" id="fig-u5-least-squares-zero-eigenvalue"><div class="image-box" style="width: 72%; margin-left: 14%; margin-right: 14%;">
+<img src="external/figures/unit5/u5-least-squares-zero-eigenvalue.svg?v=5cf33e75f16f" role="img" class="contained" alt="Parallel level lines of slope minus one around a thick line of minimizers, with the eigenvector v pointing along the thick line."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="fig-u5-least-squares-zero-eigenvalue-2-description"><div class="para" id="fig-u5-least-squares-zero-eigenvalue-2-2-1">The horizontal axis is <span class="process-math">\(x_1\)</span> and the vertical axis is <span class="process-math">\(x_2\text{.}\)</span> All level curves are lines of slope <span class="process-math">\(-1\text{.}\)</span> The thick line <span class="process-math">\(x_1+x_2=2\)</span> has level <span class="process-math">\(L=2\text{,}\)</span> the minimum value. On each side of it, lines show the levels <span class="process-math">\(4\text{,}\)</span> <span class="process-math">\(6.5\text{,}\)</span> and <span class="process-math">\(10\text{,}\)</span> getting closer together as the level increases. A dot marks the point <span class="process-math">\((2,0)\)</span> on the thick line, and the arrow <span class="process-math">\(\mathbf v\)</span> starts there and points up and left along the thick line.<div class="autopermalink" data-description="Paragraph"><a href="#fig-u5-least-squares-zero-eigenvalue-2-2-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+</div></div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space"> </span><span class="codenumber">5.5.10<span class="period">.</span></span><span class="space"> </span>Level curves of the loss <span class="process-math">\(L\)</span> from the preceding activity. They are parallel lines. Every point on the thick line <span class="process-math">\(x_1+x_2=2\)</span> is a global minimizer, and <span class="process-math">\(\mathbf v\)</span> points along this line. The loss increases only in the direction perpendicular to the lines.<div class="autopermalink" data-description="Figure 5.5.10"><a href="#fig-u5-least-squares-zero-eigenvalue" title="Copy heading and permalink for Figure 5.5.10">🔗</a></div></figcaption></figure><article class="warning remark-like" id="sec-least-squares-redux-7"><h4 class="heading">
+<span class="type">Warning</span><span class="space"> </span><span class="codenumber">5.5.11</span><span class="period">.</span>
 </h4>
 <div class="para logical" id="sec-least-squares-redux-7-1">
 <div class="para">The <a href="sec-second-derivative-test-and-saddle-points.html#thm-u5-general-second-derivative-test" class="xref" data-knowl="./knowl/xref/thm-u5-general-second-derivative-test.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 5.4.9: Second derivative test">second derivative test</a> is a local test. The exact identity</div>
@@ -1342,7 +1899,9 @@ L(\widehat{\mathbf x})+\|A\mathbf z\|^2
 <div class="para">gives the stronger global conclusion. Linear independence is needed for uniqueness of the coefficient vector, not for <a href="sec-u4-least-squares-as-projection.html" class="internal" title="Section 4.3: Least squares as projection">the least-squares problem to have a minimizer</a>.</div>
 <div class="autopermalink" data-description="Paragraph"><a href="#sec-least-squares-redux-7-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="autopermalink" data-description="Warning 5.5.5"><a href="#sec-least-squares-redux-7" title="Copy heading and permalink for Warning 5.5.5">🔗</a></div></article><section class="paragraphs" id="sec-least-squares-redux-8"><h4 class="heading"><span class="title">One equation, three viewpoints.</span></h4>
+<div class="autopermalink" data-description="Warning 5.5.11"><a href="#sec-least-squares-redux-7" title="Copy heading and permalink for Warning 5.5.11">🔗</a></div></article><div class="autopermalink" data-description="Subsection: The squared-residual loss"><a href="#subsec-least-squares-three-viewpoints" title="Copy heading and permalink for Subsection: The squared-residual loss">🔗</a></div></section><section class="subsection" id="sec-least-squares-redux-8"><h3 class="heading hide-type">
+<span class="type">Subsection</span><span class="space"> </span><span class="codenumber"></span><span class="space"> </span><span class="title">One equation, two viewpoints</span>
+</h3>
 <div class="tabular-box natural-width"><table class="tabular">
 <tr class="header-horizontal">
 <th scope="col" class="l m b0 r0 l0 t0 lines">Viewpoint</th>
@@ -1356,423 +1915,24 @@ L(\widehat{\mathbf x})+\|A\mathbf z\|^2
 </div></td>
 </tr>
 <tr>
-<td class="l m b0 r0 l0 t0 lines">Gradient</td>
-<td class="l m b0 r0 l0 t0 lines"><span class="process-math">\(\nabla L(\widehat{\mathbf x})=\mathbf0\)</span></td>
-<td class="l m b0 r0 l0 t0" style="max-width:252px;"><div class="para" id="sec-least-squares-redux-8-2-6-3-1">The least-squares coefficient vector is a critical point of the squared-residual loss.<div class="autopermalink" data-description="Paragraph"><a href="#sec-least-squares-redux-8-2-6-3-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div></td>
-</tr>
-<tr>
-<td class="l m b0 r0 l0 t0 lines">Curvature</td>
+<td class="l m b0 r0 l0 t0 lines">Calculus</td>
 <td class="l m b0 r0 l0 t0" style="max-width:192px;">
-<div class="para" id="sec-least-squares-redux-8-2-7-2-1">
-<span class="process-math">\(H_L=2A^TA\)</span> and<div class="autopermalink" data-description="Paragraph"><a href="#sec-least-squares-redux-8-2-7-2-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-least-squares-redux-8-2-6-2-1">
+<span class="process-math">\(\nabla L(\widehat{\mathbf x})=\mathbf0\)</span> and<div class="autopermalink" data-description="Paragraph"><a href="#sec-least-squares-redux-8-2-6-2-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="sec-least-squares-redux-8-2-7-2-2">
-<span class="process-math">\(L(\widehat{\mathbf x}+\mathbf z)-L(\widehat{\mathbf x})\)</span><div class="autopermalink" data-description="Paragraph"><a href="#sec-least-squares-redux-8-2-7-2-2" title="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-least-squares-redux-8-2-6-2-2">
+<span class="process-math">\(H_L=2A^TA\text{,}\)</span> with<div class="autopermalink" data-description="Paragraph"><a href="#sec-least-squares-redux-8-2-6-2-2" title="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="sec-least-squares-redux-8-2-7-2-3">
-<span class="process-math">\(=\|A\mathbf z\|^2\)</span><div class="autopermalink" data-description="Paragraph"><a href="#sec-least-squares-redux-8-2-7-2-3" title="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-least-squares-redux-8-2-6-2-3">eigenvalues <span class="process-math">\(\geq 0\)</span><div class="autopermalink" data-description="Paragraph"><a href="#sec-least-squares-redux-8-2-6-2-3" title="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
 </td>
-<td class="l m b0 r0 l0 t0" style="max-width:252px;"><div class="para" id="sec-least-squares-redux-8-2-7-3-1">The critical point is a global minimizer; it is unique when <span class="process-math">\(\operatorname{null}(A)=\{\mathbf0\}\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#sec-least-squares-redux-8-2-7-3-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
+<td class="l m b0 r0 l0 t0" style="max-width:252px;"><div class="para" id="sec-least-squares-redux-8-2-6-3-1">The least-squares coefficient vector is a critical point of the squared-residual loss and a global minimizer. It is unique when every eigenvalue of <span class="process-math">\(A^TA\)</span> is positive, that is, when <span class="process-math">\(\operatorname{null}(A)=\{\mathbf0\}\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#sec-least-squares-redux-8-2-6-3-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
 </div></td>
 </tr>
 </table></div>
-<div class="para" id="sec-least-squares-redux-8-3">The normal equations are therefore one condition with three readings. Unit 4 supplied the geometry, the gradient gives the critical-point equation, and <span class="process-math">\(A^TA\)</span> describes curvature and uniqueness.<div class="autopermalink" data-description="Paragraph"><a href="#sec-least-squares-redux-8-3" title="Copy heading and permalink for Paragraph">🔗</a></div>
+<div class="para" id="sec-least-squares-redux-8-3">The normal equations are therefore one condition with two readings. Unit 4 supplied the geometry. The gradient gives the critical-point equation, and the eigenvalues of the Hessian <span class="process-math">\(2A^TA\)</span> describe curvature and uniqueness.<div class="autopermalink" data-description="Paragraph"><a href="#sec-least-squares-redux-8-3" title="Copy heading and permalink for Paragraph">🔗</a></div>
 </div>
-<div class="para" id="sec-least-squares-redux-8-4">In <a href="sec-least-squares-redux.html#sec-tiny-nn-training" class="internal" title="Subsection: Least squares with fixed nonlinear features">the fixed-feature subsection</a>, the columns of a design matrix will be fixed nonlinear features. Training only their coefficient vector will then be exactly this least-squares problem.<div class="autopermalink" data-description="Paragraph"><a href="#sec-least-squares-redux-8-4" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" data-description="Paragraphs: One equation, three viewpoints"><a href="#sec-least-squares-redux-8" title="Copy heading and permalink for Paragraphs: One equation, three viewpoints">🔗</a></div></section><div class="autopermalink" data-description="Subsection: Least squares: three viewpoints"><a href="#subsec-least-squares-three-viewpoints" title="Copy heading and permalink for Subsection: Least squares: three viewpoints">🔗</a></div></section><section class="subsection" id="sec-tiny-nn-training"><h3 class="heading hide-type">
-<span class="type">Subsection</span><span class="space"> </span><span class="codenumber"></span><span class="space"> </span><span class="title">Least squares with fixed nonlinear features</span>
-</h3>
-<section class="paragraphs" id="sec-tiny-nn-training-2"><h4 class="heading"><span class="title">Fixed features and trained coefficients.</span></h4>
-<div class="para logical" id="sec-tiny-nn-training-2-2">
-<div class="para">A model can be nonlinear in its input and still be linear in the parameters being fitted. Let</div>
-<div class="displaymath process-math">
-\begin{equation*}
-\phi_0,\phi_1,\ldots,\phi_p
-\end{equation*}
-</div>
-<div class="para">be fixed scalar-valued feature functions. For a coefficient vector</div>
-<div class="displaymath process-math">
-\begin{equation*}
-\mathbf c=
-\begin{bmatrix}
-c_0\\
-c_1\\
-\vdots\\
-c_p
-\end{bmatrix},
-\end{equation*}
-</div>
-<div class="para">define</div>
-<div class="displaymath process-math">
-\begin{equation*}
-N_{\mathbf c}(t)
-=
-c_0\phi_0(t)+c_1\phi_1(t)+\cdots+c_p\phi_p(t).
-\end{equation*}
-</div>
-<div class="autopermalink" data-description="Paragraph"><a href="#sec-tiny-nn-training-2-2" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para logical" id="sec-tiny-nn-training-2-3">
-<div class="para">Equivalently, if</div>
-<div class="displaymath process-math">
-\begin{equation*}
-\boldsymbol{\phi}(t)
-=
-\begin{bmatrix}
-\phi_0(t)\\
-\phi_1(t)\\
-\vdots\\
-\phi_p(t)
-\end{bmatrix},
-\end{equation*}
-</div>
-<div class="para">then</div>
-<div class="displaymath process-math">
-\begin{equation*}
-N_{\mathbf c}(t)=\boldsymbol{\phi}(t)^T\mathbf c.
-\end{equation*}
-</div>
-<div class="autopermalink" data-description="Paragraph"><a href="#sec-tiny-nn-training-2-3" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para logical" id="sec-tiny-nn-training-2-4">
-<div class="para">Given data</div>
-<div class="displaymath process-math">
-\begin{equation*}
-(t_1,y_1),\ldots,(t_m,y_m),
-\end{equation*}
-</div>
-<div class="para">form the design matrix</div>
-<div class="displaymath process-math">
-\begin{equation*}
-A=
-\begin{bmatrix}
-\phi_0(t_1)&amp;\phi_1(t_1)&amp;\cdots&amp;\phi_p(t_1)\\
-\phi_0(t_2)&amp;\phi_1(t_2)&amp;\cdots&amp;\phi_p(t_2)\\
-\vdots&amp;\vdots&amp;&amp;\vdots\\
-\phi_0(t_m)&amp;\phi_1(t_m)&amp;\cdots&amp;\phi_p(t_m)
-\end{bmatrix},
-\qquad
-\mathbf y=
-\begin{bmatrix}
-y_1\\
-y_2\\
-\vdots\\
-y_m
-\end{bmatrix}.
-\end{equation*}
-</div>
-<div class="autopermalink" data-description="Paragraph"><a href="#sec-tiny-nn-training-2-4" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para logical" id="sec-tiny-nn-training-2-5">
-<div class="para">The prediction vector is</div>
-<div class="displaymath process-math">
-\begin{equation*}
-A\mathbf c=
-\begin{bmatrix}
-N_{\mathbf c}(t_1)\\
-N_{\mathbf c}(t_2)\\
-\vdots\\
-N_{\mathbf c}(t_m)
-\end{bmatrix}.
-\end{equation*}
-</div>
-<div class="autopermalink" data-description="Paragraph"><a href="#sec-tiny-nn-training-2-5" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para logical" id="sec-tiny-nn-training-2-6">
-<div class="para">With squared-error loss,</div>
-<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/subsec-least-squares-three-viewpoints.html">
-\begin{equation*}
-L(\mathbf c)
-=
-\sum_{i=1}^m
-\bigl(N_{\mathbf c}(t_i)-y_i\bigr)^2
-=
-\|A\mathbf c-\mathbf y\|^2.
-\end{equation*}
-</div>
-<div class="para">Thus minimizing <span class="process-math">\(L\)</span> is exactly the least-squares problem from <a href="sec-least-squares-redux.html#subsec-least-squares-three-viewpoints" class="internal" title="Subsection: Least squares: three viewpoints">Least squares: three viewpoints</a>.</div>
-<div class="autopermalink" data-description="Paragraph"><a href="#sec-tiny-nn-training-2-6" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para" id="sec-tiny-nn-training-2-7">The feature functions determine the columns of <span class="process-math">\(A\text{.}\)</span> They are fixed before the coefficients are fitted. Only <span class="process-math">\(\mathbf c\)</span> is trained.<div class="autopermalink" data-description="Paragraph"><a href="#sec-tiny-nn-training-2-7" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" data-description="Paragraphs: Fixed features and trained coefficients"><a href="#sec-tiny-nn-training-2" title="Copy heading and permalink for Paragraphs: Fixed features and trained coefficients">🔗</a></div></section><article class="activity project-like" id="act-u5-fixed-features-trained-coefficients"><h4 class="heading">
-<span class="type">Activity</span><span class="space"> </span><span class="codenumber">5.5.6</span><span class="period">.</span><span class="space"> </span><span class="title">Fixed nonlinear features, trained coefficients (U5-LO7).</span>
-</h4>
-<div class="para logical" id="act-u5-fixed-features-trained-coefficients-2-1">
-<div class="para">Let</div>
-<div class="displaymath process-math">
-\begin{equation*}
-\sigma(t)=\tanh(t),
-\end{equation*}
-</div>
-<div class="para">and define the fixed feature functions</div>
-<div class="displaymath process-math">
-\begin{equation*}
-\phi_0(t)=1,\qquad
-\phi_1(t)=\sigma(t),\qquad
-\phi_2(t)=\sigma(t-1),\qquad
-\phi_3(t)=\sigma(t+1).
-\end{equation*}
-</div>
-<div class="para">The model is</div>
-<div class="displaymath process-math">
-\begin{equation*}
-N_{\mathbf c}(t)
-=
-c_0+c_1\sigma(t)+c_2\sigma(t-1)+c_3\sigma(t+1).
-\end{equation*}
-</div>
-<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-fixed-features-trained-coefficients-2-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> <div class="para" id="act-u5-fixed-features-trained-coefficients-2-2">For data <span class="process-math">\((t_i,y_i)\text{,}\)</span> define row <span class="process-math">\(i\)</span> of <span class="process-math">\(A\)</span> to be <span class="process-math">\(\boldsymbol{\phi}(t_i)^T\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#act-u5-fixed-features-trained-coefficients-2-2" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div> <ol class="decimal" id="act-u5-fixed-features-trained-coefficients-2-3">
-<li id="act-u5-fixed-features-trained-coefficients-2-3-1">
-<div class="para" id="act-u5-fixed-features-trained-coefficients-2-3-1-1">Write the feature vector <span class="process-math">\(\boldsymbol{\phi}(t)\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#act-u5-fixed-features-trained-coefficients-2-3-1-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" data-description="Item 1"><a href="#act-u5-fixed-features-trained-coefficients-2-3-1" title="Copy heading and permalink for Item 1">🔗</a></div>
-</li>
-<li id="act-u5-fixed-features-trained-coefficients-2-3-2">
-<div class="para" id="act-u5-fixed-features-trained-coefficients-2-3-2-1">Write the design matrix <span class="process-math">\(A\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#act-u5-fixed-features-trained-coefficients-2-3-2-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" data-description="Item 2"><a href="#act-u5-fixed-features-trained-coefficients-2-3-2" title="Copy heading and permalink for Item 2">🔗</a></div>
-</li>
-<li id="act-u5-fixed-features-trained-coefficients-2-3-3">
-<div class="para" id="act-u5-fixed-features-trained-coefficients-2-3-3-1">Explain why the prediction vector is <span class="process-math">\(A\mathbf c\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#act-u5-fixed-features-trained-coefficients-2-3-3-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" data-description="Item 3"><a href="#act-u5-fixed-features-trained-coefficients-2-3-3" title="Copy heading and permalink for Item 3">🔗</a></div>
-</li>
-<li id="act-u5-fixed-features-trained-coefficients-2-3-4">
-<div class="para" id="act-u5-fixed-features-trained-coefficients-2-3-4-1">Write the squared-error loss <span class="process-math">\(L(\mathbf c)\text{.}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#act-u5-fixed-features-trained-coefficients-2-3-4-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" data-description="Item 4"><a href="#act-u5-fixed-features-trained-coefficients-2-3-4" title="Copy heading and permalink for Item 4">🔗</a></div>
-</li>
-<li id="act-u5-fixed-features-trained-coefficients-2-3-5">
-<div class="para" id="act-u5-fixed-features-trained-coefficients-2-3-5-1">Which quantities are fixed, and which vector is trained?<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-fixed-features-trained-coefficients-2-3-5-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" data-description="Item 5"><a href="#act-u5-fixed-features-trained-coefficients-2-3-5" title="Copy heading and permalink for Item 5">🔗</a></div>
-</li>
-<li id="act-u5-fixed-features-trained-coefficients-2-3-6">
-<div class="para" id="act-u5-fixed-features-trained-coefficients-2-3-6-1">Is the model linear as a function of <span class="process-math">\(t\text{?}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#act-u5-fixed-features-trained-coefficients-2-3-6-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" data-description="Item 6"><a href="#act-u5-fixed-features-trained-coefficients-2-3-6" title="Copy heading and permalink for Item 6">🔗</a></div>
-</li>
-<li id="act-u5-fixed-features-trained-coefficients-2-3-7">
-<div class="para" id="act-u5-fixed-features-trained-coefficients-2-3-7-1">Is the model linear as a function of <span class="process-math">\(\mathbf c\text{?}\)</span><div class="autopermalink" data-description="Paragraph"><a href="#act-u5-fixed-features-trained-coefficients-2-3-7-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" data-description="Item 7"><a href="#act-u5-fixed-features-trained-coefficients-2-3-7" title="Copy heading and permalink for Item 7">🔗</a></div>
-</li>
-<li id="act-u5-fixed-features-trained-coefficients-2-3-8">
-<div class="para" id="act-u5-fixed-features-trained-coefficients-2-3-8-1">Why is fitting <span class="process-math">\(\mathbf c\)</span> a least-squares problem?<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-fixed-features-trained-coefficients-2-3-8-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" data-description="Item 8"><a href="#act-u5-fixed-features-trained-coefficients-2-3-8" title="Copy heading and permalink for Item 8">🔗</a></div>
-</li>
-</ol>
-<div class="solutions"><details id="act-u5-fixed-features-trained-coefficients-3" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period">.</span></summary><div class="solution solution-like knowl__content">
-<div class="para logical" id="act-u5-fixed-features-trained-coefficients-3-1">
-<div class="para">The feature vector is</div>
-<div class="displaymath process-math">
-\begin{equation*}
-\boldsymbol{\phi}(t)
-=
-\begin{bmatrix}
-1\\
-\tanh(t)\\
-\tanh(t-1)\\
-\tanh(t+1)
-\end{bmatrix}.
-\end{equation*}
-</div>
-<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-fixed-features-trained-coefficients-3-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para logical" id="act-u5-fixed-features-trained-coefficients-3-2">
-<div class="para">Therefore</div>
-<div class="displaymath process-math">
-\begin{equation*}
-A=
-\begin{bmatrix}
-1&amp;\tanh(t_1)&amp;\tanh(t_1-1)&amp;\tanh(t_1+1)\\
-1&amp;\tanh(t_2)&amp;\tanh(t_2-1)&amp;\tanh(t_2+1)\\
-\vdots&amp;\vdots&amp;\vdots&amp;\vdots\\
-1&amp;\tanh(t_m)&amp;\tanh(t_m-1)&amp;\tanh(t_m+1)
-\end{bmatrix}.
-\end{equation*}
-</div>
-<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-fixed-features-trained-coefficients-3-2" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para logical" id="act-u5-fixed-features-trained-coefficients-3-3">
-<div class="para">Row <span class="process-math">\(i\)</span> of <span class="process-math">\(A\)</span> is <span class="process-math">\(\boldsymbol{\phi}(t_i)^T\text{.}\)</span> Hence the <span class="process-math">\(i\)</span>-th entry of <span class="process-math">\(A\mathbf c\)</span> is</div>
-<div class="displaymath process-math">
-\begin{equation*}
-\boldsymbol{\phi}(t_i)^T\mathbf c
-=
-N_{\mathbf c}(t_i).
-\end{equation*}
-</div>
-<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-fixed-features-trained-coefficients-3-3" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para logical" id="act-u5-fixed-features-trained-coefficients-3-4">
-<div class="para">The squared-error loss is</div>
-<div class="displaymath process-math">
-\begin{equation*}
-L(\mathbf c)=\|A\mathbf c-\mathbf y\|^2.
-\end{equation*}
-</div>
-<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-fixed-features-trained-coefficients-3-4" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para logical" id="act-u5-fixed-features-trained-coefficients-3-5">
-<div class="para">The inputs <span class="process-math">\(t_i\text{,}\)</span> targets <span class="process-math">\(y_i\text{,}\)</span> feature functions, and entries of <span class="process-math">\(A\)</span> are fixed. The trained vector is</div>
-<div class="displaymath process-math">
-\begin{equation*}
-\mathbf c=
-\begin{bmatrix}
-c_0\\
-c_1\\
-c_2\\
-c_3
-\end{bmatrix}.
-\end{equation*}
-</div>
-<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-fixed-features-trained-coefficients-3-5" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para" id="act-u5-fixed-features-trained-coefficients-3-6">The model is nonlinear as a function of <span class="process-math">\(t\text{,}\)</span> because the feature functions contain <span class="process-math">\(\tanh\text{.}\)</span> It is linear as a function of <span class="process-math">\(\mathbf c\text{,}\)</span> because the predictions have the form <span class="process-math">\(A\mathbf c\text{.}\)</span> Therefore fitting <span class="process-math">\(\mathbf c\)</span> by squared error is a least-squares problem.<div class="autopermalink" data-description="Paragraph"><a href="#act-u5-fixed-features-trained-coefficients-3-6" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" data-description="Solution 5.5.6.1"><a href="#act-u5-fixed-features-trained-coefficients-3" title="Copy heading and permalink for Solution 5.5.6.1">🔗</a></div>
-</div></details></div>
-<div class="autopermalink" data-description="Activity 5.5.6: Fixed nonlinear features, trained coefficients (U5-LO7)"><a href="#act-u5-fixed-features-trained-coefficients" title="Copy heading and permalink for Activity 5.5.6: Fixed nonlinear features, trained coefficients (U5-LO7)">🔗</a></div></article><div class="para logical" id="sec-tiny-nn-training-4">
-<div class="para">For</div>
-<div class="displaymath process-math">
-\begin{equation*}
-\mathbf t=
-\begin{bmatrix}
--2\\-1\\0\\1\\2
-\end{bmatrix},
-\qquad
-\mathbf y=
-\begin{bmatrix}
-4\\1\\0\\1\\4
-\end{bmatrix},
-\end{equation*}
-</div>
-<div class="para">the design matrix has shape <span class="process-math">\(5\times4\text{.}\)</span> The linked lab constructs this matrix, solves for <span class="process-math">\(\mathbf c\text{,}\)</span> and compares the fitted values with the data.</div>
-<div class="autopermalink" data-description="Paragraph"><a href="#sec-tiny-nn-training-4" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<section class="paragraphs" id="sec-tiny-nn-training-5"><h4 class="heading"><span class="title">What “fixed hidden layer” means.</span></h4>
-<div class="para logical" id="sec-tiny-nn-training-5-2">
-<div class="para">In machine-learning language, the feature vector <span class="process-math">\(\boldsymbol{\phi}(t)\)</span> may be produced by a hidden layer. Calling the hidden layer fixed means that its internal weights, shifts, and nonlinear feature functions are not trained. Training only the final coefficients still gives the model</div>
-<div class="displaymath process-math">
-\begin{equation*}
-N_{\mathbf c}(t)=\boldsymbol{\phi}(t)^T\mathbf c,
-\end{equation*}
-</div>
-<div class="para">so squared-error training is ordinary least squares.</div>
-<div class="autopermalink" data-description="Paragraph"><a href="#sec-tiny-nn-training-5-2" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" data-description='Paragraphs: What "fixed hidden layer" means'><a href="#sec-tiny-nn-training-5" title='Copy heading and permalink for Paragraphs: What "fixed hidden layer" means'>🔗</a></div></section><article class="activity project-like" id="sec-u5-code-fixed-hidden-layer"><h4 class="heading">
-<span class="type">Activity</span><span class="space"> </span><span class="codenumber">5.5.7</span><span class="period">.</span><span class="space"> </span><span class="title">The same fixed-feature fit in code (U5-LO7).</span>
-</h4>
-<div class="code-box"><pre class="program"><code class="language-py">A = np.column_stack([
-    np.ones_like(t),
-    np.tanh(t),
-    np.tanh(t - 1),
-    np.tanh(t + 1)
-])
-
-c = np.linalg.lstsq(A, y, rcond=None)[0]
-yhat = A @ c
-loss = np.linalg.norm(yhat - y)**2
-</code></pre></div> <ol class="decimal" id="sec-u5-code-fixed-hidden-layer-2-2">
-<li id="sec-u5-code-fixed-hidden-layer-2-2-1">
-<div class="para" id="sec-u5-code-fixed-hidden-layer-2-2-1-1">What feature is stored in each column of <code class="code-inline tex2jax_ignore">A</code>?<div class="autopermalink" data-description="Paragraph"><a href="#sec-u5-code-fixed-hidden-layer-2-2-1-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" data-description="Item 1"><a href="#sec-u5-code-fixed-hidden-layer-2-2-1" title="Copy heading and permalink for Item 1">🔗</a></div>
-</li>
-<li id="sec-u5-code-fixed-hidden-layer-2-2-2">
-<div class="para" id="sec-u5-code-fixed-hidden-layer-2-2-2-1">Which vector is trained?<div class="autopermalink" data-description="Paragraph"><a href="#sec-u5-code-fixed-hidden-layer-2-2-2-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" data-description="Item 2"><a href="#sec-u5-code-fixed-hidden-layer-2-2-2" title="Copy heading and permalink for Item 2">🔗</a></div>
-</li>
-<li id="sec-u5-code-fixed-hidden-layer-2-2-3">
-<div class="para" id="sec-u5-code-fixed-hidden-layer-2-2-3-1">What does <code class="code-inline tex2jax_ignore">yhat</code> contain?<div class="autopermalink" data-description="Paragraph"><a href="#sec-u5-code-fixed-hidden-layer-2-2-3-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" data-description="Item 3"><a href="#sec-u5-code-fixed-hidden-layer-2-2-3" title="Copy heading and permalink for Item 3">🔗</a></div>
-</li>
-<li id="sec-u5-code-fixed-hidden-layer-2-2-4">
-<div class="para" id="sec-u5-code-fixed-hidden-layer-2-2-4-1">What quantity is stored in <code class="code-inline tex2jax_ignore">loss</code>?<div class="autopermalink" data-description="Paragraph"><a href="#sec-u5-code-fixed-hidden-layer-2-2-4-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" data-description="Item 4"><a href="#sec-u5-code-fixed-hidden-layer-2-2-4" title="Copy heading and permalink for Item 4">🔗</a></div>
-</li>
-<li id="sec-u5-code-fixed-hidden-layer-2-2-5">
-<div class="para" id="sec-u5-code-fixed-hidden-layer-2-2-5-1">Why can <code class="code-inline tex2jax_ignore">np.linalg.lstsq</code> be used?<div class="autopermalink" data-description="Paragraph"><a href="#sec-u5-code-fixed-hidden-layer-2-2-5-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" data-description="Item 5"><a href="#sec-u5-code-fixed-hidden-layer-2-2-5" title="Copy heading and permalink for Item 5">🔗</a></div>
-</li>
-<li id="sec-u5-code-fixed-hidden-layer-2-2-6">
-<div class="para" id="sec-u5-code-fixed-hidden-layer-2-2-6-1">Is this code fitting the locations of the shifts inside <code class="code-inline tex2jax_ignore">tanh</code>?<div class="autopermalink" data-description="Paragraph"><a href="#sec-u5-code-fixed-hidden-layer-2-2-6-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" data-description="Item 6"><a href="#sec-u5-code-fixed-hidden-layer-2-2-6" title="Copy heading and permalink for Item 6">🔗</a></div>
-</li>
-</ol>
-<div class="solutions"><details id="sec-u5-code-fixed-hidden-layer-3" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period">.</span></summary><div class="solution solution-like knowl__content">
-<div class="para logical" id="sec-u5-code-fixed-hidden-layer-3-1">
-<div class="para">The columns of <code class="code-inline tex2jax_ignore">A</code> are the fixed feature vectors</div>
-<div class="displaymath process-math" id="sec-u5-code-fixed-hidden-layer-3-1-2">
-\begin{align*}
-\amp \mathbf 1,\quad \bigl[\tanh(t_i)\bigr]_{i=1}^m,\\
-\amp \bigl[\tanh(t_i-1)\bigr]_{i=1}^m,\quad \bigl[\tanh(t_i+1)\bigr]_{i=1}^m,
-\end{align*}
-</div>
-<div class="para">where each bracketed vector is evaluated entrywise at the data inputs. The trained vector is <span class="process-math">\(\mathbf c\text{.}\)</span> The vector <code class="code-inline tex2jax_ignore">yhat</code> contains the fitted values</div>
-<div class="displaymath process-math">
-\begin{equation*}
-A\mathbf c.
-\end{equation*}
-</div>
-<div class="autopermalink" data-description="Paragraph"><a href="#sec-u5-code-fixed-hidden-layer-3-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para logical" id="sec-u5-code-fixed-hidden-layer-3-2">
-<div class="para">The variable <code class="code-inline tex2jax_ignore">loss</code> stores</div>
-<div class="displaymath process-math">
-\begin{equation*}
-\|A\mathbf c-\mathbf y\|^2.
-\end{equation*}
-</div>
-<div class="autopermalink" data-description="Paragraph"><a href="#sec-u5-code-fixed-hidden-layer-3-2" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para" id="sec-u5-code-fixed-hidden-layer-3-3">The command <code class="code-inline tex2jax_ignore">np.linalg.lstsq</code> applies because <span class="process-math">\(A\)</span> is fixed and the prediction vector is linear in <span class="process-math">\(\mathbf c\text{.}\)</span> The shifts <span class="process-math">\(0,1,-1\)</span> inside the feature functions are not being fitted.<div class="autopermalink" data-description="Paragraph"><a href="#sec-u5-code-fixed-hidden-layer-3-3" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" data-description="Solution 5.5.7.1"><a href="#sec-u5-code-fixed-hidden-layer-3" title="Copy heading and permalink for Solution 5.5.7.1">🔗</a></div>
-</div></details></div>
-<div class="autopermalink" data-description="Activity 5.5.7: The same fixed-feature fit in code (U5-LO7)"><a href="#sec-u5-code-fixed-hidden-layer" title="Copy heading and permalink for Activity 5.5.7: The same fixed-feature fit in code (U5-LO7)">🔗</a></div></article><article class="warning remark-like" id="sec-tiny-nn-training-7"><h4 class="heading">
-<span class="type">Warning</span><span class="space"> </span><span class="codenumber">5.5.8</span><span class="period">.</span>
-</h4>
-<div class="para logical" id="sec-tiny-nn-training-7-1">
-<div class="para">The least-squares reduction depends on the features being fixed. If the shifts <span class="process-math">\(\beta_j\)</span> in features such as</div>
-<div class="displaymath process-math">
-\begin{equation*}
-\tanh(t-\beta_j)
-\end{equation*}
-</div>
-<div class="para">are also trained, then the design matrix depends on the parameters:</div>
-<div class="displaymath process-math">
-\begin{equation*}
-A=A(\boldsymbol{\beta}).
-\end{equation*}
-</div>
-<div class="autopermalink" data-description="Paragraph"><a href="#sec-tiny-nn-training-7-1" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="para logical" id="sec-tiny-nn-training-7-2">
-<div class="para">The loss</div>
-<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/sec-directional-derivatives.html ./knowl/xref/sec-9-2-chain-rule-1.html">
-\begin{equation*}
-\|A(\boldsymbol{\beta})\mathbf c-\mathbf y\|^2
-\end{equation*}
-</div>
-<div class="para">is no longer a quadratic function of all trained parameters. One least-squares solve does not train the whole model; <a href="sec-u3-directional-derivatives.html#sec-directional-derivatives" class="internal" title="Subsection: Gradient descent">gradient descent</a> and the <a href="sec-u3-chain-rule-matrix-multiplication.html#sec-9-2-chain-rule-1" class="xref" data-knowl="./knowl/xref/sec-9-2-chain-rule-1.html" data-reveal-label="Reveal" data-close-label="Close" title="Theorem 3.5.7: Chain Rule for One Independent Variable">chain rule</a> from Unit 3 are then needed.</div>
-<div class="autopermalink" data-description="Paragraph"><a href="#sec-tiny-nn-training-7-2" title="Copy heading and permalink for Paragraph">🔗</a></div>
-</div>
-<div class="autopermalink" data-description="Warning 5.5.8"><a href="#sec-tiny-nn-training-7" title="Copy heading and permalink for Warning 5.5.8">🔗</a></div></article><div class="autopermalink" data-description="Subsection: Least squares with fixed nonlinear features"><a href="#sec-tiny-nn-training" title="Copy heading and permalink for Subsection: Least squares with fixed nonlinear features">🔗</a></div></section><div class="autopermalink" data-description="Section 5.5: Revisiting least squares"><a href="#sec-least-squares-redux" title="Copy heading and permalink for Section 5.5: Revisiting least squares">🔗</a></div></section></div>
+<div class="autopermalink" data-description="Subsection: One equation, two viewpoints"><a href="#sec-least-squares-redux-8" title="Copy heading and permalink for Subsection: One equation, two viewpoints">🔗</a></div></section><div class="autopermalink" data-description="Section 5.5: Optional: Revisiting least squares, two viewpoints"><a href="#sec-least-squares-redux" title="Copy heading and permalink for Section 5.5: Optional: Revisiting least squares, two viewpoints">🔗</a></div></section></div>
 <div id="ptx-content-footer" class="ptx-content-footer">
 <a class="previous-button button" href="sec-second-derivative-test-and-saddle-points.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="top-button button" href="#" title="Top"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Top</span></a><a class="next-button button" href="sec-u5-apps-computation.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a>
 </div></main>

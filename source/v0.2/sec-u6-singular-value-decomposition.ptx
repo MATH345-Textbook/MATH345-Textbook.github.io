@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <section xml:id="sec-singular-value-decomposition">
-  <title>Singular value decomposition</title>
+  <title>Optional: Singular value decomposition</title>
 
   <introduction xml:id="intro-u6-singular-value-decomposition">
 
@@ -165,8 +165,7 @@
       <p>
         Since <m>\mathbf{v}_i</m> is a unit eigenvector,
         <md>
-          <mrow>\|A\mathbf{v}_i\|^2</mrow>
-          <mrow>\amp=\mathbf{v}_i^TA^TA\mathbf{v}_i</mrow>
+          <mrow>\|A\mathbf{v}_i\|^2\amp=\mathbf{v}_i^TA^TA\mathbf{v}_i</mrow>
           <mrow>\amp=\lambda_i.</mrow>
         </md>
         Thus, when <m>\lambda_i>0</m>,
@@ -179,8 +178,7 @@
       <p>
         If <m>i\ne j</m>, then
         <md>
-          <mrow>(A\mathbf{v}_i)\cdot(A\mathbf{v}_j)</mrow>
-          <mrow>\amp=\mathbf{v}_i^TA^TA\mathbf{v}_j</mrow>
+          <mrow>(A\mathbf{v}_i)\cdot(A\mathbf{v}_j)\amp=\mathbf{v}_i^TA^TA\mathbf{v}_j</mrow>
           <mrow>\amp=\lambda_j(\mathbf{v}_i\cdot\mathbf{v}_j)</mrow>
           <mrow>\amp=0.</mrow>
         </md>
@@ -194,10 +192,10 @@
   </lemma>
 
   <theorem xml:id="theorem-svd">
-    <title>Every real matrix has an SVD</title>
+    <title>Every matrix has an SVD</title>
     <statement>
       <p>
-        Let <m>A</m> be a real <m>m\times n</m> matrix. Then <m>A</m> has a singular value decomposition
+        Let <m>A</m> be an <m>m\times n</m> matrix. Then <m>A</m> has a singular value decomposition
         <me>
           A=U\Sigma V^T.
         </me>
@@ -337,8 +335,7 @@
       <p>
         We compute
         <md>
-          <mrow>A^TA</mrow>
-          <mrow>\amp =
+          <mrow>A^TA\amp =
           \begin{bmatrix}
             1 \amp -2 \amp 2\\
             -1 \amp 2 \amp -2
@@ -358,8 +355,7 @@
       <p>
         The characteristic polynomial is
         <md>
-          <mrow>\det(A^TA-\lambda I)</mrow>
-          <mrow>\amp =
+          <mrow>\det(A^TA-\lambda I)\amp =
           \det
           \begin{bmatrix}
             9-\lambda \amp -9\\
@@ -437,8 +433,7 @@
       <p>
         First,
         <md>
-          <mrow>A\mathbf{v}_1</mrow>
-          <mrow>\amp =
+          <mrow>A\mathbf{v}_1\amp =
           \begin{bmatrix}
             1 \amp -1\\
             -2 \amp 2\\
@@ -460,8 +455,7 @@
       <p>
         Since <m>\sigma_1=3\sqrt2</m>,
         <md>
-          <mrow>\mathbf{u}_1</mrow>
-          <mrow>\amp =
+          <mrow>\mathbf{u}_1\amp =
           \frac{1}{3\sqrt2}
           \begin{bmatrix}
             \sqrt2\\
@@ -479,8 +473,7 @@
       <p>
         Also,
         <md>
-          <mrow>A\mathbf{v}_2</mrow>
-          <mrow>\amp =
+          <mrow>A\mathbf{v}_2\amp =
           \begin{bmatrix}
             1 \amp -1\\
             -2 \amp 2\\
@@ -1028,8 +1021,7 @@
           </me>
           Therefore
           <md>
-            <mrow>Z^TZ</mrow>
-            <mrow>\amp=
+            <mrow>Z^TZ\amp=
             (U\Sigma V^T)^T(U\Sigma V^T)</mrow>
             <mrow>\amp=
             V\Sigma^TU^TU\Sigma V^T</mrow>
@@ -1041,8 +1033,7 @@
         <p>
           Also,
           <md>
-            <mrow>ZV</mrow>
-            <mrow>\amp=
+            <mrow>ZV\amp=
             U\Sigma V^TV</mrow>
             <mrow>\amp=
             U\Sigma.</mrow>

@@ -26,14 +26,9 @@
       <li><em>U5-LO4.</em> Represent and evaluate quadratic forms, explain their scaling behavior, analyze them in principal-axis coordinates, and classify symmetric matrices as positive definite, negative definite, or indefinite.</li>
       <li><em>U5-LO5.</em> Construct and use Taylor polynomials and quadratic approximations, and classify critical points using Hessian eigenvalues, contour plots, and the two-variable discriminant shortcut.</li>
       <li><em>U5-LO6.</em> Derive and interpret least squares through residual orthogonality, zero gradient, Hessian curvature, global minimality, and uniqueness.</li>
-      <li>
-        <em>U5-LO7.</em> Construct a design matrix from fixed nonlinear features, write the squared-error loss
-        <me>L(\mathbf c)=\|A\mathbf c-\mathbf y\|^2,</me>
-        and explain why fitting only <m>\mathbf c</m> is a least-squares problem.
-      </li>
     </ul>
     <p>
-      <em>Toolbox skills.</em> Compute eigenvalues, eigenvectors, eigenspaces, diagonalizations, matrix powers, orthogonal diagonalizations, quadratic forms, definiteness, Hessian eigenvalue classifications, normal equations, residual checks, and fixed-feature design matrices.
+      <em>Toolbox skills.</em> Compute eigenvalues, eigenvectors, eigenspaces, diagonalizations, matrix powers, orthogonal diagonalizations, quadratic forms, definiteness, Hessian eigenvalue classifications, normal equations, and residual checks.
     </p>
   </introduction>
 
@@ -42,10 +37,8 @@
   <xi:include href="sec-u5-quadratic-forms-definiteness.ptx" />
   <xi:include href="sec-u5-second-derivative-test-saddle-points.ptx" />
   <section xml:id="sec-least-squares-redux">
-    <title>Revisiting least squares</title>
+    <title>Optional: Revisiting least squares, two viewpoints</title>
     <subsection xml:id="subsec-least-squares-three-viewpoints">
-      <title>Least squares: three viewpoints</title>
-    <paragraphs xml:id="sec-least-squares-redux-2">
       <title>The squared-residual loss</title>
       <p>
         In <xref ref="sec-u4-least-squares-as-projection" text="custom">the Unit 4 least-squares section</xref>, least squares was a <xref ref="thm-6-2projection" text="custom">projection problem</xref>. Given a matrix <m>A</m> and a target vector <m>\mathbf b</m>, a <xref ref="sec-least-squares-projection" text="custom">least-squares coefficient vector</xref> <m>\widehat{\mathbf x}</m> makes <m>A\widehat{\mathbf x}</m> as close as possible to <m>\mathbf b</m>.
@@ -57,16 +50,14 @@
         </me>
       </p>
       <p>
-        Squaring the <xref ref="sec-least-squares-projection" text="custom">residual</xref> norm does not change its minimizers, and the squared expression is easier to differentiate. This subsection connects three viewpoints:
+        Squaring the <xref ref="sec-least-squares-projection" text="custom">residual</xref> norm does not change its minimizers, and the squared expression is easier to differentiate. This section connects two viewpoints:
         <me>
           \text{residual orthogonality}
           \longleftrightarrow
-          \text{zero gradient}
-          \longleftrightarrow
-          \text{curvature from }A^TA.
+          \text{zero gradient and Hessian eigenvalues}.
         </me>
+        The first viewpoint is the projection picture from Unit 4. The second is the calculus picture: the gradient gives the critical-point equation, and the eigenvalues of the Hessian classify the critical point as in <xref ref="thm-u5-general-second-derivative-test" text="custom">the second derivative test</xref>.
       </p>
-    </paragraphs>
 
     <activity xml:id="act-u5-derivative-identities-least-squares">
       <title>Derivative identities for least squares (U3-LO3)</title>
@@ -242,24 +233,179 @@
       </solution>
     </activity>
 
+    <activity xml:id="act-u5-least-squares-three-points-calculus">
+      <title>Least squares by calculus for three data points (U5-LO6, U4-LO5)</title>
+      <statement>
+        <p>
+          Fit the line <m>\widehat y=x_1+x_2t</m> to the data points
+          <me>
+            (-1,0),\qquad(1,3),\qquad(3,3).
+          </me>
+          The design matrix and target vector are
+          <me>
+            A=
+            \begin{bmatrix}
+            1\amp -1\\
+            1\amp 1\\
+            1\amp 3
+            \end{bmatrix},
+            \qquad
+            \mathbf b=
+            \begin{bmatrix}
+            0\\
+            3\\
+            3
+            \end{bmatrix},
+          </me>
+          and the squared-residual loss is <m>L(\mathbf x)=\|A\mathbf x-\mathbf b\|^2</m>.
+        </p>
+        <ol>
+          <li><p>Write <m>L(x_1,x_2)</m> as a sum of three squared residuals.</p></li>
+          <li><p>Compute <m>\partial L/\partial x_1</m> and <m>\partial L/\partial x_2</m>.</p></li>
+          <li><p>Use Gaussian elimination to solve <m>\nabla L(\mathbf x)=\mathbf0</m>.</p></li>
+          <li><p>Compute <m>A^TA</m> and <m>A^T\mathbf b</m>, and check that the normal equations give the same system.</p></li>
+          <li><p>Compute the residual <m>\mathbf r=\mathbf b-A\widehat{\mathbf x}</m> and check that <m>A^T\mathbf r=\mathbf0</m>.</p></li>
+          <li><p>Compute <m>L(\widehat{\mathbf x})</m>.</p></li>
+        </ol>
+      </statement>
+      <solution>
+        <p>
+          The entries of <m>A\mathbf x-\mathbf b</m> are <m>x_1-x_2</m>, <m>x_1+x_2-3</m>, and <m>x_1+3x_2-3</m>. Therefore
+          <me>
+            L(x_1,x_2)=(x_1-x_2)^2+(x_1+x_2-3)^2+(x_1+3x_2-3)^2.
+          </me>
+        </p>
+        <p>
+          The partial derivatives are
+          <md>
+            <mrow>\frac{\partial L}{\partial x_1}\amp=2(x_1-x_2)+2(x_1+x_2-3)+2(x_1+3x_2-3)</mrow>
+            <mrow>\amp=6x_1+6x_2-12,</mrow>
+            <mrow>\frac{\partial L}{\partial x_2}\amp=-2(x_1-x_2)+2(x_1+x_2-3)+6(x_1+3x_2-3)</mrow>
+            <mrow>\amp=6x_1+22x_2-24.</mrow>
+          </md>
+        </p>
+        <p>
+          Setting both partial derivatives equal to zero gives the augmented matrix
+          <me>
+            \left[\begin{array}{cc|c}
+            6\amp 6\amp 12\\
+            6\amp 22\amp 24
+            \end{array}\right].
+          </me>
+          Normalize the first pivot with <m>R_1\to\frac16 R_1</m>, and eliminate below it with <m>R_2\to R_2-6R_1</m>:
+          <me>
+            \left[\begin{array}{cc|c}
+            1\amp 1\amp 2\\
+            0\amp 16\amp 12
+            \end{array}\right].
+          </me>
+          Normalize the second pivot with <m>R_2\to\frac1{16}R_2</m>:
+          <me>
+            \left[\begin{array}{cc|c}
+            1\amp 1\amp 2\\
+            0\amp 1\amp 3/4
+            \end{array}\right].
+          </me>
+          Back-substitution gives <m>\widehat x_2=3/4</m> and <m>\widehat x_1=2-3/4=5/4</m>. Thus
+          <me>
+            \widehat{\mathbf x}=
+            \begin{bmatrix}
+            5/4\\
+            3/4
+            \end{bmatrix}.
+          </me>
+        </p>
+        <p>
+          We have
+          <me>
+            A^TA=
+            \begin{bmatrix}
+            3\amp 3\\
+            3\amp 11
+            \end{bmatrix},
+            \qquad
+            A^T\mathbf b=
+            \begin{bmatrix}
+            6\\
+            12
+            \end{bmatrix}.
+          </me>
+          The normal equations are <m>3x_1+3x_2=6</m> and <m>3x_1+11x_2=12</m>. Multiplying both equations by <m>2</m> gives the system above, as expected from
+          <me>
+            \nabla L(\mathbf x)=2A^TA\mathbf x-2A^T\mathbf b.
+          </me>
+        </p>
+        <p>
+          The fitted vector and residual are
+          <me>
+            A\widehat{\mathbf x}=
+            \begin{bmatrix}
+            1/2\\
+            2\\
+            7/2
+            \end{bmatrix},
+            \qquad
+            \mathbf r=
+            \begin{bmatrix}
+            -1/2\\
+            1\\
+            -1/2
+            \end{bmatrix}.
+          </me>
+          Then
+          <me>
+            A^T\mathbf r=
+            \begin{bmatrix}
+            -1/2+1-1/2\\
+            1/2+1-3/2
+            \end{bmatrix}
+            =
+            \begin{bmatrix}
+            0\\
+            0
+            \end{bmatrix}.
+          </me>
+        </p>
+        <p>
+          Finally,
+          <me>
+            L(\widehat{\mathbf x})=\|\mathbf r\|^2=\frac14+1+\frac14=\frac32.
+          </me>
+        </p>
+      </solution>
+    </activity>
+
     <activity xml:id="act-u5-same-normal-equations-in-code">
       <title>The same condition in code (U5-LO6, U4-LO4)</title>
       <statement>
-        <p>Consider the code</p>
-        <program language="python"><code><![CDATA[xhat = np.linalg.lstsq(A, b, rcond=None)[0]
+        <p>The following code repeats the previous activity.</p>
+        <program language="python"><code><![CDATA[import numpy as np
+
+A = np.array([[1., -1.],
+              [1., 1.],
+              [1., 3.]])
+b = np.array([0., 3., 3.])
+
+xhat = np.linalg.lstsq(A, b, rcond=None)[0]
 r = b - A @ xhat
-A.T @ r
+
+xhat, r, A.T @ r
 ]]></code></program>
+        <p>Output:</p>
+        <pre><![CDATA[(array([1.25, 0.75]),
+ array([-0.5,  1. , -0.5]),
+ array([ 3.33066907e-16, -4.44089210e-16]))]]></pre>
         <ol>
           <li><p>What does <c>xhat</c> represent?</p></li>
           <li><p>What does <c>r</c> represent?</p></li>
           <li><p>What condition is checked by <c>A.T @ r</c>?</p></li>
+          <li><p>Why are the entries of <c>A.T @ r</c> not exactly zero?</p></li>
           <li><p>How do the projection and gradient viewpoints interpret the same output?</p></li>
         </ol>
       </statement>
       <solution>
         <p>
-          The vector <c>xhat</c> is a least-squares coefficient vector. The vector <c>r</c> is the residual
+          The vector <c>xhat</c> is the least-squares coefficient vector <m>\widehat{\mathbf x}=(5/4,3/4)</m> from the previous activity. The vector <c>r</c> is the residual
           <me>
             \mathbf r=\mathbf b-A\widehat{\mathbf x}.
           </me>
@@ -267,6 +413,9 @@ A.T @ r
           <me>
             A^T\mathbf r=\mathbf0.
           </me>
+          Its entries have size about <m>10^{-16}</m>. They are zero up to roundoff in floating-point arithmetic.
+        </p>
+        <p>
           Unit 4 interprets this condition as residual orthogonality. In the current subsection,
           <me>
             \nabla L(\widehat{\mathbf x})
@@ -415,6 +564,270 @@ A.T @ r
       </solution>
     </activity>
 
+    <fact xml:id="fact-u5-least-squares-hessian-eigenvalues">
+      <title>Eigenvalues of the least-squares Hessian</title>
+      <statement>
+        <p>
+          Let <m>A</m> be an <m>m\times n</m> matrix, and let <m>L(\mathbf x)=\|A\mathbf x-\mathbf b\|^2</m>. The Hessian <m>H_L=2A^TA</m> is symmetric, and every eigenvalue of <m>A^TA</m> is nonnegative. Moreover, <m>0</m> is an eigenvalue of <m>A^TA</m> exactly when the columns of <m>A</m> are linearly dependent. In that case, its eigenvectors are the nonzero vectors in <m>\operatorname{null}(A)</m>.
+        </p>
+      </statement>
+      <proof>
+        <p>
+          Since <m>(A^TA)^T=A^TA</m>, the Hessian is symmetric. Suppose <m>A^TA\mathbf v=\lambda\mathbf v</m> with <m>\mathbf v\neq\mathbf0</m>. Then
+          <md>
+            <mrow>\lambda\|\mathbf v\|^2\amp=\mathbf v^T(\lambda\mathbf v)</mrow>
+            <mrow>\amp=\mathbf v^TA^TA\mathbf v</mrow>
+            <mrow>\amp=\|A\mathbf v\|^2.</mrow>
+          </md>
+          Since <m>\|\mathbf v\|^2\gt 0</m>, we get <m>\lambda\geq 0</m>, and <m>\lambda=0</m> exactly when <m>A\mathbf v=\mathbf0</m>.
+        </p>
+        <p>
+          Conversely, if <m>A\mathbf v=\mathbf0</m> with <m>\mathbf v\neq\mathbf0</m>, then <m>A^TA\mathbf v=\mathbf0</m>, so <m>\mathbf v</m> is an eigenvector for the eigenvalue <m>0</m>. By the <xref ref="sec-u2-linear-independence-8" text="custom">matrix characterization of linear independence</xref>, <m>\operatorname{null}(A)</m> contains a nonzero vector exactly when the columns of <m>A</m> are linearly dependent.
+        </p>
+      </proof>
+    </fact>
+
+    <p>
+      If the columns of <m>A</m> are linearly independent, every eigenvalue of <m>H_L</m> is positive, and the <xref ref="thm-u5-general-second-derivative-test" text="custom">second derivative test</xref> shows that <m>\widehat{\mathbf x}</m> is a strict local minimizer. If the columns are dependent, <m>H_L</m> has the eigenvalue <m>0</m> and the test is inconclusive. The identity in <xref ref="sec-least-squares-redux-6" text="type-global"/> settles both cases. It is the <xref ref="def-u5-quadratic-approximation" text="custom">quadratic approximation</xref> of <m>L</m> at <m>\widehat{\mathbf x}</m>, which is exact because <m>L</m> is a quadratic function and <m>\nabla L(\widehat{\mathbf x})=\mathbf0</m>:
+      <md>
+        <mrow>L(\widehat{\mathbf x}+\mathbf z)\amp=L(\widehat{\mathbf x})+\nabla L(\widehat{\mathbf x})^T\mathbf z+\frac12\mathbf z^TH_L\mathbf z</mrow>
+        <mrow>\amp=L(\widehat{\mathbf x})+\|A\mathbf z\|^2.</mrow>
+      </md>
+    </p>
+
+    <activity xml:id="act-u5-least-squares-hessian-eigenvalues">
+      <title>Hessian eigenvalues for the three-point fit (U5-LO5, U5-LO6)</title>
+      <statement>
+        <p>
+          Return to the matrix <m>A</m>, the vector <m>\mathbf b</m>, and the least-squares solution <m>\widehat{\mathbf x}=(5/4,3/4)</m> from <xref ref="act-u5-least-squares-three-points-calculus" text="type-global"/>.
+        </p>
+        <ol>
+          <li><p>Compute the Hessian <m>H_L</m>.</p></li>
+          <li><p>Find the eigenvalues of <m>A^TA</m> and of <m>H_L</m>.</p></li>
+          <li><p>Find an orthonormal basis of eigenvectors of <m>A^TA</m>. Let <m>\mathbf u_1</m> correspond to the larger eigenvalue and <m>\mathbf u_2</m> to the smaller eigenvalue.</p></li>
+          <li><p>Use the second derivative test to classify <m>\widehat{\mathbf x}</m>.</p></li>
+          <li>
+            <p>
+              Write <m>\mathbf z=w_1\mathbf u_1+w_2\mathbf u_2</m>. Use the identity from <xref ref="sec-least-squares-redux-6" text="type-global"/> to show that
+              <me>
+                L(\widehat{\mathbf x}+\mathbf z)=\frac32+12w_1^2+2w_2^2.
+              </me>
+            </p>
+          </li>
+          <li><p>Among unit vectors <m>\mathbf z</m>, which ones make <m>L(\widehat{\mathbf x}+\mathbf z)-L(\widehat{\mathbf x})</m> largest and smallest?</p></li>
+        </ol>
+      </statement>
+      <solution>
+        <p>
+          From <m>A^TA</m> in <xref ref="act-u5-least-squares-three-points-calculus" text="type-global"/>,
+          <me>
+            H_L=2A^TA=
+            \begin{bmatrix}
+            6\amp 6\\
+            6\amp 22
+            \end{bmatrix}.
+          </me>
+        </p>
+        <p>
+          The characteristic polynomial of <m>A^TA</m> is
+          <md>
+            <mrow>\det(A^TA-\lambda I)\amp=(3-\lambda)(11-\lambda)-9</mrow>
+            <mrow>\amp=\lambda^2-14\lambda+24.</mrow>
+          </md>
+          Setting this polynomial equal to zero and applying the quadratic formula gives
+          <me>
+            \lambda=\frac{14\pm\sqrt{14^2-4(24)}}{2}=\frac{14\pm 10}{2}.
+          </me>
+          Thus the eigenvalues of <m>A^TA</m> are <m>12</m> and <m>2</m>, and the eigenvalues of <m>H_L</m> are <m>24</m> and <m>4</m>.
+        </p>
+        <p>
+          For <m>\lambda=12</m>, the two rows of <m>(A^TA-12I)\mathbf x=\mathbf0</m> both give <m>x_2=3x_1</m>. Setting the free variable <m>x_2=3</m> gives <m>x_1=1</m>. For <m>\lambda=2</m>, both rows of <m>(A^TA-2I)\mathbf x=\mathbf0</m> give <m>x_1+3x_2=0</m>. Setting the free variable <m>x_2=1</m> gives <m>x_1=-3</m>. Normalizing these eigenvectors gives
+          <me>
+            \mathbf u_1=\frac1{\sqrt{10}}
+            \begin{bmatrix}
+            1\\
+            3
+            \end{bmatrix},
+            \qquad
+            \mathbf u_2=\frac1{\sqrt{10}}
+            \begin{bmatrix}
+            -3\\
+            1
+            \end{bmatrix}.
+          </me>
+          These vectors are orthogonal, since <m>\mathbf u_1\cdot\mathbf u_2=(-3+3)/10=0</m>.
+        </p>
+        <p>
+          Both eigenvalues of <m>H_L</m> are positive. By the second derivative test, <m>\widehat{\mathbf x}</m> is a strict local minimizer.
+        </p>
+        <p>
+          Since <m>A^TA\mathbf u_1=12\mathbf u_1</m>, <m>A^TA\mathbf u_2=2\mathbf u_2</m>, and the vectors <m>\mathbf u_1,\mathbf u_2</m> are orthonormal,
+          <md>
+            <mrow>\|A\mathbf z\|^2\amp=\mathbf z^TA^TA\mathbf z</mrow>
+            <mrow>\amp=(w_1\mathbf u_1+w_2\mathbf u_2)^T(12w_1\mathbf u_1+2w_2\mathbf u_2)</mrow>
+            <mrow>\amp=12w_1^2+2w_2^2.</mrow>
+          </md>
+          Since <m>L(\widehat{\mathbf x})=3/2</m>, the identity <m>L(\widehat{\mathbf x}+\mathbf z)=L(\widehat{\mathbf x})+\|A\mathbf z\|^2</m> gives
+          <me>
+            L(\widehat{\mathbf x}+\mathbf z)=\frac32+12w_1^2+2w_2^2.
+          </me>
+        </p>
+        <p>
+          If <m>\mathbf z</m> is a unit vector, then <m>w_1^2+w_2^2=1</m>, so
+          <me>
+            L(\widehat{\mathbf x}+\mathbf z)-L(\widehat{\mathbf x})=2+10w_1^2.
+          </me>
+          This increase is largest, equal to <m>12</m>, when <m>\mathbf z=\pm\mathbf u_1</m>. It is smallest, equal to <m>2</m>, when <m>\mathbf z=\pm\mathbf u_2</m>.
+        </p>
+      </solution>
+    </activity>
+
+    <figure xml:id="fig-u5-least-squares-level-curves">
+      <caption>Level curves of the loss <m>L</m> from the preceding activity. The dot marks <m>\widehat{\mathbf x}=(5/4,3/4)</m>. The shorter axis of each ellipse follows <m>\mathbf u_1</m>, with eigenvalue <m>12</m> of <m>A^TA</m>, and the longer axis follows <m>\mathbf u_2</m>, with eigenvalue <m>2</m>.</caption>
+      <image source="figures/unit5/u5-least-squares-level-curves" width="90%">
+        <shortdescription>Nested ellipses centered at x-hat, with a short principal axis along u1 and a long principal axis along u2.</shortdescription>
+        <description>
+          <p>The horizontal axis is <m>x_1</m> and the vertical axis is <m>x_2</m>. A dot marks <m>\widehat{\mathbf x}=(5/4,3/4)</m>. Four ellipses centered at this point show the levels <m>L=2</m>, <m>3.5</m>, <m>6</m>, and <m>9.5</m>, from innermost to outermost. The arrow <m>\mathbf u_1</m> points up and slightly right, along <m>(1,3)</m>, across the short axis of each ellipse. The arrow <m>\mathbf u_2</m> points left and slightly up, along <m>(-3,1)</m>, along the long axis of each ellipse.</p>
+        </description>
+      </image>
+    </figure>
+
+    <activity xml:id="act-u5-least-squares-zero-eigenvalue">
+      <title>A least-squares problem with a zero Hessian eigenvalue (U5-LO5, U5-LO6)</title>
+      <statement>
+        <p>
+          Fit the line <m>\widehat y=x_1+x_2t</m> to the data points
+          <me>
+            (1,1),\qquad(1,3).
+          </me>
+          Both data points have <m>t=1</m>. The design matrix and target vector are
+          <me>
+            A=
+            \begin{bmatrix}
+            1\amp 1\\
+            1\amp 1
+            \end{bmatrix},
+            \qquad
+            \mathbf b=
+            \begin{bmatrix}
+            1\\
+            3
+            \end{bmatrix}.
+          </me>
+        </p>
+        <ol>
+          <li><p>Compute <m>A^TA</m> and <m>A^T\mathbf b</m>, and use Gaussian elimination to solve the normal equations.</p></li>
+          <li><p>Find the eigenvalues of the Hessian <m>H_L</m>. What does the second derivative test conclude?</p></li>
+          <li><p>Find a unit eigenvector for the eigenvalue <m>0</m>, and check that it lies in <m>\operatorname{null}(A)</m>.</p></li>
+          <li><p>Use the identity from <xref ref="sec-least-squares-redux-6" text="type-global"/> to show that every solution of the normal equations is a global minimizer. What is the minimum value of <m>L</m>?</p></li>
+          <li><p>Is the fitted vector <m>A\widehat{\mathbf x}</m> unique? Is the coefficient vector <m>\widehat{\mathbf x}</m> unique? Explain in terms of the data.</p></li>
+        </ol>
+      </statement>
+      <solution>
+        <p>
+          We have
+          <me>
+            A^TA=
+            \begin{bmatrix}
+            2\amp 2\\
+            2\amp 2
+            \end{bmatrix},
+            \qquad
+            A^T\mathbf b=
+            \begin{bmatrix}
+            4\\
+            4
+            \end{bmatrix}.
+          </me>
+          Normalize the first pivot of the augmented matrix with <m>R_1\to\frac12 R_1</m>, and eliminate below it with <m>R_2\to R_2-2R_1</m>:
+          <me>
+            \left[\begin{array}{cc|c}
+            2\amp 2\amp 4\\
+            2\amp 2\amp 4
+            \end{array}\right]
+            \to
+            \left[\begin{array}{cc|c}
+            1\amp 1\amp 2\\
+            0\amp 0\amp 0
+            \end{array}\right].
+          </me>
+          The variable <m>x_2</m> is free, and <m>x_1=2-x_2</m>. Writing <m>x_2=s</m>, the solutions are
+          <me>
+            \widehat{\mathbf x}=
+            \begin{bmatrix}
+            2\\
+            0
+            \end{bmatrix}
+            +s
+            \begin{bmatrix}
+            -1\\
+            1
+            \end{bmatrix},
+            \qquad s\in\R.
+          </me>
+        </p>
+        <p>
+          The Hessian is
+          <me>
+            H_L=2A^TA=
+            \begin{bmatrix}
+            4\amp 4\\
+            4\amp 4
+            \end{bmatrix}.
+          </me>
+          The characteristic polynomial of <m>A^TA</m> is
+          <me>
+            \det(A^TA-\lambda I)=(2-\lambda)^2-4=\lambda(\lambda-4),
+          </me>
+          so the eigenvalues of <m>A^TA</m> are <m>4</m> and <m>0</m>, and the eigenvalues of <m>H_L</m> are <m>8</m> and <m>0</m>. Because one eigenvalue is zero and the other is positive, the second derivative test is inconclusive.
+        </p>
+        <p>
+          For <m>\lambda=0</m>, both rows of <m>A^TA\mathbf x=\mathbf0</m> give <m>x_1+x_2=0</m>. Setting the free variable <m>x_2=1</m> gives <m>x_1=-1</m>. A unit eigenvector is
+          <me>
+            \mathbf v=\frac1{\sqrt2}
+            \begin{bmatrix}
+            -1\\
+            1
+            \end{bmatrix}.
+          </me>
+          We have <m>A\mathbf v=\mathbf0</m>, so <m>\mathbf v\in\operatorname{null}(A)</m>, as in <xref ref="fact-u5-least-squares-hessian-eigenvalues" text="type-global"/>.
+        </p>
+        <p>
+          If <m>\widehat{\mathbf x}</m> solves the normal equations, then for every <m>\mathbf z</m>,
+          <me>
+            L(\widehat{\mathbf x}+\mathbf z)=L(\widehat{\mathbf x})+\|A\mathbf z\|^2\geq L(\widehat{\mathbf x}).
+          </me>
+          Thus every solution of the normal equations is a global minimizer. For <m>\widehat{\mathbf x}=(2,0)</m>, the residual is
+          <me>
+            \mathbf b-A\widehat{\mathbf x}=
+            \begin{bmatrix}
+            1-2\\
+            3-2
+            \end{bmatrix}
+            =
+            \begin{bmatrix}
+            -1\\
+            1
+            \end{bmatrix},
+          </me>
+          so the minimum value of <m>L</m> is <m>2</m>.
+        </p>
+        <p>
+          The fitted vector is the same for every solution, since <m>A(\widehat{\mathbf x}+s\mathbf v)=A\widehat{\mathbf x}=(2,2)</m>. The coefficient vector is not unique. Both data points have <m>t=1</m>, so the data determine the value <m>x_1+x_2=2</m> of the line at <m>t=1</m>, but not its slope.
+        </p>
+      </solution>
+    </activity>
+
+    <figure xml:id="fig-u5-least-squares-zero-eigenvalue">
+      <caption>Level curves of the loss <m>L</m> from the preceding activity. They are parallel lines. Every point on the thick line <m>x_1+x_2=2</m> is a global minimizer, and <m>\mathbf v</m> points along this line. The loss increases only in the direction perpendicular to the lines.</caption>
+      <image source="figures/unit5/u5-least-squares-zero-eigenvalue" width="72%">
+        <shortdescription>Parallel level lines of slope minus one around a thick line of minimizers, with the eigenvector v pointing along the thick line.</shortdescription>
+        <description>
+          <p>The horizontal axis is <m>x_1</m> and the vertical axis is <m>x_2</m>. All level curves are lines of slope <m>-1</m>. The thick line <m>x_1+x_2=2</m> has level <m>L=2</m>, the minimum value. On each side of it, lines show the levels <m>4</m>, <m>6.5</m>, and <m>10</m>, getting closer together as the level increases. A dot marks the point <m>(2,0)</m> on the thick line, and the arrow <m>\mathbf v</m> starts there and points up and left along the thick line.</p>
+        </description>
+      </image>
+    </figure>
+
     <warning xml:id="sec-least-squares-redux-7">
       <p>
         The <xref ref="thm-u5-general-second-derivative-test" text="custom">second derivative test</xref> is a local test. The exact identity
@@ -427,8 +840,10 @@ A.T @ r
       </p>
     </warning>
 
-    <paragraphs xml:id="sec-least-squares-redux-8">
-      <title>One equation, three viewpoints</title>
+    </subsection>
+
+    <subsection xml:id="sec-least-squares-redux-8">
+      <title>One equation, two viewpoints</title>
       <tabular>
         <col width="16%"/>
         <col width="32%"/>
@@ -444,291 +859,20 @@ A.T @ r
           <cell><p>The residual is orthogonal to <m>\operatorname{col}(A)</m>.</p></cell>
         </row>
         <row>
-          <cell>Gradient</cell>
-          <cell><m>\nabla L(\widehat{\mathbf x})=\mathbf0</m></cell>
-          <cell><p>The least-squares coefficient vector is a critical point of the squared-residual loss.</p></cell>
-        </row>
-        <row>
-          <cell>Curvature</cell>
+          <cell>Calculus</cell>
           <cell>
-            <p><m>H_L=2A^TA</m> and</p>
-            <p><m>L(\widehat{\mathbf x}+\mathbf z)-L(\widehat{\mathbf x})</m></p>
-            <p><m>=\|A\mathbf z\|^2</m></p>
+            <p><m>\nabla L(\widehat{\mathbf x})=\mathbf0</m> and</p>
+            <p><m>H_L=2A^TA</m>, with</p>
+            <p>eigenvalues <m>\geq 0</m></p>
           </cell>
-          <cell><p>The critical point is a global minimizer; it is unique when <m>\operatorname{null}(A)=\{\mathbf0\}</m>.</p></cell>
+          <cell><p>The least-squares coefficient vector is a critical point of the squared-residual loss and a global minimizer. It is unique when every eigenvalue of <m>A^TA</m> is positive, that is, when <m>\operatorname{null}(A)=\{\mathbf0\}</m>.</p></cell>
         </row>
       </tabular>
       <p>
-        The normal equations are therefore one condition with three readings. Unit 4 supplied the geometry, the gradient gives the critical-point equation, and <m>A^TA</m> describes curvature and uniqueness.
+        The normal equations are therefore one condition with two readings. Unit 4 supplied the geometry. The gradient gives the critical-point equation, and the eigenvalues of the Hessian <m>2A^TA</m> describe curvature and uniqueness.
       </p>
-      <p>
-        In <xref ref="sec-tiny-nn-training" text="custom">the fixed-feature subsection</xref>, the columns of a design matrix will be fixed nonlinear features. Training only their coefficient vector will then be exactly this least-squares problem.
-      </p>
-    </paragraphs>
     </subsection>
 
-    <subsection xml:id="sec-tiny-nn-training">
-    <title>Least squares with fixed nonlinear features</title>
-    <paragraphs>
-      <title>Fixed features and trained coefficients</title>
-      <p>
-        A model can be nonlinear in its input and still be linear in the parameters being fitted. Let
-        <me>\phi_0,\phi_1,\ldots,\phi_p</me>
-        be fixed scalar-valued feature functions. For a coefficient vector
-        <me>
-          \mathbf c=
-          \begin{bmatrix}
-          c_0\\
-          c_1\\
-          \vdots\\
-          c_p
-          \end{bmatrix},
-        </me>
-        define
-        <me>
-          N_{\mathbf c}(t)
-          =
-          c_0\phi_0(t)+c_1\phi_1(t)+\cdots+c_p\phi_p(t).
-        </me>
-      </p>
-      <p>
-        Equivalently, if
-        <me>
-          \boldsymbol{\phi}(t)
-          =
-          \begin{bmatrix}
-          \phi_0(t)\\
-          \phi_1(t)\\
-          \vdots\\
-          \phi_p(t)
-          \end{bmatrix},
-        </me>
-        then
-        <me>N_{\mathbf c}(t)=\boldsymbol{\phi}(t)^T\mathbf c.</me>
-      </p>
-      <p>
-        Given data
-        <me>(t_1,y_1),\ldots,(t_m,y_m),</me>
-        form the design matrix
-        <me>
-          A=
-          \begin{bmatrix}
-          \phi_0(t_1)&amp;\phi_1(t_1)&amp;\cdots&amp;\phi_p(t_1)\\
-          \phi_0(t_2)&amp;\phi_1(t_2)&amp;\cdots&amp;\phi_p(t_2)\\
-          \vdots&amp;\vdots&amp;&amp;\vdots\\
-          \phi_0(t_m)&amp;\phi_1(t_m)&amp;\cdots&amp;\phi_p(t_m)
-          \end{bmatrix},
-          \qquad
-          \mathbf y=
-          \begin{bmatrix}
-          y_1\\
-          y_2\\
-          \vdots\\
-          y_m
-          \end{bmatrix}.
-        </me>
-      </p>
-      <p>
-        The prediction vector is
-        <me>
-          A\mathbf c=
-          \begin{bmatrix}
-          N_{\mathbf c}(t_1)\\
-          N_{\mathbf c}(t_2)\\
-          \vdots\\
-          N_{\mathbf c}(t_m)
-          \end{bmatrix}.
-        </me>
-      </p>
-      <p>
-        With squared-error loss,
-        <me>
-          L(\mathbf c)
-          =
-          \sum_{i=1}^m
-          \bigl(N_{\mathbf c}(t_i)-y_i\bigr)^2
-          =
-          \|A\mathbf c-\mathbf y\|^2.
-        </me>
-        Thus minimizing <m>L</m> is exactly the least-squares problem from <xref ref="subsec-least-squares-three-viewpoints" text="custom">Least squares: three viewpoints</xref>.
-      </p>
-      <p>
-        The feature functions determine the columns of <m>A</m>. They are fixed before the coefficients are fitted. Only <m>\mathbf c</m> is trained.
-      </p>
-    </paragraphs>
-
-    <activity xml:id="act-u5-fixed-features-trained-coefficients">
-      <title>Fixed nonlinear features, trained coefficients (U5-LO7)</title>
-      <statement>
-        <p>
-          Let
-          <me>\sigma(t)=\tanh(t),</me>
-          and define the fixed feature functions
-          <me>
-            \phi_0(t)=1,\qquad
-            \phi_1(t)=\sigma(t),\qquad
-            \phi_2(t)=\sigma(t-1),\qquad
-            \phi_3(t)=\sigma(t+1).
-          </me>
-          The model is
-          <me>
-            N_{\mathbf c}(t)
-            =
-            c_0+c_1\sigma(t)+c_2\sigma(t-1)+c_3\sigma(t+1).
-          </me>
-        </p>
-        <p>
-          For data <m>(t_i,y_i)</m>, define row <m>i</m> of <m>A</m> to be <m>\boldsymbol{\phi}(t_i)^T</m>.
-        </p>
-        <ol>
-          <li><p>Write the feature vector <m>\boldsymbol{\phi}(t)</m>.</p></li>
-          <li><p>Write the design matrix <m>A</m>.</p></li>
-          <li><p>Explain why the prediction vector is <m>A\mathbf c</m>.</p></li>
-          <li><p>Write the squared-error loss <m>L(\mathbf c)</m>.</p></li>
-          <li><p>Which quantities are fixed, and which vector is trained?</p></li>
-          <li><p>Is the model linear as a function of <m>t</m>?</p></li>
-          <li><p>Is the model linear as a function of <m>\mathbf c</m>?</p></li>
-          <li><p>Why is fitting <m>\mathbf c</m> a least-squares problem?</p></li>
-        </ol>
-      </statement>
-      <solution>
-        <p>
-          The feature vector is
-          <me>
-            \boldsymbol{\phi}(t)
-            =
-            \begin{bmatrix}
-            1\\
-            \tanh(t)\\
-            \tanh(t-1)\\
-            \tanh(t+1)
-            \end{bmatrix}.
-          </me>
-        </p>
-        <p>
-          Therefore
-          <me>
-            A=
-            \begin{bmatrix}
-            1&amp;\tanh(t_1)&amp;\tanh(t_1-1)&amp;\tanh(t_1+1)\\
-            1&amp;\tanh(t_2)&amp;\tanh(t_2-1)&amp;\tanh(t_2+1)\\
-            \vdots&amp;\vdots&amp;\vdots&amp;\vdots\\
-            1&amp;\tanh(t_m)&amp;\tanh(t_m-1)&amp;\tanh(t_m+1)
-            \end{bmatrix}.
-          </me>
-        </p>
-        <p>
-          Row <m>i</m> of <m>A</m> is <m>\boldsymbol{\phi}(t_i)^T</m>. Hence the <m>i</m>-th entry of <m>A\mathbf c</m> is
-          <me>
-            \boldsymbol{\phi}(t_i)^T\mathbf c
-            =
-            N_{\mathbf c}(t_i).
-          </me>
-        </p>
-        <p>
-          The squared-error loss is
-          <me>L(\mathbf c)=\|A\mathbf c-\mathbf y\|^2.</me>
-        </p>
-        <p>
-          The inputs <m>t_i</m>, targets <m>y_i</m>, feature functions, and entries of <m>A</m> are fixed. The trained vector is
-          <me>
-            \mathbf c=
-            \begin{bmatrix}
-            c_0\\
-            c_1\\
-            c_2\\
-            c_3
-            \end{bmatrix}.
-          </me>
-        </p>
-        <p>
-          The model is nonlinear as a function of <m>t</m>, because the feature functions contain <m>\tanh</m>. It is linear as a function of <m>\mathbf c</m>, because the predictions have the form <m>A\mathbf c</m>. Therefore fitting <m>\mathbf c</m> by squared error is a least-squares problem.
-        </p>
-      </solution>
-    </activity>
-
-    <p>
-      For
-      <me>
-        \mathbf t=
-        \begin{bmatrix}
-        -2\\-1\\0\\1\\2
-        \end{bmatrix},
-        \qquad
-        \mathbf y=
-        \begin{bmatrix}
-        4\\1\\0\\1\\4
-        \end{bmatrix},
-      </me>
-      the design matrix has shape <m>5\times4</m>. The linked lab constructs this matrix, solves for <m>\mathbf c</m>, and compares the fitted values with the data.
-    </p>
-
-    <paragraphs>
-      <title>What <q>fixed hidden layer</q> means</title>
-      <p>
-        In machine-learning language, the feature vector <m>\boldsymbol{\phi}(t)</m> may be produced by a hidden layer. Calling the hidden layer fixed means that its internal weights, shifts, and nonlinear feature functions are not trained. Training only the final coefficients still gives the model
-        <me>N_{\mathbf c}(t)=\boldsymbol{\phi}(t)^T\mathbf c,</me>
-        so squared-error training is ordinary least squares.
-      </p>
-    </paragraphs>
-
-    <activity xml:id="sec-u5-code-fixed-hidden-layer">
-      <title>The same fixed-feature fit in code (U5-LO7)</title>
-      <statement>
-        <program language="python"><code><![CDATA[A = np.column_stack([
-    np.ones_like(t),
-    np.tanh(t),
-    np.tanh(t - 1),
-    np.tanh(t + 1)
-])
-
-c = np.linalg.lstsq(A, y, rcond=None)[0]
-yhat = A @ c
-loss = np.linalg.norm(yhat - y)**2
-]]></code></program>
-        <ol>
-          <li><p>What feature is stored in each column of <c>A</c>?</p></li>
-          <li><p>Which vector is trained?</p></li>
-          <li><p>What does <c>yhat</c> contain?</p></li>
-          <li><p>What quantity is stored in <c>loss</c>?</p></li>
-          <li><p>Why can <c>np.linalg.lstsq</c> be used?</p></li>
-          <li><p>Is this code fitting the locations of the shifts inside <c>tanh</c>?</p></li>
-        </ol>
-      </statement>
-      <solution>
-        <p>
-          The columns of <c>A</c> are the fixed feature vectors
-          <md>
-            <mrow>\amp \mathbf 1,\quad \bigl[\tanh(t_i)\bigr]_{i=1}^m,</mrow>
-            <mrow>\amp \bigl[\tanh(t_i-1)\bigr]_{i=1}^m,\quad \bigl[\tanh(t_i+1)\bigr]_{i=1}^m,</mrow>
-          </md>
-          where each bracketed vector is evaluated entrywise at the data inputs. The trained vector is <m>\mathbf c</m>. The vector <c>yhat</c> contains the fitted values
-          <me>A\mathbf c.</me>
-        </p>
-        <p>
-          The variable <c>loss</c> stores
-          <me>\|A\mathbf c-\mathbf y\|^2.</me>
-        </p>
-        <p>
-          The command <c>np.linalg.lstsq</c> applies because <m>A</m> is fixed and the prediction vector is linear in <m>\mathbf c</m>. The shifts <m>0,1,-1</m> inside the feature functions are not being fitted.
-        </p>
-      </solution>
-    </activity>
-
-    <warning>
-      <p>
-        The least-squares reduction depends on the features being fixed. If the shifts <m>\beta_j</m> in features such as
-        <me>\tanh(t-\beta_j)</me>
-        are also trained, then the design matrix depends on the parameters:
-        <me>A=A(\boldsymbol{\beta}).</me>
-      </p>
-      <p>
-        The loss
-        <me>\|A(\boldsymbol{\beta})\mathbf c-\mathbf y\|^2</me>
-        is no longer a quadratic function of all trained parameters. One least-squares solve does not train the whole model; <xref ref="sec-directional-derivatives" text="custom">gradient descent</xref> and the <xref ref="sec-9-2-chain-rule-1" text="custom">chain rule</xref> from Unit 3 are then needed.
-      </p>
-    </warning>
-    </subsection>
   </section>
 
   <section xml:id="sec-u5-apps-computation">
@@ -736,7 +880,7 @@ loss = np.linalg.norm(yhat - y)**2
     <subsection xml:id="lab-u5-callout">
       <title>Linked notebook</title>
       <p>
-        Run <url href="https://sebroc.github.io/MATH345-Course-Materials/labs/#lab-u5">Lab U5: Hessian eigenvalues, least squares, and fixed nonlinear features</url>. The opening block reviews gradient descent and a final-layer update from Unit 3. The Unit 5 material interprets Hessian eigenvalues, checks least squares through residual and gradient conditions, distinguishes global minimality from coefficient uniqueness, and fits fixed nonlinear features.
+        Run <url href="https://sebroc.github.io/MATH345-Course-Materials/labs/#lab-u5">Lab U5: Hessian eigenvalues and least squares</url>. The opening block reviews gradient descent and a final-layer update from Unit 3. The Unit 5 material interprets Hessian eigenvalues, checks least squares through residual and gradient conditions and Hessian eigenvalues, and distinguishes global minimality from coefficient uniqueness.
       </p>
     <p>
       For a quick reference on entrywise functions, design matrices, eigenvalue and least-squares commands, transposes, and numerical checks such as <q>close to zero</q>, see the programming appendix sections <xref ref="appcomp-elementwise-vs-linear-algebra" text="global"/>, <xref ref="appcomp-array-constructors" text="global"/>, <xref ref="appcomp-numpy-linalg" text="global"/>, and <xref ref="appcomp-numerical-checks" text="global"/>.
@@ -771,29 +915,50 @@ evals
           </p>
         </solution>
       </activity>
-      <activity>
-        <title>Reading a least-squares residual check (U5-LO6, U4-LO4)</title>
+      <activity xml:id="act-u5-recap-zero-eigenvalue-code">
+        <title>Reading a least-squares computation with a zero Hessian eigenvalue (U5-LO5, U5-LO6)</title>
         <statement>
-          <p>Consider the code:</p>
-          <program language="python"><code><![CDATA[xhat = np.linalg.lstsq(A, b, rcond=None)[0]
+          <p>
+            The following code repeats the data from <xref ref="act-u5-least-squares-zero-eigenvalue"/>.
+          </p>
+          <program language="python"><code><![CDATA[import numpy as np
+
+A = np.array([[1., 1.],
+              [1., 1.]])
+b = np.array([1., 3.])
+
+xhat = np.linalg.lstsq(A, b, rcond=None)[0]
 r = b - A @ xhat
-A.T @ r
+z = np.array([-1., 1.])
+
+xhat, r, A.T @ r, np.linalg.eigvalsh(A.T @ A), A @ xhat, A @ (xhat + z)
 ]]></code></program>
+          <p>Output:</p>
+          <pre><![CDATA[(array([1., 1.]),
+ array([-1.,  1.]),
+ array([1.77635684e-15, 1.77635684e-15]),
+ array([0., 4.]),
+ array([2., 2.]),
+ array([2., 2.]))]]></pre>
           <ol>
-            <li><p>What is <c>xhat</c>?</p></li>
-            <li><p>What is <c>r</c>?</p></li>
-            <li><p>What condition is checked by <c>A.T @ r</c>?</p></li>
-            <li><p>Does <c>A.T @ r</c> being <q>close to zero</q> mean that <c>r</c> is <q>close to zero</q>?</p></li>
-            <li><p>Which earlier unit used this same condition?</p></li>
+            <li><p>Check that <c>xhat</c> solves the normal equations. Is it the only solution?</p></li>
+            <li><p>What condition is checked by <c>A.T @ r</c>, and why are its entries not exactly zero?</p></li>
+            <li><p>What are the eigenvalues of the Hessian <m>H_L=2A^TA</m>? What does the second derivative test conclude?</p></li>
+            <li><p>Why do <c>A @ xhat</c> and <c>A @ (xhat + z)</c> agree? What does this say about <c>xhat + z</c>?</p></li>
           </ol>
         </statement>
         <solution>
           <p>
-            The vector <c>xhat</c> is a least-squares coefficient vector. The vector <c>r</c> is the residual
-            <me>
-              \mathbf{r}=\mathbf{b}-A\hat{\mathbf{x}}.
-            </me>
-            The expression <c>A.T @ r</c> checks whether the residual is orthogonal to the columns of <m>A</m>. It can be close to zero even when <c>r</c> is not close to zero. Unit 4 used this same residual-orthogonality condition to derive the normal equations. Unit 5 obtains the same equations by setting the gradient of <m>\|A\mathbf{x}-\mathbf{b}\|^2</m> equal to zero.
+            The normal equations reduce to <m>x_1+x_2=2</m>, and <c>xhat</c> <m>=(1,1)</m> satisfies this equation. It is one solution among the line of solutions <m>(2,0)+s(-1,1)</m>.
+          </p>
+          <p>
+            The expression <c>A.T @ r</c> checks residual orthogonality, <m>A^T\mathbf r=\mathbf 0</m>. Its entries have size about <m>10^{-15}</m>, so they are zero up to roundoff.
+          </p>
+          <p>
+            The eigenvalues of <m>A^TA</m> are <m>0</m> and <m>4</m>, so the eigenvalues of <m>H_L</m> are <m>0</m> and <m>8</m>. Because one eigenvalue is zero, the second derivative test is inconclusive.
+          </p>
+          <p>
+            The vector <c>z</c> lies in <m>\operatorname{null}(A)</m>, so <m>A(\widehat{\mathbf x}+\mathbf z)=A\widehat{\mathbf x}</m>. By <xref ref="fact-u5-least-squares-hessian-eigenvalues"/>, <c>z</c> is an eigenvector of <m>A^TA</m> for the eigenvalue <m>0</m>. The coefficient vector <c>xhat + z</c> gives the same fitted vector and the same loss, so it is also a global minimizer.
           </p>
         </solution>
       </activity>
@@ -832,9 +997,6 @@ q = x @ (A @ x)
           </p>
         </solution>
       </activity>
-      <p xml:id="sec-u5-review-activities-4">
-        Reopen <xref ref="sec-u5-code-fixed-hidden-layer" text="custom">The same fixed-feature fit in code</xref> for the fixed-feature design-matrix calculation.
-      </p>
     </subsection>
   </section>
 
@@ -1057,24 +1219,6 @@ A.T @ r
           <p><em>Learning outcomes.</em> U5-LO6, U4-LO4.</p>
         </statement>
       </exercise>
-      <exercise xml:id="ex-u5-fixed-hidden-layer-design-matrix">
-        <title>Fixed-feature design matrix</title>
-        <statement>
-          <p>
-            Let <m>\sigma(t)=\tanh(t)</m>, and define
-            <me>N_{\mathbf{c}}(t)=c_0+c_1\sigma(t)+c_2\sigma(t-1)+c_3\sigma(t+1).</me>
-            Use the input values <m>t=-1,0,1</m>.
-          </p>
-          <ol marker="a">
-            <li><p>Write the design matrix <m>A</m> for the model <m>A\mathbf{c}\approx \mathbf{y}</m>.</p></li>
-            <li><p>Which vector is trained?</p></li>
-            <li><p>Why is this a least-squares problem?</p></li>
-            <li><p>Is the model linear as a function of <m>t</m>?</p></li>
-            <li><p>Is the model linear as a function of <m>\mathbf{c}</m>?</p></li>
-          </ol>
-          <p><em>Learning outcomes.</em> U5-LO6, U5-LO7.</p>
-        </statement>
-      </exercise>
     </subsection>
   </section>
 
@@ -1118,7 +1262,7 @@ A.T @ r
           If <m>D&gt;0</m>, use the sign of <m>f_{xx}(a,b)</m>: positive gives a strict local minimum, negative a strict local maximum. If <m>D\lt0</m>, there is a saddle point. If <m>D=0</m>, the test is inconclusive.</p>
       </paragraphs>
       <paragraphs>
-        <title>Least squares: projection, gradient, and curvature</title>
+        <title>Least squares: two viewpoints</title>
         <p><alert>Squared-error function.</alert> For <m>L(\mathbf x)=\|A\mathbf x-\mathbf b\|^2</m>,
           <me>\nabla L(\mathbf x)=2A^T(A\mathbf x-\mathbf b),\qquad H_L=2A^TA,\qquad \mathbf z^TH_L\mathbf z=2\|A\mathbf z\|^2\geq0.</me>
         </p>
@@ -1127,14 +1271,14 @@ A.T @ r
           Every solution of these equations is a global minimizer, since
           <me>L(\widehat{\mathbf x}+\mathbf z)=L(\widehat{\mathbf x})+\|A\mathbf z\|^2.</me>
         </p>
+        <p><alert>Hessian eigenvalues.</alert> The eigenvalues of <m>A^TA</m> are nonnegative. The eigenvalue <m>0</m> occurs exactly when the columns of <m>A</m> are dependent, and its eigenvectors are the nonzero vectors in <m>\operatorname{null}(A)</m>. If every eigenvalue is positive, the second derivative test gives a strict local minimum; the identity above gives the global conclusion in every case.</p>
         <p><alert>Uniqueness.</alert> The minimizer is unique exactly when <m>\operatorname{null}(A)=\{\mathbf0\}</m>. Otherwise the complete minimizer set is <m>\widehat{\mathbf x}+\operatorname{null}(A)</m>. Singularity of the Hessian does not prevent global minimality here.</p>
-        <p><alert>Fixed functions, variable coefficients.</alert> If <m>q(t)=\sum_j c_j\phi_j(t)</m> and the functions <m>\phi_j</m> are fixed, set <m>A_{ij}=\phi_j(t_i)</m>. Minimizing <m>\sum_i(q(t_i)-b_i)^2</m> is the same least-squares problem in <m>\mathbf c</m>, even when the <m>\phi_j</m> are nonlinear functions of <m>t</m>.</p>
       </paragraphs>
     </subsection>
     <subsection xml:id="u5-highlights-mistakes">
       <title>Common mistakes</title>
       <p>Using the zero vector as an eigenvector; assuming every square matrix is diagonalizable; ordering the eigenvalues differently from the columns of <m>P</m>; replacing <m>P^{-1}</m> by <m>P^T</m> without orthonormal columns; judging definiteness only from diagonal entries; applying the Hessian test away from a critical point; or treating a zero eigenvalue as conclusive. Mixed positive and negative eigenvalues still imply a saddle even if other eigenvalues are zero.</p>
-      <p>Confusing a local extremum with a global one; assuming residual orthogonality means a zero residual; assuming least-squares coefficients are unique without a rank check; or overlooking linearity in the coefficients when the fixed functions are nonlinear.</p>
+      <p>Confusing a local extremum with a global one; assuming residual orthogonality means a zero residual; assuming least-squares coefficients are unique without a rank check; or concluding from a zero Hessian eigenvalue that a least-squares solution is not a global minimizer.</p>
     </subsection>
     <subsection xml:id="u5-highlights-connections">
       <title>Connections</title>

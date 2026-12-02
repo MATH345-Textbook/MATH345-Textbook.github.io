@@ -236,6 +236,27 @@
 			If we can understand quadratic forms, we can understand the quadratic approximations of functions at critical points.
 		</p>
 
+		<remark xml:id="rem-u5-quadratic-form-symmetric-part">
+			<title>Why a symmetric matrix suffices</title>
+			<p>
+				Every real square matrix <m>A</m> can be written as <m>A=S+K</m>, where
+				<me>
+					S=\frac{A+A^T}{2}, \qquad K=\frac{A-A^T}{2}.
+				</me>
+				The matrix <m>S</m> is symmetric since <m>S^T=S</m>, and <m>K</m> is skew-symmetric since <m>K^T=-K</m>.
+			</p>
+			<p>
+				For every real vector <m>\mathbf{x}</m> of the appropriate size, <m>\mathbf{x}^T K\mathbf{x}</m> is a scalar, so it equals its transpose. Thus
+				<me>
+					\mathbf{x}^T K\mathbf{x}
+					=(\mathbf{x}^T K\mathbf{x})^T
+					=\mathbf{x}^T K^T\mathbf{x}
+					=-\mathbf{x}^T K\mathbf{x}.
+				</me>
+				It follows that <m>\mathbf{x}^T K\mathbf{x}=0</m>. Hence <m>\mathbf{x}^T A\mathbf{x}=\mathbf{x}^T S\mathbf{x}</m> for every <m>\mathbf{x}</m>. We can therefore replace <m>A</m> by its symmetric part in any real quadratic form.
+			</p>
+		</remark>
+
 		<remark>
 			<p>
 				Generalizing the expansion in <xref ref="act-u5-expand-quadratic-form-three-variables" text="custom">the activity on expanding a quadratic form in three variables</xref> to a symmetric <m>n \times n</m> matrix <m>A = [A_{ij}]</m>, we can write the quadratic form <m>q_A(\mathbf{x}) = \mathbf{x}^T A \mathbf{x}</m> as:

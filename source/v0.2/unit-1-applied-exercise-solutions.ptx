@@ -1516,6 +1516,34 @@ np.allclose(A.T @ r, np.zeros(A.shape[1]))
         </me>
       </p>
     </subsection>
+    <subsection xml:id="sol-u5-fixed-hidden-layer-design-matrix">
+      <title>Fixed-feature design matrix</title>
+      <p><em>Learning outcomes.</em> U4-LO5.</p>
+      <p>
+        For <m>t=-1,0,1</m>, the design matrix is
+        <me>
+          A=
+          \begin{bmatrix}
+          1\amp\tanh(-1)\amp\tanh(-2)\amp\tanh(0)\\
+          1\amp\tanh(0)\amp\tanh(-1)\amp\tanh(1)\\
+          1\amp\tanh(1)\amp\tanh(0)\amp\tanh(2)
+          \end{bmatrix}.
+        </me>
+        The trained vector is
+        <me>
+          \mathbf{c}=
+          \begin{bmatrix}
+          c_0\\
+          c_1\\
+          c_2\\
+          c_3
+          \end{bmatrix}.
+        </me>
+      </p>
+      <p>
+        This is a least-squares problem because the prediction vector is <m>A\mathbf{c}</m>, and training chooses <m>\mathbf{c}</m> so that <m>A\mathbf{c}</m> is close to <m>\mathbf{y}</m>. The model is not linear as a function of <m>t</m>, because it contains <m>\tanh(t)</m>, <m>\tanh(t-1)</m>, and <m>\tanh(t+1)</m>. It is linear as a function of <m>\mathbf{c}</m>, which is why least squares applies.
+      </p>
+    </subsection>
   </section>
   <section xml:id="app-u5-applied-solutions">
     <title>Unit 5 applied, geometric, and computational interpretation</title>
@@ -1794,34 +1822,6 @@ np.allclose(A.T @ r, np.zeros(A.shape[1]))
         The vector <c>xhat</c> is a least-squares coefficient vector. The vector <c>r</c> is the residual
         <me>\mathbf{r}=\mathbf{b}-A\hat{\mathbf{x}}.</me>
         The expression <c>A.T @ r</c> checks whether the residual is orthogonal to the columns of <m>A</m>. It can be close to zero even when <c>r</c> is not close to zero. Unit 4 used this residual-orthogonality condition to derive the normal equations. Unit 5 obtains the same equations by setting the gradient of <m>\|A\mathbf{x}-\mathbf{b}\|^2</m> equal to zero.
-      </p>
-    </subsection>
-    <subsection xml:id="sol-u5-fixed-hidden-layer-design-matrix">
-      <title>Fixed-feature design matrix</title>
-      <p><em>Learning outcomes.</em> U5-LO6, U5-LO7.</p>
-      <p>
-        For <m>t=-1,0,1</m>, the design matrix is
-        <me>
-          A=
-          \begin{bmatrix}
-          1\amp\tanh(-1)\amp\tanh(-2)\amp\tanh(0)\\
-          1\amp\tanh(0)\amp\tanh(-1)\amp\tanh(1)\\
-          1\amp\tanh(1)\amp\tanh(0)\amp\tanh(2)
-          \end{bmatrix}.
-        </me>
-        The trained vector is
-        <me>
-          \mathbf{c}=
-          \begin{bmatrix}
-          c_0\\
-          c_1\\
-          c_2\\
-          c_3
-          \end{bmatrix}.
-        </me>
-      </p>
-      <p>
-        This is a least-squares problem because the prediction vector is <m>A\mathbf{c}</m>, and training chooses <m>\mathbf{c}</m> so that <m>A\mathbf{c}</m> is close to <m>\mathbf{y}</m>. The model is not linear as a function of <m>t</m>, because it contains <m>\tanh(t)</m>, <m>\tanh(t-1)</m>, and <m>\tanh(t+1)</m>. It is linear as a function of <m>\mathbf{c}</m>, which is why least squares applies.
       </p>
     </subsection>
   </section>
