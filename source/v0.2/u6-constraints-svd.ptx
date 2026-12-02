@@ -743,7 +743,8 @@
             2\sqrt2\\
             0
             \end{bmatrix},
-            \qquad
+          </me>
+          <me>
             A\mathbf{v}_2=\frac{1}{\sqrt2}
             \begin{bmatrix}
             0\\
@@ -867,6 +868,7 @@
       <statement>
         <p>
           The following code repeats <xref ref="act-small-svd-stretch"/> using <m>A^TA</m>.
+          Recall <c>np.linalg.eigh</c> from <xref ref="act-u5-recap-spectral-tools"/>, where its outputs were named <c>evals</c> and <c>Q</c>. Here <c>eigvals</c> stores the eigenvalues of the symmetric matrix <m>B</m> from smallest to largest, and the columns of <c>eigvecs</c> are the corresponding unit eigenvectors in the same order.
         </p>
         <program language="python"><code><![CDATA[import numpy as np
 
@@ -941,15 +943,16 @@ B, eigvals, singular_values, dominant_direction
             <mrow>\amp=\frac1n Z^TZ.</mrow>
           </md>
         </p>
-        <p>
-          To see why the two expressions agree, write <m>z_{ij}</m> for feature <m>j</m> of centered observation <m>i</m>. The <m>(j,k)</m> entry of the outer product <m>\mathbf{z}_i\mathbf{z}_i^T</m> is <m>z_{ij}z_{ik}</m>. Summing over the observations gives the dot product of columns <m>j</m> and <m>k</m> of <m>Z</m>,
-          <me>
-            \sum_{i=1}^n z_{ij}z_{ik}=(Z^TZ)_{jk}.
-          </me>
-          Thus the sum of the outer products agrees with <m>Z^TZ</m> entry by entry. Dividing by <m>n</m> gives the average.
-        </p>
       </statement>
     </definition>
+
+    <p>
+      To see why the two expressions agree, write <m>z_{ij}</m> for feature <m>j</m> of centered observation <m>i</m>. The <m>(j,k)</m> entry of <m>\mathbf{z}_i\mathbf{z}_i^T</m> is <m>z_{ij}z_{ik}</m>. Summing over the observations gives the dot product of columns <m>j</m> and <m>k</m> of <m>Z</m>,
+      <me>
+        \sum_{i=1}^n z_{ij}z_{ik}=(Z^TZ)_{jk}.
+      </me>
+      Thus the sum agrees with <m>Z^TZ</m> entry by entry. Dividing by <m>n</m> gives the average.
+    </p>
 
     <p>
       Write <m>x_{ij}</m> for the value of feature <m>j</m> in observation <m>i</m> and <m>\bar{x}_j</m> for the mean of that feature. The diagonal entry is the <term>variance</term> of feature <m>j</m>. Averaging its squared deviations from the mean gives
@@ -1055,23 +1058,24 @@ B, eigvals, singular_values, dominant_direction
     <paragraphs xml:id="par-u6-pca-scores-captured-variation">
       <title>Scores and captured variation</title>
       <p>
-        Let <m>\mathbf{v}\in\R^d</m> be a unit vector. The score of the <m>i</m>-th centered data point in direction <m>\mathbf{v}</m> is
+        Let <m>\mathbf{v}\in\R^d</m> be a unit vector. The <term>score</term> of the <m>i</m>-th centered data point in direction <m>\mathbf{v}</m> is
         <me>
           t_i
           =
           \mathbf{v}^T\mathbf{z}_i.
         </me>
-        The score vector is
+        By <xref ref="thm-6-2projection"/>, the orthogonal projection of <m>\mathbf{z}_i</m> onto the line spanned by <m>\mathbf{v}</m> is <m>t_i\mathbf{v}</m>. Since <m>\mathbf{v}</m> is a unit vector, the projection has length <m>|t_i|</m>. A negative score means the projection points opposite to <m>\mathbf{v}</m>.
+        The <term>score vector</term> is
         <me>
           \mathbf{t}=Z\mathbf{v}.
         </me>
-        Its average squared score is
+        Its <term>average squared score</term> is
         <md>
           <mrow>\frac1n\sum_{i=1}^n t_i^2\amp=\frac1n\|Z\mathbf{v}\|^2</mrow>
           <mrow>\amp=\mathbf{v}^T\!\left(\frac1n Z^TZ\right)\mathbf{v}</mrow>
           <mrow>\amp=\mathbf{v}^TC\mathbf{v}.</mrow>
         </md>
-        Thus captured variation is a quadratic form. Since it equals <m>\frac1n\|Z\mathbf{v}\|^2</m>, maximizing captured variation is the maximum-stretch problem of <xref ref="sec-maximum-stretch-svd"/> for the matrix <m>Z</m>.
+        Thus <term>captured variation</term> is a quadratic form. Since it equals <m>\frac1n\|Z\mathbf{v}\|^2</m>, maximizing captured variation is the maximum-stretch problem of <xref ref="sec-maximum-stretch-svd"/> for the matrix <m>Z</m>.
       </p>
       <p>
         The matrix <m>C</m> is symmetric. Also,
@@ -1134,7 +1138,8 @@ B, eigvals, singular_values, dominant_direction
             -3\\
             -3
             \end{bmatrix},
-            \qquad
+          </me>
+          <me>
             \frac1{\sqrt2}
             \begin{bmatrix}
             1\\
@@ -1155,7 +1160,8 @@ B, eigvals, singular_values, dominant_direction
             \frac{10}{4}=\frac52,
             \qquad
             \frac{18}{4}=\frac92,
-            \qquad
+          </me>
+          <me>
             \frac{2}{4}=\frac12,
             \qquad
             \frac14\left(8+\frac{242}{25}\right)=\frac{221}{50}.
@@ -1224,7 +1230,7 @@ B, eigvals, singular_values, dominant_direction
           <li><p>Find the eigenvalues of <m>C</m> and an orthonormal basis of eigenvectors. Choose <m>\mathbf{v}_1</m> for the larger eigenvalue and <m>\mathbf{v}_2</m> for the smaller eigenvalue.</p></li>
           <li>
             <p>
-              Compute the first principal-component score vector
+              Compute the first principal component score vector
               <me>
                 \mathbf{t}_1=Z\mathbf{v}_1.
               </me>
@@ -1286,7 +1292,7 @@ B, eigvals, singular_values, dominant_direction
       </solution>
     </activity>
 
-    <paragraphs xml:id="par-u6-pca-reconstruction-view">
+    <remark xml:id="par-u6-pca-reconstruction-view">
       <title>Reconstruction view</title>
       <p>
         For a unit direction <m>\mathbf{v}</m>, the orthogonal projection of <m>\mathbf{z}_i</m> onto
@@ -1331,170 +1337,10 @@ B, eigvals, singular_values, dominant_direction
         </me>
         The quantity on the left does not depend on <m>\mathbf{v}</m>. Thus maximizing the total squared scores is equivalent to minimizing the total squared reconstruction residuals.
       </p>
-    </paragraphs>
-
-    <activity xml:id="act-u6-reconstruction-small-data-set">
-      <title>Reconstruction from one principal direction (U6-LO5, U4-LO3)</title>
-      <statement>
-        <p>
-          Use <m>Z</m>, <m>\mathbf{v}_1</m>, and <m>\mathbf{t}_1</m> from <xref ref="act-u6-pca-small-data-set"/>.
-        </p>
-        <ol>
-          <li>
-            <p>
-              For the first centered point <m>\mathbf{z}_1</m>, compute
-              <me>
-                \widehat{\mathbf{z}}_1
-                =
-                (\mathbf{v}_1^T\mathbf{z}_1)\mathbf{v}_1
-              </me>
-              and
-              <me>
-                \mathbf{r}_1
-                =
-                \mathbf{z}_1-\widehat{\mathbf{z}}_1.
-              </me>
-              Check that
-              <me>
-                \mathbf{r}_1\cdot\mathbf{v}_1=0
-              </me>
-              and
-              <me>
-                \|\mathbf{z}_1\|^2
-                =
-                (\mathbf{v}_1^T\mathbf{z}_1)^2+\|\mathbf{r}_1\|^2.
-              </me>
-            </p>
-          </li>
-          <li>
-            <p>
-              Compute the reconstruction residuals <m>\mathbf{r}_i</m> for all four centered points. Check that
-              <me>
-                \sum_{i=1}^4\|\mathbf{z}_i\|^2
-                =
-                \sum_{i=1}^4 t_i^2
-                +
-                \sum_{i=1}^4\|\mathbf{r}_i\|^2.
-              </me>
-            </p>
-          </li>
-          <li>
-            <p>
-              Describe the affine line
-              <me>
-                \bar{\mathbf{x}}+\spans\{\mathbf{v}_1\}.
-              </me>
-            </p>
-          </li>
-        </ol>
-      </statement>
-      <solution>
-        <p>
-          For
-          <me>
-            \mathbf{z}_1
-            =
-            \begin{bmatrix}
-            2\\
-            1
-            \end{bmatrix},
-          </me>
-          the score is
-          <me>
-            \mathbf{v}_1^T\mathbf{z}_1
-            =
-            \frac3{\sqrt2}.
-          </me>
-          Thus
-          <me>
-            \widehat{\mathbf{z}}_1
-            =
-            \frac3{\sqrt2}\mathbf{v}_1
-            =
-            \begin{bmatrix}
-            3/2\\
-            3/2
-            \end{bmatrix},
-          </me>
-          and
-          <me>
-            \mathbf{r}_1
-            =
-            \begin{bmatrix}
-            1/2\\
-            -1/2
-            \end{bmatrix}.
-          </me>
-        </p>
-        <p>
-          We have
-          <me>
-            \mathbf{r}_1\cdot\mathbf{v}_1
-            =
-            0.
-          </me>
-          Also,
-          <me>
-            \|\mathbf{z}_1\|^2=5,
-            \qquad
-            (\mathbf{v}_1^T\mathbf{z}_1)^2=\frac92,
-            \qquad
-            \|\mathbf{r}_1\|^2=\frac12,
-          </me>
-          so
-          <me>
-            5=\frac92+\frac12.
-          </me>
-        </p>
-        <p>
-          The projections of the four centered points are <m>\pm(3/2,3/2)</m>, and the residuals are
-          <me>
-            \mathbf{r}_1=\mathbf{r}_4=
-            \begin{bmatrix}
-            1/2\\
-            -1/2
-            \end{bmatrix},
-            \qquad
-            \mathbf{r}_2=\mathbf{r}_3=
-            \begin{bmatrix}
-            -1/2\\
-            1/2
-            \end{bmatrix}.
-          </me>
-          Each <m>\mathbf{z}_i</m> has <m>\|\mathbf{z}_i\|^2=5</m>, each <m>t_i^2=9/2</m>, and each <m>\|\mathbf{r}_i\|^2=1/2</m>. Therefore
-          <me>
-            20=18+2.
-          </me>
-        </p>
-        <p>
-          Finally,
-          <me>
-            \bar{\mathbf{x}}
-            +
-            \spans\{\mathbf{v}_1\}
-            =
-            \left\{
-            \begin{bmatrix}
-            2\\
-            2
-            \end{bmatrix}
-            +
-            s
-            \begin{bmatrix}
-            1\\
-            1
-            \end{bmatrix}
-            :
-            s\in\R
-            \right\}.
-          </me>
-          This is the line <m>y=x</m>.
-        </p>
-      </solution>
-    </activity>
+    </remark>
 
     <figure xml:id="fig-u6-pca-projection">
-      <caption>The centered points from the preceding activity and the line spanned by <m>\mathbf{v}_1=(1,1)/\sqrt2</m>. Each dashed segment is a reconstruction residual <m>\mathbf{r}_i</m>, perpendicular to the line. The hollow dots are the projections <m>\widehat{\mathbf{z}}_i</m>; the points <m>\mathbf{z}_1</m> and <m>\mathbf{z}_2</m> both project to <m>(3/2,3/2)</m>.</caption>
+      <caption>The centered points from <xref ref="act-u6-pca-small-data-set"/> and the line spanned by <m>\mathbf{v}_1=(1,1)/\sqrt2</m>. Each dashed segment is a reconstruction residual <m>\mathbf{r}_i</m>, perpendicular to the line. The hollow dots are the projections <m>\widehat{\mathbf{z}}_i</m>; the points <m>\mathbf{z}_1</m> and <m>\mathbf{z}_2</m> both project to <m>(3/2,3/2)</m>.</caption>
       <image source="figures/unit6/u6-pca-projection" width="70%">
         <shortdescription>Four centered points, the line spanned by v1, and dashed perpendicular segments from each point to the line.</shortdescription>
         <description>
@@ -1507,11 +1353,11 @@ B, eigvals, singular_values, dominant_direction
       <title>Second principal direction</title>
       <statement>
         <p>
-          Suppose <m>\mathbf{v}_1</m> is a first principal direction. A second principal direction is a unit vector <m>\mathbf{v}_2</m> that maximizes
+          Suppose <m>\mathbf{v}_1</m> is a first principal direction. A <term>second principal direction</term> is a unit vector <m>\mathbf{v}_2</m> that maximizes
           <me>
             \mathbf{v}^TC\mathbf{v}
           </me>
-          subject to the two constraints
+          subject to the <term>two constraints</term>
           <me>
             \mathbf{v}^T\mathbf{v}=1
           </me>
@@ -1522,7 +1368,7 @@ B, eigvals, singular_values, dominant_direction
           In <m>\R^2</m>, the second constraint leaves only one axis, up to sign. In higher dimensions, it restricts the optimization to the unit vectors orthogonal to <m>\mathbf{v}_1</m>.
         </p>
         <p>
-          Let the eigenvalues of <m>C</m> be <m>\lambda_1\geq\lambda_2\geq\cdots\geq\lambda_d</m>. By <xref ref="fact-u6-second-principal-direction-eigenvector"/>, <m>\mathbf{v}_2</m> may be chosen as a unit eigenvector of <m>C</m> for <m>\lambda_2</m> that is orthogonal to <m>\mathbf{v}_1</m>. The maximum captured variation is <m>\lambda_2</m>.
+          Let the eigenvalues of <m>C</m> be <m>\lambda_1\geq\lambda_2\geq\cdots\geq\lambda_d</m>. By <xref ref="fact-u6-second-principal-direction-eigenvector"/>, <m>\mathbf{v}_2</m> may be chosen as a unit eigenvector of <m>C</m> for <m>\lambda_2</m> that is orthogonal to <m>\mathbf{v}_1</m>. The <term>maximum captured variation</term> is <m>\lambda_2</m>.
         </p>
       </statement>
     </definition>
@@ -1559,7 +1405,7 @@ B, eigvals, singular_values, dominant_direction
           0 \amp \amp \lambda_d
           \end{bmatrix}.
         </me>
-        The principal-coordinate matrix is
+        The <term>principal coordinate matrix</term> is
         <me>
           T=ZV.
         </me>
@@ -1608,7 +1454,7 @@ B, eigvals, singular_values, dominant_direction
               and compute <m>V^TCV</m>.
             </p>
           </li>
-          <li><p>Compute the principal-coordinate matrix <m>T=ZV</m> and the matrix <m>\frac14T^TT</m>.</p></li>
+          <li><p>Compute the principal coordinate matrix <m>T=ZV</m> and the matrix <m>\frac14T^TT</m>.</p></li>
           <li><p>Compute the total centered variation <m>\frac14\sum_{i=1}^4\|\mathbf{z}_i\|^2</m>, and check that it equals <m>\lambda_1+\lambda_2</m>.</p></li>
           <li><p>What fraction of the total centered variation is captured by the first principal direction?</p></li>
         </ol>
@@ -1636,7 +1482,7 @@ B, eigvals, singular_values, dominant_direction
           </me>
         </p>
         <p>
-          The principal-coordinate matrix is
+          The principal coordinate matrix is
           <me>
             T=ZV=
             \frac1{\sqrt2}
@@ -1778,9 +1624,9 @@ B, eigvals, singular_values, dominant_direction
         <ol>
           <li><p>Use the normal equations to fit the regression line <m>\widehat y=c_0+c_1s</m>. Use Gaussian elimination to solve them.</p></li>
           <li><p>Compute the vertical residuals <m>y_i-\widehat y_i</m> and their sum of squares.</p></li>
-          <li><p>The first principal direction gives the line <m>y=s</m>, as in <xref ref="act-u6-reconstruction-small-data-set"/>. Compute the vertical residuals <m>y_i-s_i</m> for this line and their sum of squares.</p></li>
+          <li><p>The first principal direction gives the line <m>y=s</m>, as shown in <xref ref="fig-u6-pca-projection"/>. Compute the vertical residuals <m>y_i-s_i</m> for this line and their sum of squares.</p></li>
           <li><p>Which line has the smaller sum of squared vertical residuals? Explain why this is expected.</p></li>
-          <li><p>Check that the regression line passes through <m>\bar{\mathbf{x}}=(2,2)</m>. Use the reconstruction view to explain why its sum of squared perpendicular residuals is at least <m>2</m>, the value found for the PCA line.</p></li>
+          <li><p>Check that the regression line passes through <m>\bar{\mathbf{x}}=(2,2)</m>. The sum of squared perpendicular residuals for the PCA line is <m>2</m>. Use <xref ref="par-u6-pca-reconstruction-view"/> to explain why the sum for the regression line is at least as large.</p></li>
         </ol>
       </statement>
       <solution>
@@ -1838,7 +1684,7 @@ B, eigvals, singular_values, dominant_direction
           The regression line has the smaller sum, since <m>18/5\lt 4</m>. This is expected: regression minimizes the sum of squared vertical residuals over all lines <m>\widehat y=c_0+c_1s</m>.
         </p>
         <p>
-          At <m>s=2</m>, the regression line gives <m>2/5+8/5=2</m>, so it passes through <m>(2,2)</m>. Among all lines through <m>\bar{\mathbf{x}}</m>, the reconstruction view shows that the line in the first principal direction minimizes the sum of squared perpendicular residuals. That minimum is <m>2</m>, so the regression line has a sum of squared perpendicular residuals of at least <m>2</m>.
+          At <m>s=2</m>, the regression line gives <m>2/5+8/5=2</m>, so it passes through <m>(2,2)</m>. Among all lines through <m>\bar{\mathbf{x}}</m>, the reconstruction view shows that the line in the first principal direction minimizes the sum of squared perpendicular residuals. For the PCA line the sum is <m>4\cdot 5-4\cdot(9/2)=2</m>, since each centered point has squared length <m>5</m> and the average squared score is <m>9/2</m>. Thus the regression line has a sum of squared perpendicular residuals of at least <m>2</m>.
         </p>
       </solution>
     </activity>
@@ -1886,7 +1732,7 @@ B, eigvals, singular_values, dominant_direction
         <title>Reading a PCA computation (U6-LO5)</title>
         <statement>
           <p>
-            The following code repeats the calculations for the small data set in <xref ref="act-u6-centering-small-data-set"/>, <xref ref="act-u6-pca-small-data-set"/>, <xref ref="act-u6-reconstruction-small-data-set"/>, and <xref ref="act-u6-principal-coordinates-small-data-set"/>.
+            The following code repeats the calculations for the small data set in <xref ref="act-u6-centering-small-data-set"/>, <xref ref="act-u6-pca-small-data-set"/>, <xref ref="par-u6-pca-reconstruction-view"/>, and <xref ref="act-u6-principal-coordinates-small-data-set"/>.
           </p>
           <program language="python"><code><![CDATA[import numpy as np
 
